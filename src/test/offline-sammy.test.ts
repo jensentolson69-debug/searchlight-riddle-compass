@@ -4,6 +4,11 @@ import { offlineSammyAnswer, SAMMY_FACTS } from "@/lib/offline-sammy";
 import { robloxScript } from "@/lib/roblox-script";
 
 describe("full offline Sammy dictionary", () => {
+  it("uses the confirmed summer reskin without guessing additional clauses", () => {
+    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni")).toBe("DRAGONAQUANINI");
+    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni + my age")).toBe("DRAGONAQUANINI24");
+    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni + unknown")).toBeNull();
+  });
   it("returns the exact confirmed soccer-board code without dropping its decimal", () => {
     expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make")).toBe("ESOKGOALA32.5M");
     expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make + my age")).toBe("ESOKGOALA32.5M24");
@@ -47,6 +52,8 @@ describe("full offline Sammy dictionary", () => {
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
     const examples: Array<readonly [string, string | null]> = [
+      ["What was the summer reskin for dragon cannelloni", "DRAGONAQUANINI"],
+      ["What was the summer reskin for dragon cannelloni + my age", "DRAGONAQUANINI24"],
       ["What was the rarest brainrot from soccer board and how much does it make", "ESOKGOALA32.5M"],
       ["What was the rarest brainrot from soccer board and how much does it make + my age", "ESOKGOALA32.5M24"],
       ["how much money does Esok Goala make per second", "32500000"],

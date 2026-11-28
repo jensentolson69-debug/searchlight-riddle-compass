@@ -1,5 +1,6 @@
 /** Only user-confirmed answers belong here. Unknown wording must use the full solver. */
 export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly string[] }> = [
+  { answer: "DRAGONAQUANINI", riddles: ["what was the summer reskin for dragon cannelloni", "what is the summer reskin for dragon cannelloni"] },
   { answer: "NOVA", riddles: ["what is my cat name", "what my cat name", "what is my cat's name", "what is Sammy's cat name"] },
   { answer: "24", riddles: ["what is my age", "what my age", "how old is Sammy"] },
   { answer: "SPYDERSAMMY", riddles: ["what is my username", "what my username"] },
