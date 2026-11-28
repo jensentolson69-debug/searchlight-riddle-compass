@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
+import { offlineSammyAnswer, SAMMY_FACTS } from "@/lib/offline-sammy";
+import { robloxScript } from "@/lib/roblox-script";
+
+describe("full offline Sammy dictionary", () => {
+  it.each(SAMMY_FACTS)("resolves existing fact %s", (field, answer) => {
+    expect(offlineSammyAnswer(`What is my ${field}?`)).toBe(answer);
+  });
+  it("combines cat, drink and age in order", () => {
+    expect(offlineSammyAnswer("Riddle: what is my cat name + my favorite drink + my age")).toBe("NOVAWATER24");
+  });
+  it("supports and and comma separators", () => {
+    expect(offlineSammyAnswer("my favorite color and my favorite food, my age")).toBe("BLUEPIZZA24");
+  });
+  it("distinguishes best from favorite", () => {
+    expect(offlineSammyAnswer("best mutation + my favourite mutation")).toBe("HACKERYINGYANG");
+  });
+  it("includes ordered lists", () => {
+    expect(offlineSammyAnswer("sixteenth mutation + eighteenth machine + sixth rarity + second OG brainrot")).toBe("HACKERLOSTRADERSOGMEOWL");
+  });
+  it.each(["my age + newest brainrot", "my age +", "my age and my favorite food today", "my favorite color is not blue", "unknown riddle"])("does not guess %s", (riddle) => {
+    expect(offlineSammyAnswer(riddle)).toBeNull();
+  });
+  it("executes the complete generated script without any solve HTTP calls", () => {
+    const examples: Array<readonly [string, string | null]> = [
+      ...SAMMY_FACTS.map(([field, answer]) => [`What is my ${field}?`, answer] as const),
+      ["what brainrot is red and looks scared", "CHACHECHI"],
+      ["what brainrot come out and what event came out", "KEYMANJUPITER"],
+      ["Riddle: my cat name + my favorite drink + my age", "NOVAWATER24"],
+      ["my favorite color and my favorite food, my age", "BLUEPIZZA24"],
+      ["sixteenth mutation + eighteenth machine", "HACKERLOSTRADERS"],
+      ["my age + unknown", null], ["my age +", null], ["my age and my favorite food today", null],
+    ];
+    const assertions = examples.map(([riddle, answer]) => `assert(G.solveRiddle(${JSON.stringify(riddle)}) == ${answer === null ? "nil" : JSON.stringify(answer)}, ${JSON.stringify(riddle)})`).join("\n");
+    const lua = `local calls = 0
+local G = {__SAB_SOLVER_HOOKED=true}
+function getgenv() return G end
+function warn() end
+local service = {}
+function service:JSONDecode() error("JSON must not be used for offline solves") end
+function service:UrlEncode() error("HTTP encoding must not be used for offline solves") end
+game = {}
+function game:GetService() return service end
+function game:HttpGet() calls = calls + 1; error("No solve HTTP allowed") end
+function request() calls = calls + 1; error("No solve HTTP allowed") end
+${robloxScript("https://searchlight-riddle-compass.lovable.app")}
+${assertions}
+assert(calls == 0)
+print("OFFLINE_VERIFIED")`;
+    expect(execFileSync("lua", ["-"], { input: lua, encoding: "utf8" })).toContain("OFFLINE_VERIFIED");
+  });
+});

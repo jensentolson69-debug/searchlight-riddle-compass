@@ -39,3 +39,4 @@ use the editor.
 - Tracker refresh uses an authenticated managed hourly callback with a database lease, bounded same-origin asset reads, and literal-only parsing; retain the last good snapshot on failure and never execute tracker JavaScript.
 - Keep exact user-confirmed riddle aliases in the shared instant-riddles module and generate Lua lookup from it; unknown wording falls through to the full double-checked solver so local speed cannot introduce guessed answers.
 - Coalesce identical in-flight server solves with a bounded map and delete entries on settlement; saves duplicate AI work without caching unredeemed results.
+- Generate the script's offline facts and complete-clause compound lookup from `offline-sammy.ts`; the server keeps its existing strict lookup and cascade, while script solves never make HTTP calls or guess missing clauses.

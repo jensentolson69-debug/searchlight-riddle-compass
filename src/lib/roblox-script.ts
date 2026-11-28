@@ -2,7 +2,7 @@
 // loadstring(game:HttpGet(".../api/public/script.lua"))() instead of copy-pasting.
 // It uses game:HttpGet first (returns the body directly, no status-code checks),
 // and falls back to the executor's request() function.
-import { INSTANT_RIDDLES, instantRiddleDictionary } from "./instant-riddles";
+import { offlineSammyLua } from "./offline-sammy";
 
 export function robloxScript(baseUrl: string): string {
   return `-- SAB Riddle Solver + Sammy Admin Abuse notes
@@ -14,31 +14,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local G = (getgenv and getgenv()) or _G
 local BASE_URL = "${baseUrl}"
-local SOLVE_URL = BASE_URL .. "/api/public/solve"
 local NOTES_URL = BASE_URL .. "/api/public/aa-notes"
 local CONFIRM_URL = BASE_URL .. "/api/public/confirm-riddle"
 local pending = {}
-local instantAnswers = HttpService:JSONDecode([==[${JSON.stringify(instantRiddleDictionary())}]==])
-local instantRules = HttpService:JSONDecode([==[${JSON.stringify(INSTANT_RIDDLES)}]==])
-
-local function instantKey(text)
-    return (string.lower(text):gsub("[^a-z0-9+]", ""))
-end
-
-local function instantAnswer(text)
-    local key = instantKey(text)
-    local answer = instantAnswers[key]
-    if type(answer) ~= "string" or not string.match(answer, "^[A-Z0-9]+$") then return nil end
-    -- Independently verify the exact alias and canonical code before redeeming.
-    for _, rule in ipairs(instantRules) do
-        if rule.answer == answer then
-            for _, alias in ipairs(rule.riddles) do
-                if instantKey(alias) == key then return answer end
-            end
-        end
-    end
-    return nil
-end
+${offlineSammyLua()}
 
 local rawRequest = (syn and syn.request) or (http and http.request) or http_request or request or (fluxus and fluxus.request)
 
@@ -252,17 +231,7 @@ G.solveRiddle = function(riddleText)
         print("[AI Solver] Confirmed local answer (no waiting for internet)")
         return known
     end
-    local url = SOLVE_URL .. "?riddle=" .. HttpService:UrlEncode(riddleText)
-        .. "&mode=" .. HttpService:UrlEncode(tostring(G.AI_SPEED_MODE or "faster"))
-    local data = getJson(url)
-    if data and data.success ~= false then
-        local code = data.answer or data.code or data.result or data.response
-        if type(code) == "string" and code ~= "" then
-            if type(data.confirmation) == "string" then pending[code] = data.confirmation end
-            return code
-        end
-    end
-    warn("[AI Solver] No answer: " .. tostring(data and data.error or "no reply"))
+    warn("[AI Solver] Not in the offline dictionary; no internet request made")
     return nil
 end
 

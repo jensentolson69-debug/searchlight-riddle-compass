@@ -1,5 +1,8 @@
 # Riddle speed and AA updates
 
+- [x] Embed all existing Sammy/SAB facts and ordered lists in the Roblox script with offline compound lookup.
+- [x] Verify generated and served Lua answers known/compound riddles without HTTP and rejects unknown clauses; all 121 tests pass.
+
 - [x] Add exact, confirmed-answer lookup in the script and solver without guessing unfamiliar wording.
 - [x] Share simultaneous identical solve requests and retain double checks for new riddles.
 - [x] Test instant lookup, fallback, and the served script (57 tests, mobile page solves, Lua no-network checks); Roblox race performance requires in-game testing.
