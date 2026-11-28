@@ -2,6 +2,8 @@
 // loadstring(game:HttpGet(".../api/public/script.lua"))() instead of copy-pasting.
 // It uses game:HttpGet first (returns the body directly, no status-code checks),
 // and falls back to the executor's request() function.
+import { INSTANT_RIDDLES, instantRiddleDictionary } from "./instant-riddles";
+
 export function robloxScript(baseUrl: string): string {
   return `-- SAB Riddle Solver + Sammy Admin Abuse notes
 -- Load with: loadstring(game:HttpGet("${baseUrl}/api/public/script.lua"))()
@@ -16,6 +18,27 @@ local SOLVE_URL = BASE_URL .. "/api/public/solve"
 local NOTES_URL = BASE_URL .. "/api/public/aa-notes"
 local CONFIRM_URL = BASE_URL .. "/api/public/confirm-riddle"
 local pending = {}
+local instantAnswers = HttpService:JSONDecode([==[${JSON.stringify(instantRiddleDictionary())}]==])
+local instantRules = HttpService:JSONDecode([==[${JSON.stringify(INSTANT_RIDDLES)}]==])
+
+local function instantKey(text)
+    return (string.lower(text):gsub("[^a-z0-9+]", ""))
+end
+
+local function instantAnswer(text)
+    local key = instantKey(text)
+    local answer = instantAnswers[key]
+    if type(answer) ~= "string" or not string.match(answer, "^[A-Z0-9]+$") then return nil end
+    -- Independently verify the exact alias and canonical code before redeeming.
+    for _, rule in ipairs(instantRules) do
+        if rule.answer == answer then
+            for _, alias in ipairs(rule.riddles) do
+                if instantKey(alias) == key then return answer end
+            end
+        end
+    end
+    return nil
+end
 
 local rawRequest = (syn and syn.request) or (http and http.request) or http_request or request or (fluxus and fluxus.request)
 
@@ -223,6 +246,12 @@ end
 -- SOLVE A RIDDLE (returns the code, or nil)
 -- ============================================================
 G.solveRiddle = function(riddleText)
+    if type(riddleText) ~= "string" or riddleText == "" then return nil end
+    local known = instantAnswer(riddleText)
+    if known then
+        print("[AI Solver] Confirmed local answer (no waiting for internet)")
+        return known
+    end
     local url = SOLVE_URL .. "?riddle=" .. HttpService:UrlEncode(riddleText)
         .. "&mode=" .. HttpService:UrlEncode(tostring(G.AI_SPEED_MODE or "faster"))
     local data = getJson(url)

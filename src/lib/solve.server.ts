@@ -15,6 +15,8 @@ import { isUnknown, quickTrackerCode } from "./tracker-reply";
 import { loadTrackerDatabase } from "./tracker-sync.server";
 import { factsVersion, loadConfirmedRiddle } from "./riddle-cache.server";
 import { raceConfirmed } from "./riddle-cache";
+import { instantRiddleAnswer } from "./instant-riddles";
+import { createSolveCoalescer } from "./solve-inflight";
 
 // The user's own Sammy / game facts (from the original solver). Corrected per the user: cat = NOVA,
 // "best brainrot" = STRAWBERRYELEPHANT.
@@ -230,7 +232,17 @@ async function checkTwice(key: string, system: string, riddle: string, withSearc
   return { code: agreed, candidates, error: hardError };
 }
 
-export async function solveRiddle(riddle: string): Promise<SolveResult> {
+const coalesceSolve = createSolveCoalescer<SolveResult>();
+
+export function solveRiddle(riddle: string): Promise<SolveResult> {
+  return coalesceSolve(riddle, () => solveUnshared(riddle));
+}
+
+async function solveUnshared(riddle: string): Promise<SolveResult> {
+  const instant = instantRiddleAnswer(riddle);
+  if (instant) {
+    return { answer: instant, error: null, status: 200, source: "database", factsVersion: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}`) };
+  }
   const controller = new AbortController();
   const savedPromise = loadConfirmedRiddle(riddle);
   const contextPromise = Promise.all([loadAaNotesText(), loadTrackerDatabase()]).then(async ([aaNotes, trackerDatabase]) => ({

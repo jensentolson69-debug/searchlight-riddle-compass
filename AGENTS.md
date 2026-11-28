@@ -37,3 +37,5 @@ use the editor.
 - Riddle lookup races a versioned, redemption-confirmed cache against tracker Ask AI and double-checked database extraction; Google remains last and uncorroborated answers are rejected — preserve correctness while returning repeated answers early.
 - Cache writes require a short-lived server-signed solve ticket and explicit script redemption success; exact normalized keys and source-version hashes prevent arbitrary answer injection and stale facts.
 - Tracker refresh uses an authenticated managed hourly callback with a database lease, bounded same-origin asset reads, and literal-only parsing; retain the last good snapshot on failure and never execute tracker JavaScript.
+- Keep exact user-confirmed riddle aliases in the shared instant-riddles module and generate Lua lookup from it; unknown wording falls through to the full double-checked solver so local speed cannot introduce guessed answers.
+- Coalesce identical in-flight server solves with a bounded map and delete entries on settlement; saves duplicate AI work without caching unredeemed results.

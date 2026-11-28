@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { instantRiddleAnswer } from "@/lib/instant-riddles";
+
+describe("exact user-confirmed instant answers", () => {
+  it("cat plus age plus best brainrot", () => expect(instantRiddleAnswer("what my cat name + my age + the best brainrot")).toBe("NOVA24STRAWBERRYELEPHANT"));
+  it("username plus best brainrot plus favourite mutation", () => expect(instantRiddleAnswer("What my username best brainrot in the game and my favourite mutation")).toBe("SPYDERSAMMYSTRAWBERRYELEPHANTYINGYANG"));
+  it("best mutation is HACKER", () => expect(instantRiddleAnswer("What is the best mutation?")).toBe("HACKER"));
+  it("favourite mutation remains YINGYANG", () => expect(instantRiddleAnswer("What is my favourite mutation?")).toBe("YINGYANG"));
+  it("favourite brainrot is MEOWL", () => expect(instantRiddleAnswer("What is Sammy's favorite brainrot?")).toBe("MEOWL"));
+  it("best brainrot remains Strawberry Elephant", () => expect(instantRiddleAnswer("What is the best brainrot?")).toBe("STRAWBERRYELEPHANT"));
+  it("best Secret Lucky Block brainrot", () => expect(instantRiddleAnswer("What is the best brainrot what you can get from a secret lucky block?")).toBe("CELESTIALPEGASUS"));
+  it("red scared brainrot", () => expect(instantRiddleAnswer("What brainrot is red and looks scared?")).toBe("CHACHECHI"));
+  it("nerfed Secret Lucky Block brainrot", () => expect(instantRiddleAnswer("What brainrot from a secret lucky block got nerfed last time?")).toBe("LASECRETCOMBINASION"));
+  it("brainrot and event", () => expect(instantRiddleAnswer("What brainrot come out and what event came out?")).toBe("KEYMANJUPITER"));
+  it("never matches a known answer when another unanswered part is added", () => expect(instantRiddleAnswer("What is the best mutation + newest brainrot?")).toBeNull());
+  it("does not fuzzy-match a changed event question", () => expect(instantRiddleAnswer("What brainrot came out and what event came out today?")).toBeNull());
+});

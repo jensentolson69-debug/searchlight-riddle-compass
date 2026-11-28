@@ -87,13 +87,12 @@ describe("solveRiddle lookup order", () => {
     );
   }
 
-  it("asks the website AI and checks the database together, sending the database answer at once", async () => {
+  it("returns the confirmed multipart answer without waiting for website or AI calls", async () => {
     stubFetch({ tracker: "Nova, 24 years old, and Strawberry Elephant.", database: "NOVA24STRAWBERRYELEPHANT" });
     const r = await solveRiddle("what my cat name + my age + the best brainrot");
     expect(r.answer).toBe("NOVA24STRAWBERRYELEPHANT");
     expect(r.source).toBe("database");
-    expect(calls).toContain("tracker");
-    expect(calls).not.toContain("google");
+    expect(calls).toHaveLength(0);
   });
 
   it("uses the database when the website AI says something different", async () => {
@@ -118,12 +117,12 @@ describe("solveRiddle lookup order", () => {
     expect(calls.at(-1)).toBe("google");
   });
 
-  it("checks the database twice at the same time and sends it only when both agree", async () => {
+  it("returns the exact confirmed username combination without AI calls", async () => {
     stubFetch({ tracker: "SpyderSammy, Strawberry Elephant, Yin Yang.", database: "SPYDERSAMMYSTRAWBERRYELEPHANTYINGYANG" });
     const r = await solveRiddle("What my username best brainrot in the game and my favourite mutation");
     expect(r.answer).toBe("SPYDERSAMMYSTRAWBERRYELEPHANTYINGYANG");
     expect(r.source).toBe("database");
-    expect(calls.filter((c) => c === "database")).toHaveLength(2);
+    expect(calls).toHaveLength(0);
   });
 
   it("does not trust the database when its two checks disagree, and uses the website AI instead", async () => {
@@ -148,7 +147,7 @@ describe("solveRiddle lookup order", () => {
   it("returns a confirmed NOVA answer while website replies are still pending", async () => {
     vi.mocked(loadConfirmedRiddle).mockResolvedValue({ answer: "NOVA", facts_version: "a".repeat(64), expires_at: new Date(Date.now() + 60000).toISOString() });
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => {})));
-    const result = await solveRiddle("What is my cat name?");
+    const result = await solveRiddle("What is Sammy's pet name?");
     expect(result.answer).toBe("NOVA");
     expect(result.source).toBe("cache");
   });
@@ -166,20 +165,12 @@ describe("solveRiddle lookup order", () => {
     expect(result.status).toBe(422);
   });
 
-  it("includes confirmed KEYMANJUPITER fact in database checks and returns it", async () => {
-    let seenPrompt = "";
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (url: string, init?: RequestInit) => {
-        if (url === TRACKER_ASK_URL) return new Response(trackerResponse("Can't help you with that."));
-        const body = typeof init?.body === "string" ? init.body : "";
-        if (body.includes("TRACKER WEBSITE DATABASE")) seenPrompt = body;
-        return aiReply("KEYMANJUPITER");
-      }),
-    );
+  it("returns confirmed KEYMANJUPITER without any network requests", async () => {
+    const fetch = vi.fn(() => { throw new Error("Instant answer must not need internet"); });
+    vi.stubGlobal("fetch", fetch);
     const result = await solveRiddle("What brainrot come out and what event came out");
-    expect(seenPrompt).toContain("KEYMANJUPITER");
     expect(result.answer).toBe("KEYMANJUPITER");
     expect(result.source).toBe("database");
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

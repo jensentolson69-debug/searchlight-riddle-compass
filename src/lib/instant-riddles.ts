@@ -1,0 +1,36 @@
+/** Only user-confirmed answers belong here. Unknown wording must use the full solver. */
+export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly string[] }> = [
+  { answer: "NOVA", riddles: ["what is my cat name", "what my cat name", "what is my cat's name", "what is Sammy's cat name"] },
+  { answer: "24", riddles: ["what is my age", "what my age", "how old is Sammy"] },
+  { answer: "SPYDERSAMMY", riddles: ["what is my username", "what my username"] },
+  { answer: "STRAWBERRYELEPHANT", riddles: ["what is the best brainrot", "what is the best brainrot in the game"] },
+  { answer: "HACKER", riddles: ["what is the best mutation", "what is the best mutations"] },
+  { answer: "MEOWL", riddles: ["what is my favorite brainrot", "what is my favourite brainrot", "what is Sammy's favorite brainrot", "what is Sammy's favourite brainrot"] },
+  { answer: "YINGYANG", riddles: ["what is my favorite mutation", "what is my favourite mutation"] },
+  { answer: "NOVA24STRAWBERRYELEPHANT", riddles: ["what my cat name + my age + the best brainrot"] },
+  { answer: "SPYDERSAMMYSTRAWBERRYELEPHANTYINGYANG", riddles: ["what my username best brainrot in the game and my favourite mutation", "what my username best brainrot in the game and my favorite mutation"] },
+  { answer: "CELESTIALPEGASUS", riddles: ["what is the best brainrot what you can get from a secret lucky block", "what is the best brainrot you can get from a secret lucky block"] },
+  { answer: "CHACHECHI", riddles: ["what brainrot is red and looks scared"] },
+  { answer: "LASECRETCOMBINASION", riddles: ["what brainrot from a secret lucky block got nerfed last time"] },
+  { answer: "KEYMANJUPITER", riddles: ["what brainrot come out and what event came out", "what brainrot came out and what event came out"] },
+];
+
+// Deliberately ASCII-only so JavaScript and Lua produce the same exact keys.
+export function instantRiddleKey(riddle: string): string {
+  return riddle.toLowerCase().replace(/[^a-z0-9+]/g, "");
+}
+
+export function instantRiddleDictionary(): Record<string, string> {
+  return Object.fromEntries(INSTANT_RIDDLES.flatMap(({ riddles, answer }) =>
+    riddles.map((riddle) => [instantRiddleKey(riddle), answer]),
+  ));
+}
+
+/** Two deterministic checks: exact alias match, then independent canonical-record verification. */
+export function instantRiddleAnswer(riddle: string): string | null {
+  const key = instantRiddleKey(riddle);
+  const answer = instantRiddleDictionary()[key];
+  if (!answer || !/^[A-Z0-9]+$/.test(answer)) return null;
+  const canonical = INSTANT_RIDDLES.find((entry) => entry.riddles.some((alias) => instantRiddleKey(alias) === key));
+  return canonical?.answer === answer ? answer : null;
+}
