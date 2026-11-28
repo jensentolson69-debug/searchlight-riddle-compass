@@ -165,4 +165,21 @@ describe("solveRiddle lookup order", () => {
     expect(result.answer).toBeNull();
     expect(result.status).toBe(422);
   });
+
+  it("includes confirmed KEYMANJUPITER fact in database checks and returns it", async () => {
+    let seenPrompt = "";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === TRACKER_ASK_URL) return new Response(trackerResponse("Can't help you with that."));
+        const body = typeof init?.body === "string" ? init.body : "";
+        if (body.includes("TRACKER WEBSITE DATABASE")) seenPrompt = body;
+        return aiReply("KEYMANJUPITER");
+      }),
+    );
+    const result = await solveRiddle("What brainrot come out and what event came out");
+    expect(seenPrompt).toContain("KEYMANJUPITER");
+    expect(result.answer).toBe("KEYMANJUPITER");
+    expect(result.source).toBe("database");
+  });
 });
