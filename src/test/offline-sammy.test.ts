@@ -4,6 +4,11 @@ import { offlineSammyAnswer, SAMMY_FACTS } from "@/lib/offline-sammy";
 import { robloxScript } from "@/lib/roblox-script";
 
 describe("full offline Sammy dictionary", () => {
+  it("answers the SAB abbreviation locally without guessing missing clauses", () => {
+    expect(offlineSammyAnswer("What does SAB stand for")).toBe("STEALABRAINROT");
+    expect(offlineSammyAnswer("What does SAB stand for + my age")).toBe("STEALABRAINROT24");
+    expect(offlineSammyAnswer("What does SAB stand for + unknown")).toBeNull();
+  });
   it("uses the confirmed limited quantity elephant without guessing missing clauses", () => {
     expect(offlineSammyAnswer("What was the limited quantity elephant")).toBe("SPYDERELEPHANT");
     expect(offlineSammyAnswer("What was the limited quantity elephant + my age")).toBe("SPYDERELEPHANT24");
@@ -57,6 +62,12 @@ describe("full offline Sammy dictionary", () => {
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
     const examples: Array<readonly [string, string | null]> = [
+      ["What does SAB stand for", "STEALABRAINROT"],
+      ["WHAT DOES SAB STAND FOR?", "STEALABRAINROT"],
+      ["what does sab mean", "STEALABRAINROT"],
+      ["what is SAB short for", "STEALABRAINROT"],
+      ["What does SAB stand for + my age", "STEALABRAINROT24"],
+      ["What does SAB stand for + unknown", null],
       ["What was the limited quantity elephant", "SPYDERELEPHANT"],
       ["What was the limited quantity elephant + my age", "SPYDERELEPHANT24"],
       ["What was the limited quantity elephant + unknown", null],

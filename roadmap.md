@@ -1,5 +1,6 @@
 # Riddle speed and AA updates
 
+- [x] Add SAB abbreviation STEALABRAINROT to shared instant/server/script answers; verified 128 tests, mobile page, both solve links and actually hosted Lua with zero HTTP lookups; existing redemption-confirmed repeat-cache tests pass (real Roblox redemption timing remains untested).
 - [x] Add confirmed limited-quantity elephant SPYDERELEPHANT to instant/server/script answers; verified 112 tests, generated Lua with zero HTTP calls, mobile page and both solve links.
 - [x] Save confirmed summer-reskin answer DRAGONAQUANINI in shared instant lookup and server overrides; verified 230 tests, page, both solve links and served script lookup with zero HTTP calls.
 - [x] Add confirmed soccer-board answer ESOKGOALA32.5M, preserving its decimal in server, signed confirmation tickets and offline script answers.
