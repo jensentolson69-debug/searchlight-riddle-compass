@@ -12,6 +12,7 @@ export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly 
   { answer: "CELESTIALPEGASUS", riddles: ["what is the best brainrot what you can get from a secret lucky block", "what is the best brainrot you can get from a secret lucky block"] },
   { answer: "CHACHECHI", riddles: ["what brainrot is red and looks scared"] },
   { answer: "LOVELOVEBEAR", riddles: ["what brainrot has a rose in his mouth", "what brainrot has a rose in its mouth"] },
+  { answer: "TUNGTUNGTUNGSAHUR", riddles: ["what brainrot was removed because of copyright", "what brainrot was removed beacuse of copyright"] },
   { answer: "LASECRETCOMBINASION", riddles: ["what brainrot from a secret lucky block got nerfed last time"] },
   { answer: "KEYMANJUPITER", riddles: ["what brainrot come out and what event came out", "what brainrot came out and what event came out"] },
 ];

@@ -44,6 +44,9 @@ describe("full offline Sammy dictionary", () => {
     const examples: Array<readonly [string, string | null]> = [
       ...SAMMY_FACTS.map(([field, answer]) => [`What is my ${field}?`, answer] as const),
       ["what brainrot is red and looks scared", "CHACHECHI"],
+      ["What brainrot was removed beacuse of copyright", "TUNGTUNGTUNGSAHUR"],
+      ["What brainrot was removed because of copyright", "TUNGTUNGTUNGSAHUR"],
+      ["What brainrot was removed beacuse of copyright + my age", "TUNGTUNGTUNGSAHUR24"],
       ["What brainrot has a rose in his mouth?", "LOVELOVEBEAR"],
       ["What brainrot has a rose in its mouth?", "LOVELOVEBEAR"],
       ["What brainrot has a rose in his mouth + my age", "LOVELOVEBEAR24"],

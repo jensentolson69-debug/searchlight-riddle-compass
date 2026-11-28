@@ -10,6 +10,7 @@ describe("exact user-confirmed instant answers", () => {
   it("best brainrot remains Strawberry Elephant", () => expect(instantRiddleAnswer("What is the best brainrot?")).toBe("STRAWBERRYELEPHANT"));
   it("best Secret Lucky Block brainrot", () => expect(instantRiddleAnswer("What is the best brainrot what you can get from a secret lucky block?")).toBe("CELESTIALPEGASUS"));
   it("red scared brainrot", () => expect(instantRiddleAnswer("What brainrot is red and looks scared?")).toBe("CHACHECHI"));
+  it.each(["What brainrot was removed because of copyright", "What brainrot was removed beacuse of copyright"])("uses confirmed copyright-removal answer for %s", (riddle) => expect(instantRiddleAnswer(riddle)).toBe("TUNGTUNGTUNGSAHUR"));
   it.each(["What brainrot has a rose in his mouth?", "What brainrot has a rose in its mouth?"])("uses confirmed LOVELOVEBEAR for %s", (riddle) => expect(instantRiddleAnswer(riddle)).toBe("LOVELOVEBEAR"));
   it("nerfed Secret Lucky Block brainrot", () => expect(instantRiddleAnswer("What brainrot from a secret lucky block got nerfed last time?")).toBe("LASECRETCOMBINASION"));
   it("brainrot and event", () => expect(instantRiddleAnswer("What brainrot come out and what event came out?")).toBe("KEYMANJUPITER"));
