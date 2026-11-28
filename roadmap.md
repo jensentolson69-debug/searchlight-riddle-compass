@@ -1,5 +1,9 @@
 # Riddle speed and AA updates
 
+- [x] Add 380 sourced brainrot appearances and 60 complete identity clues for 47 brainrots to offline script and online context, rejecting vague descriptions.
+- [x] Reduce fallback waiting with stage budgets, concurrent prose interpretation and constant-time exact checks; retain double checks, source priority and Google-last behavior.
+- [x] Verify 170 tests, actual served offline Lua without HTTP, page compound answer (0.13s), and an unfamiliar appearance paraphrase (MEOWL, 1.05s); timings are local observations, not guarantees.
+
 - [x] Expand offline game knowledge with sourced catalog rarities, recipes, income, gear, mutations, traits, mechanics, rebirths and dated updates; uncertain details stay contextual, not guessed offline codes.
 - [x] Verify expanded offline Lua and online game context (145 tests; actual hosted Lua runs with zero solve HTTP; page returns HACKERSLAP without runtime errors).
 

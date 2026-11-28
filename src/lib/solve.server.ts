@@ -15,9 +15,11 @@ import { isUnknown, quickTrackerCode } from "./tracker-reply";
 import { loadTrackerDatabase } from "./tracker-sync.server";
 import { factsVersion, loadConfirmedRiddle } from "./riddle-cache.server";
 import { raceConfirmed } from "./riddle-cache";
-import { instantRiddleAnswer } from "./instant-riddles";
+import { offlineSammyAnswer } from "./offline-sammy";
 import { createSolveCoalescer } from "./solve-inflight";
 import { GAME_KNOWLEDGE_VERSION, gameKnowledgeContext } from "./game-knowledge";
+import { GatewayError, generateChatCompletion } from "@lovable.dev/ai-gateway";
+import { SOLVE_BUDGETS, withinSolveBudget } from "./solve-budget";
 
 // The user's own Sammy / game facts (from the original solver). Corrected per the user: cat = NOVA,
 // "best brainrot" = STRAWBERRYELEPHANT.
@@ -114,7 +116,11 @@ ${OWN_FACTS}
 const CONFIRMED = `"best brainrot" = STRAWBERRYELEPHANT. "best mutation" = HACKER (not YINGYANG). Best brainrot from a Secret Lucky Block = CELESTIALPEGASUS. Brainrot that is red and looks scared = CHACHECHI. Brainrot from a Secret Lucky Block that got nerfed last time = LASECRETCOMBINASION. What brainrot came out and what event came out = KEYMANJUPITER. Sammy's favourite/favorite brainrot = MEOWL (not STRAWBERRYELEPHANT). Sammy's cat = NOVA. Sammy's age = 24. Sammy's username = SPYDERSAMMY. Sammy's favourite mutation = YINGYANG (spelled exactly YINGYANG).`;
 
 /** Database check: confirmed overrides + live Admin Abuse notes + user's list + tracker Database. */
-function buildDatabasePrompt(aaNotes: string, trackerDatabase = TRACKER_DATABASE, riddle = ""): string {
+function buildDatabasePrompt(
+  aaNotes: string,
+  trackerDatabase = TRACKER_DATABASE,
+  riddle = "",
+): string {
   const aaSection = aaNotes
     ? `\n\n=== LIVE ADMIN ABUSE NOTES (Sammy talking in-game about new updates/stuff — newest facts) ===\n${aaNotes}`
     : "";
@@ -178,61 +184,71 @@ export type SolveResult = {
 type AiResult = { code: string | null; error: SolveResult | null };
 
 async function callAi(
-  key: string,
   system: string,
   riddle: string,
   withSearch: boolean,
-  model: string = MODEL,
+  model: typeof MODEL | typeof CHECK_MODEL = MODEL,
   signal?: AbortSignal,
+  budget: number = SOLVE_BUDGETS.database,
 ): Promise<AiResult> {
-  const r = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-    method: "POST",
-    ...(signal ? { signal } : {}),
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
-      "X-Lovable-AIG-SDK": "fetch",
+  return withinSolveBudget(
+    async (requestSignal): Promise<AiResult> => {
+      try {
+        const reply = await generateChatCompletion(
+          {
+            model,
+            ...(withSearch ? { tools: [{ type: "google_search" }] } : {}),
+            messages: [
+              { role: "system", content: system },
+              { role: "user", content: riddle.slice(0, 1000) },
+            ],
+            temperature: 0,
+            // 50 (the original cap) returned empty content whenever Google Search ran: the model hit
+            // MAX_TOKENS before writing the answer. The prompt and cleanAnswer still keep answers short.
+            max_tokens: 400,
+          },
+          { signal: requestSignal, maxRetries: 0 },
+        );
+        return { code: cleanAnswer(reply.choices?.[0]?.message?.content), error: null };
+      } catch (error) {
+        if (requestSignal.aborted) return { code: null, error: null };
+        const status = error instanceof GatewayError ? error.httpStatus : undefined;
+        if (status === 402)
+          return { code: null, error: { answer: null, error: "Out of AI credits", status: 402 } };
+        if (status === 429)
+          return { code: null, error: { answer: null, error: "Rate limited", status: 429 } };
+        if (status === 403)
+          return { code: null, error: { answer: null, error: "AI access denied", status: 403 } };
+        console.error("AI solve failed", error instanceof GatewayError ? error.code : "unexpected");
+        return { code: null, error: { answer: null, error: "AI request failed", status: 500 } };
+      }
     },
-    body: JSON.stringify({
-      model,
-      stream: false,
-      ...(withSearch ? { tools: [{ type: "google_search" }] } : {}),
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: riddle.slice(0, 1000) },
-      ],
-      temperature: 0,
-      // 50 (the original cap) returned empty content whenever Google Search ran: the model hit
-      // MAX_TOKENS before writing the answer. The prompt and cleanAnswer still keep answers short.
-      max_tokens: 400,
-    }),
-  });
-
-  if (!r.ok) {
-    const body = await r.text().catch(() => "");
-    if (r.status === 402) return { code: null, error: { answer: null, error: "Out of AI credits", status: 402 } };
-    if (r.status === 429) return { code: null, error: { answer: null, error: "Rate limited", status: 429 } };
-    console.error("AI gateway error", r.status, body.slice(0, 300));
-    // Not 502: the preview proxy replaces 502 bodies with its own HTML error page.
-    return { code: null, error: { answer: null, error: `AI error ${r.status}`, status: 500 } };
-  }
-
-  const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
-  return { code: cleanAnswer(j.choices?.[0]?.message?.content), error: null };
+    budget,
+    { code: null, error: null },
+    signal,
+  );
 }
 
 type Checked = { code: string | null; candidates: string[]; error: SolveResult | null };
 
 /** Ask two models at once; `code` is set only when both give the same real answer. */
-async function checkTwice(key: string, system: string, riddle: string, withSearch: boolean, signal?: AbortSignal): Promise<Checked> {
+async function checkTwice(
+  system: string,
+  riddle: string,
+  withSearch: boolean,
+  signal?: AbortSignal,
+  budget: number = SOLVE_BUDGETS.database,
+): Promise<Checked> {
   const [a, b] = await Promise.all([
-    callAi(key, system, riddle, withSearch, MODEL, signal),
-    callAi(key, system, riddle, withSearch, CHECK_MODEL, signal),
+    callAi(system, riddle, withSearch, MODEL, signal, budget),
+    callAi(system, riddle, withSearch, CHECK_MODEL, signal, budget),
   ]);
   const candidates = [a.code, b.code].filter((c): c is string => !isUnknown(c));
-  const agreed = candidates.length === 2 && candidates[0] === candidates[1] ? candidates[0] ?? null : null;
+  const agreed =
+    candidates.length === 2 && candidates[0] === candidates[1] ? (candidates[0] ?? null) : null;
   // Stop only when BOTH checks hit credits/rate limits; one failed check just means "not confirmed".
-  const hardError = a.error && b.error ? ([a.error, b.error].find((e) => e.status !== 500) ?? null) : null;
+  const hardError =
+    a.error && b.error ? ([a.error, b.error].find((e) => e.status !== 500) ?? null) : null;
   return { code: agreed, candidates, error: hardError };
 }
 
@@ -243,23 +259,53 @@ export function solveRiddle(riddle: string): Promise<SolveResult> {
 }
 
 async function solveUnshared(riddle: string): Promise<SolveResult> {
-  const instant = instantRiddleAnswer(riddle);
+  const instant = offlineSammyAnswer(riddle);
   if (instant) {
-    return { answer: instant, error: null, status: 200, source: "database", factsVersion: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}`) };
+    return {
+      answer: instant,
+      error: null,
+      status: 200,
+      source: "database",
+      factsVersion: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}\n${GAME_KNOWLEDGE_VERSION}`),
+    };
   }
   const controller = new AbortController();
   const savedPromise = loadConfirmedRiddle(riddle);
-  const contextPromise = Promise.all([loadAaNotesText(), loadTrackerDatabase()]).then(async ([aaNotes, trackerDatabase]) => ({
-    aaNotes, trackerDatabase, version: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}\n${aaNotes}\n${trackerDatabase}\n${GAME_KNOWLEDGE_VERSION}`),
-  }));
+  const contextPromise = Promise.all([loadAaNotesText(), loadTrackerDatabase()]).then(
+    async ([aaNotes, trackerDatabase]) => ({
+      aaNotes,
+      trackerDatabase,
+      version: await factsVersion(
+        `${CONFIRMED}\n${OWN_FACTS}\n${aaNotes}\n${trackerDatabase}\n${GAME_KNOWLEDGE_VERSION}`,
+      ),
+    }),
+  );
   // Website requests begin immediately, alongside the saved-answer lookup. Google stays last.
-  const trackerReplies = Promise.all([askTracker(riddle, controller.signal), askTracker(riddle, controller.signal)]);
-  const cached = Promise.all([savedPromise, contextPromise]).then(([saved, context]): SolveResult | null => {
-    if (!saved || saved.facts_version !== context.version || Date.parse(saved.expires_at) <= Date.now()) return null;
-    controller.abort();
-    return { answer: saved.answer, error: null, status: 200, source: "cache", factsVersion: context.version };
-  });
-  const fresh = solveFresh(riddle, contextPromise, trackerReplies, controller.signal);
+  const trackerReplies = Promise.all([
+    askTracker(riddle, controller.signal),
+    askTracker(riddle, controller.signal),
+  ]);
+  const cached = Promise.all([savedPromise, contextPromise]).then(
+    ([saved, context]): SolveResult | null => {
+      if (
+        !saved ||
+        saved.facts_version !== context.version ||
+        Date.parse(saved.expires_at) <= Date.now()
+      )
+        return null;
+      controller.abort();
+      return {
+        answer: saved.answer,
+        error: null,
+        status: 200,
+        source: "cache",
+        factsVersion: context.version,
+      };
+    },
+  );
+  const fresh = solveFresh(riddle, contextPromise, trackerReplies, controller.signal).finally(() =>
+    controller.abort(),
+  );
   return raceConfirmed(cached, fresh);
 }
 
@@ -270,41 +316,71 @@ async function solveFresh(
   signal: AbortSignal,
 ): Promise<SolveResult> {
   const { aaNotes, trackerDatabase, version } = await contextPromise;
-  const key = process.env["LOVABLE_API_KEY"];
-  if (!key) return { answer: null, error: "AI not configured", status: 500 };
   const ok = (answer: string, source: SolveSource, extra: object = {}): SolveResult => {
     console.log(`solve: ${source}`, JSON.stringify({ riddle, answer, ...extra }));
     return { answer, error: null, status: 200, source, factsVersion: version };
   };
 
-  // Ask the website AI and check the database (twice, in parallel) at the same time.
-  const fromDb = await checkTwice(key, buildDatabasePrompt(aaNotes, trackerDatabase, riddle), riddle, false, signal);
+  // Interpret prose alongside database checks, not as another sequential AI stage.
+  // The result remains gated by database priority and independent corroboration below.
+  const interpretedTracker = trackerReplies.then(async ([reply, second]) => {
+    if (!reply) return { reply, second, read: null };
+    if (quickTrackerCode(riddle, reply)) return { reply, second, read: null };
+    const read = await checkTwice(
+      extractPrompt(reply),
+      riddle,
+      false,
+      signal,
+      SOLVE_BUDGETS.extract,
+    );
+    return { reply, second, read };
+  });
+  const fromDb = await checkTwice(
+    buildDatabasePrompt(aaNotes, trackerDatabase, riddle),
+    riddle,
+    false,
+    signal,
+  );
   if (fromDb.error) return fromDb.error;
 
   // Both database checks agree: it wins even over the website AI, so send it right away.
   if (fromDb.code) return ok(fromDb.code, "database");
 
   // Otherwise use the website AI's answer, read twice when it is a sentence.
-  const [trackerReply, secondReply] = await trackerReplies;
+  const { reply: trackerReply, second: secondReply, read: earlyRead } = await interpretedTracker;
   let trackerCode: string | null = null;
   if (trackerReply) {
     trackerCode = quickTrackerCode(riddle, trackerReply);
-    if (trackerCode && trackerCode !== quickTrackerCode(riddle, secondReply ?? "") && !fromDb.candidates.includes(trackerCode)) trackerCode = null;
+    if (
+      trackerCode &&
+      trackerCode !== quickTrackerCode(riddle, secondReply ?? "") &&
+      !fromDb.candidates.includes(trackerCode)
+    )
+      trackerCode = null;
     if (!trackerCode) {
-      const read = await checkTwice(key, extractPrompt(trackerReply), riddle, false, signal);
-      if (read.error) return read.error;
-      // The two readings disagree: take the one a database check also gave.
-      trackerCode = read.code ?? read.candidates.find((c) => fromDb.candidates.includes(c)) ?? null;
+      const read = earlyRead;
+      if (read) {
+        if (read.error) return read.error;
+        // The two readings disagree: take the one a database check also gave.
+        trackerCode =
+          read.code ?? read.candidates.find((c) => fromDb.candidates.includes(c)) ?? null;
+      }
     }
-    if (trackerCode && !isUnknown(trackerCode)) return ok(trackerCode, "tracker", { trackerReply, db: fromDb.candidates });
+    if (trackerCode && !isUnknown(trackerCode))
+      return ok(trackerCode, "tracker", { trackerReply, db: fromDb.candidates });
   }
 
   // Neither knows: Google Search, also checked twice.
-  const fromGoogle = await checkTwice(key, buildGooglePrompt(aaNotes), riddle, true, signal);
+  const fromGoogle = await checkTwice(
+    `${buildGooglePrompt(aaNotes)}\n${gameKnowledgeContext(riddle)}`,
+    riddle,
+    true,
+    signal,
+    SOLVE_BUDGETS.google,
+  );
   if (fromGoogle.error) return fromGoogle.error;
   const known = [...fromDb.candidates];
-  const googleCode =
-    fromGoogle.code ?? fromGoogle.candidates.find((c) => known.includes(c));
+  const googleCode = fromGoogle.code ?? fromGoogle.candidates.find((c) => known.includes(c));
   if (!googleCode) return { answer: null, error: "No answer found", status: 422 };
   return ok(googleCode, "google", { trackerReply, google: fromGoogle.candidates });
 }

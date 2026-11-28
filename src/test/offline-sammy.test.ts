@@ -8,18 +8,32 @@ describe("full offline Sammy dictionary", () => {
     expect(offlineSammyAnswer(`What is my ${field}?`)).toBe(answer);
   });
   it("combines cat, drink and age in order", () => {
-    expect(offlineSammyAnswer("Riddle: what is my cat name + my favorite drink + my age")).toBe("NOVAWATER24");
+    expect(offlineSammyAnswer("Riddle: what is my cat name + my favorite drink + my age")).toBe(
+      "NOVAWATER24",
+    );
   });
   it("supports and and comma separators", () => {
-    expect(offlineSammyAnswer("my favorite color and my favorite food, my age")).toBe("BLUEPIZZA24");
+    expect(offlineSammyAnswer("my favorite color and my favorite food, my age")).toBe(
+      "BLUEPIZZA24",
+    );
   });
   it("distinguishes best from favorite", () => {
     expect(offlineSammyAnswer("best mutation + my favourite mutation")).toBe("HACKERYINGYANG");
   });
   it("includes ordered lists", () => {
-    expect(offlineSammyAnswer("sixteenth mutation + eighteenth machine + sixth rarity + second OG brainrot")).toBe("HACKERLOSTRADERSOGMEOWL");
+    expect(
+      offlineSammyAnswer(
+        "sixteenth mutation + eighteenth machine + sixth rarity + second OG brainrot",
+      ),
+    ).toBe("HACKERLOSTRADERSOGMEOWL");
   });
-  it.each(["my age + newest brainrot", "my age +", "my age and my favorite food today", "my favorite color is not blue", "unknown riddle"])("does not guess %s", (riddle) => {
+  it.each([
+    "my age + newest brainrot",
+    "my age +",
+    "my age and my favorite food today",
+    "my favorite color is not blue",
+    "unknown riddle",
+  ])("does not guess %s", (riddle) => {
     expect(offlineSammyAnswer(riddle)).toBeNull();
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
@@ -27,6 +41,16 @@ describe("full offline Sammy dictionary", () => {
       ...SAMMY_FACTS.map(([field, answer]) => [`What is my ${field}?`, answer] as const),
       ["what brainrot is red and looks scared", "CHACHECHI"],
       ["what brainrot come out and what event came out", "KEYMANJUPITER"],
+      ["what brainrot is a red table with arms and legs", "CHACHECHI"],
+      ["what brainrot is a red table with arms and legs + my age", "CHACHECHI24"],
+      ["what brainrot is a red table with arms and legs and my age", "CHACHECHI24"],
+      ["what brainrot looks like an owl with the head of a calico cat", "MEOWL"],
+      ["which brainrot is a shark with three legs and blue shoes", "TRALALEROTRALALA"],
+      [
+        "what brainrot looks like an elephant with strawberry skin + my age",
+        "STRAWBERRYELEPHANT24",
+      ],
+      ["what brainrot is red", null],
       ["Riddle: my cat name + my favorite drink + my age", "NOVAWATER24"],
       ["my favorite color and my favorite food, my age", "BLUEPIZZA24"],
       ["sixteenth mutation + eighteenth machine", "HACKERLOSTRADERS"],
@@ -36,9 +60,16 @@ describe("full offline Sammy dictionary", () => {
       ["what is the recipe for Ball Bros", null],
       ["what is the recipe for Timmy Bros", null],
       ["Update 77 brainrot", null],
-      ["my age + unknown", null], ["my age +", null], ["my age and my favorite food today", null],
+      ["my age + unknown", null],
+      ["my age +", null],
+      ["my age and my favorite food today", null],
     ];
-    const assertions = examples.map(([riddle, answer]) => `assert(G.solveRiddle(${JSON.stringify(riddle)}) == ${answer === null ? "nil" : JSON.stringify(answer)}, ${JSON.stringify(riddle)})`).join("\n");
+    const assertions = examples
+      .map(
+        ([riddle, answer]) =>
+          `assert(G.solveRiddle(${JSON.stringify(riddle)}) == ${answer === null ? "nil" : JSON.stringify(answer)}, ${JSON.stringify(riddle)})`,
+      )
+      .join("\n");
     const lua = `local calls = 0
 local G = {__SAB_SOLVER_HOOKED=true}
 function getgenv() return G end
@@ -54,6 +85,8 @@ ${robloxScript("https://searchlight-riddle-compass.lovable.app")}
 ${assertions}
 assert(calls == 0)
 print("OFFLINE_VERIFIED")`;
-    expect(execFileSync("lua", ["-"], { input: lua, encoding: "utf8" })).toContain("OFFLINE_VERIFIED");
+    expect(execFileSync("lua", ["-"], { input: lua, encoding: "utf8" })).toContain(
+      "OFFLINE_VERIFIED",
+    );
   });
 });
