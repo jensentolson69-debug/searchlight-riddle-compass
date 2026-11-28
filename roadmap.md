@@ -1,5 +1,6 @@
 # Riddle speed and AA updates
 
+- [x] Add confirmed limited-quantity elephant SPYDERELEPHANT to instant/server/script answers; verified 112 tests, generated Lua with zero HTTP calls, mobile page and both solve links.
 - [x] Save confirmed summer-reskin answer DRAGONAQUANINI in shared instant lookup and server overrides; verified 230 tests, page, both solve links and served script lookup with zero HTTP calls.
 - [x] Add confirmed soccer-board answer ESOKGOALA32.5M, preserving its decimal in server, signed confirmation tickets and offline script answers.
 - [x] Expand complete income/price question aliases across existing 339 sourced income and 338 cost facts; add dated sourced soccer-board relationships, excluding generic goal guesses.

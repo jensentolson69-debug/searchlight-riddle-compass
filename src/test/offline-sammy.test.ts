@@ -4,6 +4,11 @@ import { offlineSammyAnswer, SAMMY_FACTS } from "@/lib/offline-sammy";
 import { robloxScript } from "@/lib/roblox-script";
 
 describe("full offline Sammy dictionary", () => {
+  it("uses the confirmed limited quantity elephant without guessing missing clauses", () => {
+    expect(offlineSammyAnswer("What was the limited quantity elephant")).toBe("SPYDERELEPHANT");
+    expect(offlineSammyAnswer("What was the limited quantity elephant + my age")).toBe("SPYDERELEPHANT24");
+    expect(offlineSammyAnswer("What was the limited quantity elephant + unknown")).toBeNull();
+  });
   it("uses the confirmed summer reskin without guessing additional clauses", () => {
     expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni")).toBe("DRAGONAQUANINI");
     expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni + my age")).toBe("DRAGONAQUANINI24");
@@ -52,6 +57,9 @@ describe("full offline Sammy dictionary", () => {
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
     const examples: Array<readonly [string, string | null]> = [
+      ["What was the limited quantity elephant", "SPYDERELEPHANT"],
+      ["What was the limited quantity elephant + my age", "SPYDERELEPHANT24"],
+      ["What was the limited quantity elephant + unknown", null],
       ["What was the summer reskin for dragon cannelloni", "DRAGONAQUANINI"],
       ["What was the summer reskin for dragon cannelloni + my age", "DRAGONAQUANINI24"],
       ["What was the rarest brainrot from soccer board and how much does it make", "ESOKGOALA32.5M"],
