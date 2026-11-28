@@ -1,6 +1,18 @@
-import snapshot from "./research-knowledge.data.json";
+import original from "./research-knowledge.data.json";
+import expansion from "./research-expansion.data.json";
 
-export const RESEARCH_KNOWLEDGE_VERSION = `${snapshot.version}:question-aliases-v2`;
+export const RESEARCH_REFRESHED_SOURCES = new Set<string>(expansion.refreshedSources);
+const snapshot = {
+  checkedAt: expansion.checkedAt,
+  limitations: [...new Set([...original.limitations, ...expansion.limitations])],
+  facts: [...original.facts, ...expansion.facts],
+  records: [
+    ...original.records.filter((row) => !RESEARCH_REFRESHED_SOURCES.has(row.source)),
+    ...expansion.records,
+  ],
+  appearanceClues: original.appearanceClues,
+};
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:question-aliases-v2`;
 
 function code(text: string): string {
   return text
@@ -209,12 +221,25 @@ const entityTerms = new Set(
   ].filter((word) => !genericEntities.has(word)),
 );
 
+// Posting lists are built once; larger archives don't require scanning every section per riddle.
+const termRows = new Map<string, Set<number>>();
+for (const [index, row] of rows.entries()) {
+  for (const term of new Set([...row.terms, ...row.subjectTerms, ...row.headingTerms])) {
+    const indexes = termRows.get(term) ?? new Set<number>();
+    indexes.add(index);
+    termRows.set(term, indexes);
+  }
+}
+
 /** A pre-indexed, bounded selection; never sends the full research archive to either checker. */
 export function researchKnowledgeContext(riddle: string): string {
   const query = words(riddle);
   const requestedEntities = query.filter((word) => entityTerms.has(word));
-  const matches = rows
-    .map((row, index) => {
+  const candidates = new Set(query.flatMap((term) => [...(termRows.get(term) ?? [])]));
+  const matches = [...candidates]
+    .flatMap((index) => {
+      const row = rows[index];
+      if (!row) return [];
       const subjectMatches = query.filter((word) => row.subjectTerms.has(word)).length;
       const headingMatches = query.filter((word) => row.headingTerms.has(word)).length;
       const specificMatches = query.filter(
@@ -223,22 +248,24 @@ export function researchKnowledgeContext(riddle: string): string {
       const entityMatches = requestedEntities.filter(
         (word) => row.subjectTerms.has(word) || row.terms.has(word),
       ).length;
-      return {
-        row,
-        index,
-        score: entityMatches * 12 + subjectMatches * 2 + headingMatches * 4 + specificMatches * 3,
-        subjectMatches,
-        specificMatches,
-        headingMatches,
-        entityMatches,
-      };
+      return [
+        {
+          row,
+          index,
+          score: entityMatches * 12 + subjectMatches * 2 + headingMatches * 4 + specificMatches * 3,
+          subjectMatches,
+          specificMatches,
+          headingMatches,
+          entityMatches,
+        },
+      ];
     })
     .filter(
       (match) =>
         match.entityMatches > 0 ||
         match.subjectMatches > 0 ||
         match.specificMatches >= 3 ||
-        match.headingMatches > 0,
+        match.headingMatches >= 2,
     )
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .slice(0, 12);

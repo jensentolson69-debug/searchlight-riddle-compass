@@ -11,18 +11,38 @@ describe("full offline Sammy dictionary", () => {
   });
   it("uses the confirmed limited quantity elephant without guessing missing clauses", () => {
     expect(offlineSammyAnswer("What was the limited quantity elephant")).toBe("SPYDERELEPHANT");
-    expect(offlineSammyAnswer("What was the limited quantity elephant + my age")).toBe("SPYDERELEPHANT24");
+    expect(offlineSammyAnswer("What was the limited quantity elephant + my age")).toBe(
+      "SPYDERELEPHANT24",
+    );
     expect(offlineSammyAnswer("What was the limited quantity elephant + unknown")).toBeNull();
   });
   it("uses the confirmed summer reskin without guessing additional clauses", () => {
-    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni")).toBe("DRAGONAQUANINI");
-    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni + my age")).toBe("DRAGONAQUANINI24");
-    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni + unknown")).toBeNull();
+    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni")).toBe(
+      "DRAGONAQUANINI",
+    );
+    expect(offlineSammyAnswer("What was the summer reskin for dragon cannelloni + my age")).toBe(
+      "DRAGONAQUANINI24",
+    );
+    expect(
+      offlineSammyAnswer("What was the summer reskin for dragon cannelloni + unknown"),
+    ).toBeNull();
   });
   it("returns the exact confirmed soccer-board code without dropping its decimal", () => {
-    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make")).toBe("ESOKGOALA32.5M");
-    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make + my age")).toBe("ESOKGOALA32.5M24");
-    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make + unknown")).toBeNull();
+    expect(
+      offlineSammyAnswer(
+        "What was the rarest brainrot from soccer board and how much does it make",
+      ),
+    ).toBe("ESOKGOALA32.5M");
+    expect(
+      offlineSammyAnswer(
+        "What was the rarest brainrot from soccer board and how much does it make + my age",
+      ),
+    ).toBe("ESOKGOALA32.5M24");
+    expect(
+      offlineSammyAnswer(
+        "What was the rarest brainrot from soccer board and how much does it make + unknown",
+      ),
+    ).toBeNull();
   });
   it.each(SAMMY_FACTS)("resolves existing fact %s", (field, answer) => {
     expect(offlineSammyAnswer(`What is my ${field}?`)).toBe(answer);
@@ -33,7 +53,9 @@ describe("full offline Sammy dictionary", () => {
     );
   });
   it("uses the confirmed rose-mouth identity in complete compounds without guessing missing parts", () => {
-    expect(offlineSammyAnswer("What brainrot has a rose in his mouth + my age")).toBe("LOVELOVEBEAR24");
+    expect(offlineSammyAnswer("What brainrot has a rose in his mouth + my age")).toBe(
+      "LOVELOVEBEAR24",
+    );
     expect(offlineSammyAnswer("What brainrot has a rose in his mouth + unknown")).toBeNull();
   });
   it("supports and and comma separators", () => {
@@ -62,6 +84,16 @@ describe("full offline Sammy dictionary", () => {
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
     const examples: Array<readonly [string, string | null]> = [
+      ["what machine did Brainrot Dealer replace", "WITCHFUSE"],
+      ["what machine replaced Brainrot Trader", "SANTASFUSE"],
+      ["how many candy brainrots did the bubblegum machine need", "10"],
+      ["what trait did the bubblegum machine give", "BUBBLEGUM"],
+      ["what was the first trait machine", "BUBBLEGUMMACHINE"],
+      ["how many brainrots do you put into the fuse machine", "4"],
+      ["what mutation did the bloodmoon event introduce", "BLOODROT"],
+      ["what machine did Brainrot Dealer replace + my favorite developer", "WITCHFUSEMYGAME43"],
+      ["what machine did Brainrot Dealer replace + an unknown machine", null],
+      ["what does the keyman ritual spawn", null],
       ["What does SAB stand for", "STEALABRAINROT"],
       ["WHAT DOES SAB STAND FOR?", "STEALABRAINROT"],
       ["what does sab mean", "STEALABRAINROT"],
@@ -73,8 +105,14 @@ describe("full offline Sammy dictionary", () => {
       ["What was the limited quantity elephant + unknown", null],
       ["What was the summer reskin for dragon cannelloni", "DRAGONAQUANINI"],
       ["What was the summer reskin for dragon cannelloni + my age", "DRAGONAQUANINI24"],
-      ["What was the rarest brainrot from soccer board and how much does it make", "ESOKGOALA32.5M"],
-      ["What was the rarest brainrot from soccer board and how much does it make + my age", "ESOKGOALA32.5M24"],
+      [
+        "What was the rarest brainrot from soccer board and how much does it make",
+        "ESOKGOALA32.5M",
+      ],
+      [
+        "What was the rarest brainrot from soccer board and how much does it make + my age",
+        "ESOKGOALA32.5M24",
+      ],
       ["how much money does Esok Goala make per second", "32500000"],
       ["what brainrot from soccer board spawns when a VAR check happens", "VARVARVAR"],
       ...SAMMY_FACTS.map(([field, answer]) => [`What is my ${field}?`, answer] as const),
@@ -93,7 +131,10 @@ describe("full offline Sammy dictionary", () => {
       ["who originally created Meowl", "ZHUMAOKELE"],
       ["what brainrot is a mailman pigeon with a letter in its beak and a backpack", "GUB"],
       ["what brainrot is a black bus with a human face and 6 pairs of human legs", "RANGRINGBUS"],
-      ["a salt shaker and a honey container with mustaches and hairy legs + my favourite developer", "GARAMAANDMADUNDUNGMYGAME43"],
+      [
+        "a salt shaker and a honey container with mustaches and hairy legs + my favourite developer",
+        "GARAMAANDMADUNDUNGMYGAME43",
+      ],
       ["what brainrot is a fusion of an object and an animal", null],
       ["what brainrot is a red table with arms and legs", "CHACHECHI"],
       ["what brainrot is a red table with arms and legs + my age", "CHACHECHI24"],

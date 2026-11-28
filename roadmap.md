@@ -1,5 +1,7 @@
 # Riddle speed and AA updates
 
+- [x] Add 848 attributed research sections from 130 additional/refreshed pages and 28 scalar facts (26 offline candidates); preserve canonical priority, database/tracker checks and Google-last fallback. Source rate limits prevented reading 221 additional pages; existing coverage is retained, not replaced with guesses.
+- [x] Verify 255 tests, mobile/desktop page, both solve links and actually hosted Lua with zero solve HTTP for new exact clues; live AI paraphrase returned BUBBLEGUM in 1.91s locally and unfamiliar general riddle returned PARIS. Real Roblox race speed remains untested.
 - [x] Add SAB abbreviation STEALABRAINROT to shared instant/server/script answers; verified 128 tests, mobile page, both solve links and actually hosted Lua with zero HTTP lookups; existing redemption-confirmed repeat-cache tests pass (real Roblox redemption timing remains untested).
 - [x] Add confirmed limited-quantity elephant SPYDERELEPHANT to instant/server/script answers; verified 112 tests, generated Lua with zero HTTP calls, mobile page and both solve links.
 - [x] Save confirmed summer-reskin answer DRAGONAQUANINI in shared instant lookup and server overrides; verified 230 tests, page, both solve links and served script lookup with zero HTTP calls.

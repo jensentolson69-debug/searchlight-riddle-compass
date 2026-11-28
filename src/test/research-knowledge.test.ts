@@ -5,9 +5,49 @@ import {
   unambiguousResearchRules,
   appendResearchRules,
   completeResearchClue,
+  researchKnowledgeContext,
 } from "@/lib/research-knowledge";
 
 describe("sourced developer and technical knowledge", () => {
+  it.each([
+    ["what machine did Brainrot Dealer replace", "WITCHFUSE"],
+    ["what machine replaced Brainrot Dealer", "BRAINROTTRADER"],
+    ["what machine replaced Brainrot Trader", "SANTASFUSE"],
+    ["what machine did Egg Incubator replace", "LUCKYPOT"],
+    ["what machine replaced Egg Incubator", "CYBERCRAFTMACHINE"],
+    ["how many candy brainrots did the bubblegum machine need", "10"],
+    ["what trait did the bubblegum machine give", "BUBBLEGUM"],
+    ["what was the first trait machine", "BUBBLEGUMMACHINE"],
+    ["how many brainrots do you put into the fuse machine", "4"],
+    ["what mutation did the bloodmoon event introduce", "BLOODROT"],
+    ["what update added the bloodmoon event", "2"],
+    ["what mutation did candy aurora introduce", "CANDY"],
+    ["what update added candy aurora", "6"],
+    ["who sells fishing rods in Steal a Brainrot", "FISHERMAN"],
+  ])("answers newly sourced complete facts locally: %s", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+  });
+  it("keeps new complete facts in ordered compounds without guessing missing parts", () => {
+    expect(
+      offlineSammyAnswer("what machine did Brainrot Dealer replace + my favorite developer"),
+    ).toBe("WITCHFUSEMYGAME43");
+    expect(
+      offlineSammyAnswer("what machine did Brainrot Dealer replace + an unknown machine"),
+    ).toBeNull();
+  });
+  it("replaces stale Update 77 prose while keeping new rituals contextual", () => {
+    const context = gameKnowledgeContext("Update 77 Keyman ritual new brainrots");
+    expect(context).toContain("Los Keymen");
+    expect(context).not.toContain("only lists Christmas Stuff");
+    expect(context).not.toContain("Update 77 page is a stub");
+    expect(offlineSammyAnswer("what does the keyman ritual spawn")).toBeNull();
+  });
+  it("bounds larger event and machine context and retrieves unknown terms as empty", () => {
+    const context = researchKnowledgeContext("Bubblegum Machine candy trait");
+    expect(context).toContain("10 Candy Brainrots");
+    expect(context.length).toBeLessThanOrEqual(4500);
+    expect(researchKnowledgeContext("qzxvnmlkpy")).toBe("");
+  });
   it.each([
     ["how much money does Esok Goala make per second", "32500000"],
     ["how much does Hippo Golazo make", "1200000"],

@@ -169,6 +169,23 @@ describe("solveRiddle lookup order", () => {
     expect(calls).not.toContain("google");
   });
 
+  it("supplies new machine research to both checks for unfamiliar wording", async () => {
+    stubFetch({ tracker: "UNKNOWN", database: "BUBBLEGUM" });
+    const result = await solveRiddle(
+      "what trait did that Bubblegum Machine grant to candy brainrots",
+    );
+    expect(result.answer).toBe("BUBBLEGUM");
+    const requests = vi
+      .mocked(fetch)
+      .mock.calls.filter(
+        ([, init]) =>
+          typeof init?.body === "string" && init.body.includes("TRACKER WEBSITE DATABASE"),
+      );
+    expect(requests).toHaveLength(2);
+    for (const [, init] of requests) expect(init?.body).toContain("10 Candy Brainrots");
+    expect(calls).not.toContain("google");
+  });
+
   it("sends the website AI's answer when the database doesn't know", async () => {
     stubFetch({ tracker: "Hacker (15×, reported)", database: "UNKNOWN" });
     const r = await solveRiddle("what is the newest mutation");
