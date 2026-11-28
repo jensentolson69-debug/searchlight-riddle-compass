@@ -12,6 +12,10 @@ describe("full offline Sammy dictionary", () => {
       "NOVAWATER24",
     );
   });
+  it("uses the confirmed rose-mouth identity in complete compounds without guessing missing parts", () => {
+    expect(offlineSammyAnswer("What brainrot has a rose in his mouth + my age")).toBe("LOVINROSE24");
+    expect(offlineSammyAnswer("What brainrot has a rose in his mouth + unknown")).toBeNull();
+  });
   it("supports and and comma separators", () => {
     expect(offlineSammyAnswer("my favorite color and my favorite food, my age")).toBe(
       "BLUEPIZZA24",
@@ -40,6 +44,9 @@ describe("full offline Sammy dictionary", () => {
     const examples: Array<readonly [string, string | null]> = [
       ...SAMMY_FACTS.map(([field, answer]) => [`What is my ${field}?`, answer] as const),
       ["what brainrot is red and looks scared", "CHACHECHI"],
+      ["What brainrot has a rose in his mouth?", "LOVINROSE"],
+      ["What brainrot has a rose in its mouth?", "LOVINROSE"],
+      ["What brainrot has a rose in his mouth + my age", "LOVINROSE24"],
       ["what brainrot come out and what event came out", "KEYMANJUPITER"],
       ["who is Sammy's favorite developer", "MYGAME43"],
       ["my user ID + my favorite developer + my QA lead", "2678001507MYGAME43ATAVI"],
