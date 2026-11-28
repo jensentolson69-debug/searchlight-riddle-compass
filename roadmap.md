@@ -1,5 +1,9 @@
 # Riddle speed and AA updates
 
+- [x] Expand sourced Sammy/developer knowledge and technical IDs with 640 substantive source pages, 830 additional scalar facts, 2,042 sections and 514 available appearance descriptions; exclude vague/conflicting instant clues.
+- [x] Add user-confirmed favorite developer MYGAME43 and a concrete regression test.
+- [x] Verify all 210 tests, generated and actually served Lua with zero solve HTTP, desktop/mobile page results, and an unfamiliar QA-role paraphrase returning ATAVI (1.08s local observation, not a speed guarantee).
+
 - [x] Add 380 sourced brainrot appearances and 60 complete identity clues for 47 brainrots to offline script and online context, rejecting vague descriptions.
 - [x] Reduce fallback waiting with stage budgets, concurrent prose interpretation and constant-time exact checks; retain double checks, source priority and Google-last behavior.
 - [x] Verify 170 tests, actual served offline Lua without HTTP, page compound answer (0.13s), and an unfamiliar appearance paraphrase (MEOWL, 1.05s); timings are local observations, not guarantees.

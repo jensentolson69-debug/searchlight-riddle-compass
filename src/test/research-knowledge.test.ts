@@ -1,0 +1,120 @@
+import { describe, expect, it } from "vitest";
+import { offlineSammyAnswer } from "@/lib/offline-sammy";
+import { gameKnowledgeContext } from "@/lib/game-knowledge";
+import {
+  unambiguousResearchRules,
+  appendResearchRules,
+  completeResearchClue,
+} from "@/lib/research-knowledge";
+
+describe("sourced developer and technical knowledge", () => {
+  it.each([
+    ["what is my Roblox user ID", "2678001507"],
+    ["what is the game place ID", "109983668079237"],
+    ["what is Steal a Brainrot universe ID", "7709344486"],
+    ["what is my group ID", "35815907"],
+    ["who is my QA lead", "ATAVI"],
+    ["who is the game producer of Steal a Brainrot", "GUGA"],
+    ["who created Steal a Brainrot with Sammy", "DOSMALL"],
+    ["what was my first game", "CRABGAME"],
+    ["what is mygame43 user ID", "912348"],
+    ["who made the backpack system", "WINNERSTAKESALL"],
+    ["who let us use the Nyan Cat", "CHRIS"],
+    ["when did Sammy join Roblox", "JUNE262021"],
+  ])("answers %s without AI inference", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+  });
+  it("keeps ordered developer and ID compounds complete", () => {
+    expect(offlineSammyAnswer("my user ID + my favorite developer + my QA lead")).toBe(
+      "2678001507MYGAME43ATAVI",
+    );
+    expect(offlineSammyAnswer("my favorite developer + my unknown developer")).toBeNull();
+  });
+  it.each([
+    ["Tim Cheese cost", "500"],
+    ["Tim Cheese income per second", "5"],
+    ["how much does Meowl cost", "650000000000"],
+    ["Meowl income per second", "600000000"],
+    ["who originally created Meowl", "ZHUMAOKELE"],
+    ["Meowl release update number", "21"],
+    ["Kitsune cost", "240000000000"],
+    [
+      "what brainrot is a giraffe with a watermelon torso three legs and an astronaut helmet",
+      "GIRAFACELESTRE",
+    ],
+    [
+      "what brainrot is a white seagull with a captain hat sunglasses and a yacht torso",
+      "CAPITANOGULLINI",
+    ],
+    ["what brainrot is a mailman pigeon with a letter in its beak and a backpack", "GUB"],
+    [
+      "what brainrot is a salt shaker and a honey container with mustaches and hairy legs",
+      "GARAMAANDMADUNDUNG",
+    ],
+    ["what brainrot is a black bus with a human face and six pairs of human legs", "RANGRINGBUS"],
+    ["what brainrot is a black bus with a human face and 6 pairs of human legs", "RANGRINGBUS"],
+    [
+      "what brainrot is a taco shaped race car with four wheels and an angry face",
+      "TACOTURBOTACORITO",
+    ],
+    ["what brainrot is a gray cat flying on a pizza UFO with a taco shell wheel", "GATTITOTACOTO"],
+    ["what brainrot is a grey cat flying on a pizza UFO with a taco shell wheel", "GATTITOTACOTO"],
+    ["what brainrot is a skeletal figure with a phone embedded in its skull", "POTHOTSPOT"],
+    [
+      "what brainrot is a Shiba Inu with a rice body wrapped in seaweed holding a katana",
+      "SUSHIINU",
+    ],
+  ])("resolves additional complete sourced facts: %s", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+  });
+  it("rejects vague source labels instead of inferring identities from them", () => {
+    expect(completeResearchClue("a fusion of an object and an animal")).toBe(false);
+    expect(offlineSammyAnswer("what brainrot is a fusion of an object and an animal")).toBeNull();
+    expect(
+      offlineSammyAnswer("what brainrot is a muscular humanoid animal-plant hybrid Brainrot"),
+    ).toBeNull();
+    expect(
+      offlineSammyAnswer("what brainrot is a black bus with a human face and wings"),
+    ).toBeNull();
+  });
+  it("combines complete identifying clauses containing and without dropping an unknown part", () => {
+    expect(
+      offlineSammyAnswer(
+        "a salt shaker and a honey container with mustaches and hairy legs + my favourite developer",
+      ),
+    ).toBe("GARAMAANDMADUNDUNGMYGAME43");
+    expect(
+      offlineSammyAnswer(
+        "a salt shaker and a honey container with mustaches and hairy legs + unknown game",
+      ),
+    ).toBeNull();
+  });
+  it("does not invent favorites for other developers or promote the best friend", () => {
+    expect(offlineSammyAnswer("Jandel's favorite developer")).toBeNull();
+    expect(offlineSammyAnswer("mygame43 real name")).toBeNull();
+    expect(offlineSammyAnswer("my best friend")).toBe("STEAK");
+  });
+  it("rejects normalized conflicting clue aliases", () => {
+    expect(
+      unambiguousResearchRules([
+        { answer: "FIRST", riddles: ["a yellow fox!"] },
+        { answer: "SECOND", riddles: ["a yellow fox"] },
+      ]),
+    ).toEqual([]);
+  });
+  it("supplementary research cannot override existing canonical codes", () => {
+    expect(
+      appendResearchRules(
+        [{ answer: "HACKER", riddles: ["best mutation"] }],
+        [{ answer: "YINGYANG", riddles: ["Best mutation?"] }],
+      ),
+    ).toEqual([{ answer: "HACKER", riddles: ["best mutation"] }]);
+  });
+  it("retrieves dated developer rosters without calling membership proof of game work", () => {
+    const context = gameKnowledgeContext("Sammy developers contributors mygame43 Guga Atavi");
+    expect(context).toContain("mygame43");
+    expect(context).toContain("Atavi");
+    expect(context).toContain("group membership alone");
+    expect(context.length).toBeLessThanOrEqual(12000);
+  });
+});

@@ -17,6 +17,19 @@ Wiki-derived facts are adapted from the following Steal a Brainrot Wiki pages an
 - [BrainrotIntel tracker](https://sab-trackerai.lovable.app/): existing acquisition mechanics and a second check on Bros recipes; fetched as literal data, never executed.
 - [Photographed Bros Machine guide](https://allthings.how/steal-a-brainrot-bros-machine-recipes-prices-and-the-12-bros-brainrots-it-makes/): cross-check only, not copied into the dataset.
 
+## Expanded brainrot and developer research
+
+Checked November 28, 2026. The separate research snapshot attempted 643 catalog and feature pages and retained substantive sections from 640. It adds 2,042 source-attributed sections, 830 scalar facts (one disputed income withheld), and 514 available appearance descriptions. It stores 389 full-description/curated clue candidates across 350 identities; generic class labels, uncertain claims, normalized conflicts and canonical conflicts are excluded before generating instant answers. This expands the existing catalog, game facts and curated appearances rather than claiming the game is fully documented.
+
+- [BRAZILIAN SPYDER development team](https://stealabrainrot.wiki/wiki/brazilian-spyder/): management, QA lead, game producer, developers and contributors are distinguished. Listed collaborators are not automatically someone's favorite developer.
+- [Sammy biography](https://stealabrainrot.wiki/wiki/spydersammy/) and [do_small](https://stealabrainrot.wiki/wiki/do-small/): public development history and roles; conflicting nationality, language or personal trivia do not override the user's list.
+- [mygame43 developer profile](https://roblox.fandom.com/wiki/Player:Mygame43): Gamer Robot background, Blox Fruits and earlier games. Sammy's favorite developer MYGAME43 is separately user-confirmed, not inferred from this biography.
+- Official public Roblox user, group and game records are attributed per fact: Sammy user ID and account creation date, mygame43 user ID, group ownership, root place/universe mapping, Nyan Cat and backpack-system credits. Account creation in 2021 is explicitly separate from the community-reported development history beginning in 2013.
+- Catalog-linked individual pages: current labeled income/cost, original meme creator, release update, acquisition methods, lore and trivia. Only unambiguous integer cash figures and explicit stable fields become offline codes; source prose and changing stock counts remain context. Numeric-word and gray/grey clue spellings retain complete clauses and do not introduce fuzzy matching.
+- [Rituals](https://stealabrainrot.wiki/wiki/rituals/), [Red Carpet](https://stealabrainrot.wiki/wiki/red-carpet/), [Stealing](https://stealabrainrot.wiki/wiki/stealing/), [Admin Abuse](https://stealabrainrot.wiki/wiki/admin-abuse/), [MerchShop DLC](https://stealabrainrot.wiki/wiki/merchshop-dlc/), [Socials](https://stealabrainrot.wiki/wiki/socials/), [Codes](https://stealabrainrot.wiki/wiki/codes/): documented mechanics, event history, credits and acquisition context. No new live redeem code is inferred.
+
+The Update 77 page has only a short lead, not full sections; the mygame43 and Admin War paths have no substantive article sections. The short Update 77 note and alternative developer biography are retained with their limitations. Missing pages, unseen announcements and ambiguous appearance wording cannot be made correct by adding more guesses. The supplementary context is pre-indexed and capped at 4,500 characters within the existing combined 12,000-character limit, adding no new network stage. All adapted wiki material retains CC BY-SA attribution to the original linked pages and contributors.
+
 ## Answer safeguards
 
 - User-confirmed codes always win over community sources.

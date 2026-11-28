@@ -16,6 +16,8 @@ export const SAMMY_FACTS: ReadonlyArray<readonly [string, string]> = [
   ["world cup winner", "SPAIN"],
   ["best friend", "STEAK"],
   ["favorite brainrot", "MEOWL"],
+  ["favorite developer", "MYGAME43"],
+  ["favorite dev", "MYGAME43"],
   ["favorite Travis Scott album", "ASTROWORLD"],
   ["first trait", "LIGHTNING"],
   ["lightning gives trait", "MATEO"],
