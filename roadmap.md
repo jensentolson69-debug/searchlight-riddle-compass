@@ -1,6 +1,6 @@
 # Riddle speed and AA updates
 
-- [x] Add confirmed LOVINROSE rose-mouth clue to instant/server/script lookup; verify 104 tests, page and both solve links, and served Lua with zero solve HTTP.
+- [x] Correct rose-mouth clue to user-confirmed LOVELOVEBEAR in instant/server/script lookup; verified 104 tests, page, both solve links, and generated Lua with zero solve HTTP.
 - [x] Expand sourced Sammy/developer knowledge and technical IDs with 640 substantive source pages, 830 additional scalar facts, 2,042 sections and 514 available appearance descriptions; exclude vague/conflicting instant clues.
 - [x] Add user-confirmed favorite developer MYGAME43 and a concrete regression test.
 - [x] Verify all 210 tests, generated and actually served Lua with zero solve HTTP, desktop/mobile page results, and an unfamiliar QA-role paraphrase returning ATAVI (1.08s local observation, not a speed guarantee).

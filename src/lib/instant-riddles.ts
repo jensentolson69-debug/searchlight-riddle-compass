@@ -11,7 +11,7 @@ export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly 
   { answer: "SPYDERSAMMYSTRAWBERRYELEPHANTYINGYANG", riddles: ["what my username best brainrot in the game and my favourite mutation", "what my username best brainrot in the game and my favorite mutation"] },
   { answer: "CELESTIALPEGASUS", riddles: ["what is the best brainrot what you can get from a secret lucky block", "what is the best brainrot you can get from a secret lucky block"] },
   { answer: "CHACHECHI", riddles: ["what brainrot is red and looks scared"] },
-  { answer: "LOVINROSE", riddles: ["what brainrot has a rose in his mouth", "what brainrot has a rose in its mouth"] },
+  { answer: "LOVELOVEBEAR", riddles: ["what brainrot has a rose in his mouth", "what brainrot has a rose in its mouth"] },
   { answer: "LASECRETCOMBINASION", riddles: ["what brainrot from a secret lucky block got nerfed last time"] },
   { answer: "KEYMANJUPITER", riddles: ["what brainrot come out and what event came out", "what brainrot came out and what event came out"] },
 ];
