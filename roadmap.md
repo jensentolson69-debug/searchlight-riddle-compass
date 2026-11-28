@@ -1,5 +1,9 @@
 # Riddle speed and AA updates
 
+- [x] Add confirmed soccer-board answer ESOKGOALA32.5M, preserving its decimal in server, signed confirmation tickets and offline script answers.
+- [x] Expand complete income/price question aliases across existing 339 sourced income and 338 cost facts; add dated sourced soccer-board relationships, excluding generic goal guesses.
+- [x] Verify 228 tests, decimal answers on desktop/mobile, both solve links, and actually served Lua returning ESOKGOALA32.5M with zero solve HTTP calls.
+- [x] Confirm the user's follow-up: known exact dictionary matches answer without internet waiting; existing redemption-confirmed repeat cache remains in place (real Roblox redemption still requires in-game testing).
 - [x] Add confirmed TUNGTUNGTUNGSAHUR copyright-removal clue, including "beacuse", to instant/server/script answers; verified 106 tests, no-network generated Lua lookup, page and both solve links.
 - [x] Correct rose-mouth clue to user-confirmed LOVELOVEBEAR in instant/server/script lookup; verified 104 tests, page, both solve links, and generated Lua with zero solve HTTP.
 - [x] Expand sourced Sammy/developer knowledge and technical IDs with 640 substantive source pages, 830 additional scalar facts, 2,042 sections and 514 available appearance descriptions; exclude vague/conflicting instant clues.

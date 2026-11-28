@@ -32,6 +32,8 @@ The Update 77 page has only a short lead, not full sections; the mygame43 and Ad
 
 ## Answer safeguards
 
+- Soccer coverage rechecked November 28, 2026 against [Live Match Events](https://stealabrainrot.wiki/wiki/live-match-events/), [Esok Goala](https://stealabrainrot.wiki/wiki/esok-goala/), [Var Var Var](https://stealabrainrot.wiki/wiki/var-var-var/), and [Hippo Golazo](https://stealabrainrot.wiki/wiki/hippo-golazo/). Adapted event relationships retain CC BY-SA 4.0 attribution to these pages and contributors. The user's rarest-board + income answer is separately confirmed as ESOKGOALA32.5M; decimal points are preserved. Generic goal wording is not a unique identity, and exact drop odds are not invented. Missing soccer-board / FIFA-board paths are not evidence.
+- Complete natural-language income and price aliases now cover existing unambiguous scalar research facts; numeric values keep their stored format rather than silently guessing a compact unit code. Newest events and unknowable personal facts remain gaps, not guessed answers.
 - User-confirmed codes always win over community sources.
 - Update 77 is only minimally documented (Christmas Stuff / Bird Bros); it is contextual, not an offline “newest brainrot” answer.
 - Ball Bros ingredients and crafting time disagree across sources. Timmy Bros ingredients appear only in the updated wiki, not the tracker. Both recipes are withheld from offline answers.

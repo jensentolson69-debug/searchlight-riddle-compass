@@ -15,6 +15,7 @@ export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly 
   { answer: "TUNGTUNGTUNGSAHUR", riddles: ["what brainrot was removed because of copyright", "what brainrot was removed beacuse of copyright"] },
   { answer: "LASECRETCOMBINASION", riddles: ["what brainrot from a secret lucky block got nerfed last time"] },
   { answer: "KEYMANJUPITER", riddles: ["what brainrot come out and what event came out", "what brainrot came out and what event came out"] },
+  { answer: "ESOKGOALA32.5M", riddles: ["what was the rarest brainrot from soccer board and how much does it make", "what is the rarest brainrot from soccer board and how much does it make", "what was the rarest brainrot from the soccer board and how much does it make"] },
 ];
 
 // Deliberately ASCII-only so JavaScript and Lua produce the same exact keys.
@@ -32,7 +33,7 @@ export function instantRiddleDictionary(): Record<string, string> {
 export function instantRiddleAnswer(riddle: string): string | null {
   const key = instantRiddleKey(riddle);
   const answer = instantRiddleDictionary()[key];
-  if (!answer || !/^[A-Z0-9]+$/.test(answer)) return null;
+  if (!answer || !/^[A-Z0-9]+(?:(?<=[0-9])\.[0-9]+[A-Z0-9]*)*$/.test(answer)) return null;
   const canonical = INSTANT_RIDDLES.find((entry) => entry.riddles.some((alias) => instantRiddleKey(alias) === key));
   return canonical?.answer === answer ? answer : null;
 }

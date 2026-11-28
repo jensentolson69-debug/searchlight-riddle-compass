@@ -198,7 +198,7 @@ export function offlineSammyAnswer(text: string): string | null {
   const index = ruleIndex();
   const exact = (part: string): string | null => {
     const answer = dictionary[key(part)];
-    if (!answer || !/^[A-Z0-9]+$/.test(answer)) return null;
+    if (!answer || !/^[A-Z0-9]+(?:(?<=[0-9])\.[0-9]+[A-Z0-9]*)*$/.test(answer)) return null;
     return index.get(answer)?.has(key(part)) ? answer : null;
   };
   const memo = new Map<string, string | null>();
@@ -247,7 +247,10 @@ end
 local function exactAnswer(text)
     local key = instantKey(text)
     local answer = instantAnswers[key]
-    if type(answer) ~= "string" or not string.match(answer, "^[A-Z0-9]+$") then return nil end
+    if type(answer) ~= "string" or not string.match(answer, "^[A-Z0-9.]+$") then return nil end
+    for position in string.gmatch(answer, "()%.") do
+        if not string.match(string.sub(answer, position - 1, position - 1), "%d") or not string.match(string.sub(answer, position + 1, position + 1), "%d") then return nil end
+    end
     local checkedAliases = instantRuleIndex[answer]
     if checkedAliases and checkedAliases[key] then return answer end
     return nil

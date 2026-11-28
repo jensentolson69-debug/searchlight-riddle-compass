@@ -3,7 +3,7 @@ import { publicDatabase } from "./public-database.server";
 import { cacheLifetime, riddleKey } from "./riddle-cache";
 
 const ticketSchema = z.object({
-  riddle: z.string().min(1).max(1000), answer: z.string().regex(/^[A-Z0-9]+$/).max(400),
+  riddle: z.string().min(1).max(1000), answer: z.string().regex(/^[A-Z0-9]+(?:(?<=[0-9])\.[0-9]+[A-Z0-9]*)*$/).max(400),
   version: z.string().length(64), issued: z.number().int(),
 });
 

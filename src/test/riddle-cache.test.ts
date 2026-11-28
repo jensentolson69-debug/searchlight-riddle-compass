@@ -5,6 +5,15 @@ import { issueConfirmation, verifyConfirmation } from "@/lib/riddle-cache.server
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
 
 describe("confirmed riddle cache", () => {
+  it("verifies signed decimal codes without accepting arbitrary punctuation", async () => {
+    vi.stubEnv("RIDDLE_CONFIRMATION_SECRET", "test-signing-secret");
+    const ticket = await issueConfirmation("soccer board riddle", "ESOKGOALA32.5M", "a".repeat(64));
+    if (!ticket) throw new Error("Missing confirmation");
+    expect((await verifyConfirmation(ticket))?.answer).toBe("ESOKGOALA32.5M");
+    const invalid = await issueConfirmation("soccer board riddle", "ESOKGOALA.32M", "a".repeat(64));
+    if (!invalid) throw new Error("Missing confirmation");
+    expect(await verifyConfirmation(invalid)).toBeNull();
+  });
   it("matches the same riddle without changing word order", () => {
     expect(riddleKey("  What is my cat name?  ")).toBe("what is my cat name");
     expect(riddleKey("cat + age")).not.toBe(riddleKey("age + cat"));

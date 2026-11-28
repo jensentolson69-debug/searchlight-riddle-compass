@@ -1,6 +1,6 @@
 import snapshot from "./research-knowledge.data.json";
 
-export const RESEARCH_KNOWLEDGE_VERSION = snapshot.version;
+export const RESEARCH_KNOWLEDGE_VERSION = `${snapshot.version}:question-aliases-v2`;
 
 function code(text: string): string {
   return text
@@ -75,6 +75,17 @@ export function researchOfflineRules(): Rule[] {
       `${fact.subject} ${fact.field}`,
       `the ${fact.field} of ${fact.subject}`,
     ]);
+    if (/^income(?: per second)?$/i.test(fact.field)) {
+      for (const question of ["how much does", "how much money does", "how much income does"]) {
+        aliases.add(`${question} ${fact.subject} make`);
+        aliases.add(`${question} ${fact.subject} make per second`);
+      }
+      aliases.add(`what does ${fact.subject} make per second`);
+    }
+    if (/^(?:cost|price)$/i.test(fact.field)) {
+      aliases.add(`how much does ${fact.subject} cost`);
+      aliases.add(`what is the price of ${fact.subject}`);
+    }
     const riddles = [...aliases].flatMap((alias) =>
       ["", "what is ", "what's ", "who is "].map((prefix) => prefix + alias),
     );

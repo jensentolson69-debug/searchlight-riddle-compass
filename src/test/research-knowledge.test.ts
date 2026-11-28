@@ -9,6 +9,21 @@ import {
 
 describe("sourced developer and technical knowledge", () => {
   it.each([
+    ["how much money does Esok Goala make per second", "32500000"],
+    ["how much does Hippo Golazo make", "1200000"],
+    ["how much income does Meowl make", "600000000"],
+    ["what is the price of Esok Goala", "4200000000"],
+    ["what was Var Var Var originally named", "VARGANTUA"],
+    ["what brainrot from soccer board spawns when a red card is handed out", "REFREFREFSAHUR"],
+    ["what brainrot from soccer board spawns when a VAR check happens", "VARVARVAR"],
+    ["what update added soccer board", "55"],
+  ])("resolves additional complete event and money wording %s", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+  });
+  it("does not infer a unique brainrot from a generic soccer goal", () => {
+    expect(offlineSammyAnswer("what brainrot spawns when a goal is scored")).toBeNull();
+  });
+  it.each([
     ["what is my Roblox user ID", "2678001507"],
     ["what is the game place ID", "109983668079237"],
     ["what is Steal a Brainrot universe ID", "7709344486"],

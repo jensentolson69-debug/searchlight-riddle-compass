@@ -3,6 +3,10 @@ import { describe, expect, it } from "vitest";
 import { cleanAnswer } from "@/lib/solve-answer";
 
 describe("cleanAnswer", () => {
+  it("preserves the user-confirmed decimal income code", () => {
+    expect(cleanAnswer("esokgoala32.5m")).toBe("ESOKGOALA32.5M");
+    expect(cleanAnswer("ESOKGOALA32.5M.")).toBe("ESOKGOALA32.5M");
+  });
   it("uppercases and strips spaces and punctuation", () => {
     expect(cleanAnswer(" Real Madrid! ")).toBe("REALMADRID");
   });

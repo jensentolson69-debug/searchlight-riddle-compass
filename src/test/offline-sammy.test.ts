@@ -4,6 +4,11 @@ import { offlineSammyAnswer, SAMMY_FACTS } from "@/lib/offline-sammy";
 import { robloxScript } from "@/lib/roblox-script";
 
 describe("full offline Sammy dictionary", () => {
+  it("returns the exact confirmed soccer-board code without dropping its decimal", () => {
+    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make")).toBe("ESOKGOALA32.5M");
+    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make + my age")).toBe("ESOKGOALA32.5M24");
+    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make + unknown")).toBeNull();
+  });
   it.each(SAMMY_FACTS)("resolves existing fact %s", (field, answer) => {
     expect(offlineSammyAnswer(`What is my ${field}?`)).toBe(answer);
   });
@@ -42,6 +47,10 @@ describe("full offline Sammy dictionary", () => {
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
     const examples: Array<readonly [string, string | null]> = [
+      ["What was the rarest brainrot from soccer board and how much does it make", "ESOKGOALA32.5M"],
+      ["What was the rarest brainrot from soccer board and how much does it make + my age", "ESOKGOALA32.5M24"],
+      ["how much money does Esok Goala make per second", "32500000"],
+      ["what brainrot from soccer board spawns when a VAR check happens", "VARVARVAR"],
       ...SAMMY_FACTS.map(([field, answer]) => [`What is my ${field}?`, answer] as const),
       ["what brainrot is red and looks scared", "CHACHECHI"],
       ["What brainrot was removed beacuse of copyright", "TUNGTUNGTUNGSAHUR"],

@@ -97,6 +97,7 @@ BEST BRAINROT FROM A SECRET LUCKY BLOCK: CELESTIALPEGASUS
 BRAINROT THAT IS RED AND LOOKS SCARED: CHACHECHI
 BRAINROT THAT HAS A ROSE IN HIS MOUTH: LOVELOVEBEAR (USER-CONFIRMED; OVERRIDES COMMUNITY DESCRIPTIONS)
 BRAINROT REMOVED BECAUSE OF COPYRIGHT: TUNGTUNGTUNGSAHUR (USER-CONFIRMED)
+RAREST BRAINROT FROM SOCCER BOARD: ESOK GOALA; INCOME: 32.5M/s; COMBINED CODE: ESOKGOALA32.5M (USER-CONFIRMED; KEEP DECIMAL)
 BRAINROT FROM A SECRET LUCKY BLOCK THAT GOT NERFED LAST TIME: LASECRETCOMBINASION
 WHAT BRAINROT CAME OUT AND WHAT EVENT CAME OUT: KEYMANJUPITER
 STRONGEST BRAINROT (HIGHEST INCOME): SPYDERELEPHANT
@@ -105,7 +106,7 @@ UNOBTAINABLE: HEADLESSHORSEMAN
 FIRST BRAINROT: STRAWBERRYELEPHANT`;
 
 const GOOGLE_PROMPT = `You are a riddle solver for the Roblox game "Steal a Brainrot" (SAB).
-Solve the riddle and return ONLY the answer in UPPERCASE. No explanation, no punctuation, no spaces. Just the code.
+Solve the riddle and return ONLY the answer in UPPERCASE. No explanation or spaces. Keep decimal points in numeric amounts (32.5M). Just the code.
 
 ${OWN_FACTS}
 
@@ -113,7 +114,7 @@ ${OWN_FACTS}
 1. If riddle has multiple parts (+ or AND), solve each and concatenate WITHOUT spaces.
 2. Use the database above as primary source.
 3. If not in database, use Google Search.
-4. Answer ONLY in UPPERCASE, no spaces, no punctuation.
+4. Answer ONLY in UPPERCASE, no spaces; keep decimal points between digits in numeric amounts.
 5. Return ONLY the answer, nothing else.`;
 
 const CONFIRMED = `"best brainrot" = STRAWBERRYELEPHANT. "best mutation" = HACKER (not YINGYANG). Best brainrot from a Secret Lucky Block = CELESTIALPEGASUS. Brainrot that is red and looks scared = CHACHECHI. Brainrot that has a rose in his/its mouth = LOVELOVEBEAR (user-corrected; not LOVINROSE). Brainrot removed because of copyright = TUNGTUNGTUNGSAHUR (user-confirmed). Brainrot from a Secret Lucky Block that got nerfed last time = LASECRETCOMBINASION. What brainrot came out and what event came out = KEYMANJUPITER. Sammy's favourite/favorite brainrot = MEOWL (not STRAWBERRYELEPHANT). Sammy's favourite/favorite developer or dev = MYGAME43 (user-confirmed). Sammy's cat = NOVA. Sammy's age = 24. Sammy's username = SPYDERSAMMY. Sammy's favourite mutation = YINGYANG (spelled exactly YINGYANG).`;
@@ -138,9 +139,9 @@ C. THE TRACKER WEBSITE'S DATABASE (below).
 Rules:
 1. Solve every part of the riddle (parts joined by +, AND, or commas) and concatenate them in order WITHOUT spaces.
 2. If a source names several options, use the main/first one.
-3. Numbers stay as digits (24, not TWENTYFOUR) unless the source writes them as words.
+3. Numbers stay as digits (24, not TWENTYFOUR) unless the source writes them as words. Keep decimal points in numeric amounts: the confirmed soccer-board rarest brainrot + income code is ESOKGOALA32.5M.
 4. If ANY part is not clearly answered by sources A–D, reply exactly UNKNOWN. Never guess. D is dated supplementary game data, not user-confirmed facts. A disputed detail in D cannot be answered from a conflicting community claim in C. A and B still win.
-5. Reply with ONLY the code in UPPERCASE: letters and digits, no spaces, no punctuation, no explanation.
+5. Reply with ONLY the code in UPPERCASE: letters, digits and decimal points within amounts; no spaces or explanation.
 ${aaSection}
 
 === B. THE USER'S OWN FACTS ===
@@ -164,8 +165,8 @@ function extractPrompt(trackerReply: string): string {
 Website AI reply: ${JSON.stringify(trackerReply)}
 Confirmed overrides (always win): ${CONFIRMED}
 Rules: answer every part of the riddle in order, joined WITHOUT spaces. If the reply names several options, use the first.
-Numbers stay as digits. If the reply does not answer every part, reply exactly UNKNOWN.
-Reply with ONLY the code in UPPERCASE letters and digits.`;
+Numbers stay as digits; preserve decimal amounts such as 32.5M. If the reply does not answer every part, reply exactly UNKNOWN.
+Reply with ONLY the code in UPPERCASE letters, digits and decimal points within amounts.`;
 }
 
 // The uploaded gemini-2.0-flash-exp is no longer offered by the gateway; this is the closest

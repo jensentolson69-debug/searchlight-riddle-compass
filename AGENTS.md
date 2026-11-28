@@ -34,6 +34,8 @@ use the editor.
 - Keep solve response compatibility fields in the shared `solve-handler.ts`: successful replies expose `success`, `answer`, `code`, `result`, and `response`; failures expose `success: false` and `error` — both solve URLs must serve the same contract for Lua clients.
 - Riddle-solving logic lives in `src/lib/solve.server.ts` and is loaded with a dynamic import inside the `/api/solve` handler — keeps the AI key and prompt out of the browser bundle.
 - Answer normalisation is a pure helper (`src/lib/solve-answer.ts`) covered by `src/test/solve-answer.test.ts` — change both together.
+- Preserve numeric decimal points consistently in normalized answers, exact JS/Lua lookups and signed solve tickets; otherwise valid amount-based redemption codes are corrupted.
+- Keep supplementary event relationships in a dated source-attributed module included in offline rules, bounded online context and source-version hashes; event questions need relationships, not just individual catalog stats.
 - Riddle lookup races a versioned, redemption-confirmed cache against tracker Ask AI and double-checked database extraction; Google remains last and uncorroborated answers are rejected — preserve correctness while returning repeated answers early.
 - Cache writes require a short-lived server-signed solve ticket and explicit script redemption success; exact normalized keys and source-version hashes prevent arbitrary answer injection and stale facts.
 - Tracker refresh uses an authenticated managed hourly callback with a database lease, bounded same-origin asset reads, and literal-only parsing; retain the last good snapshot on failure and never execute tracker JavaScript.
