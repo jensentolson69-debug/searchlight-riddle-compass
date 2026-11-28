@@ -17,6 +17,7 @@ import { factsVersion, loadConfirmedRiddle } from "./riddle-cache.server";
 import { raceConfirmed } from "./riddle-cache";
 import { instantRiddleAnswer } from "./instant-riddles";
 import { createSolveCoalescer } from "./solve-inflight";
+import { GAME_KNOWLEDGE_VERSION, gameKnowledgeContext } from "./game-knowledge";
 
 // The user's own Sammy / game facts (from the original solver). Corrected per the user: cat = NOVA,
 // "best brainrot" = STRAWBERRYELEPHANT.
@@ -113,7 +114,7 @@ ${OWN_FACTS}
 const CONFIRMED = `"best brainrot" = STRAWBERRYELEPHANT. "best mutation" = HACKER (not YINGYANG). Best brainrot from a Secret Lucky Block = CELESTIALPEGASUS. Brainrot that is red and looks scared = CHACHECHI. Brainrot from a Secret Lucky Block that got nerfed last time = LASECRETCOMBINASION. What brainrot came out and what event came out = KEYMANJUPITER. Sammy's favourite/favorite brainrot = MEOWL (not STRAWBERRYELEPHANT). Sammy's cat = NOVA. Sammy's age = 24. Sammy's username = SPYDERSAMMY. Sammy's favourite mutation = YINGYANG (spelled exactly YINGYANG).`;
 
 /** Database check: confirmed overrides + live Admin Abuse notes + user's list + tracker Database. */
-function buildDatabasePrompt(aaNotes: string, trackerDatabase = TRACKER_DATABASE): string {
+function buildDatabasePrompt(aaNotes: string, trackerDatabase = TRACKER_DATABASE, riddle = ""): string {
   const aaSection = aaNotes
     ? `\n\n=== LIVE ADMIN ABUSE NOTES (Sammy talking in-game about new updates/stuff — newest facts) ===\n${aaNotes}`
     : "";
@@ -129,7 +130,7 @@ Rules:
 1. Solve every part of the riddle (parts joined by +, AND, or commas) and concatenate them in order WITHOUT spaces.
 2. If a source names several options, use the main/first one.
 3. Numbers stay as digits (24, not TWENTYFOUR) unless the source writes them as words.
-4. If ANY part is not clearly answered by sources A–C, reply exactly UNKNOWN. Never guess.
+4. If ANY part is not clearly answered by sources A–D, reply exactly UNKNOWN. Never guess. D is dated supplementary game data, not user-confirmed facts. A disputed detail in D cannot be answered from a conflicting community claim in C. A and B still win.
 5. Reply with ONLY the code in UPPERCASE: letters and digits, no spaces, no punctuation, no explanation.
 ${aaSection}
 
@@ -137,7 +138,10 @@ ${aaSection}
 ${OWN_FACTS}
 
 === C. TRACKER WEBSITE DATABASE ===
-${trackerDatabase}`;
+${trackerDatabase}
+
+=== D. ADDITIONAL DATED GAME KNOWLEDGE (below A–C; never use disputed facts as confirmed answers) ===
+${gameKnowledgeContext(riddle)}`;
 }
 
 function buildGooglePrompt(aaNotes: string): string {
@@ -246,7 +250,7 @@ async function solveUnshared(riddle: string): Promise<SolveResult> {
   const controller = new AbortController();
   const savedPromise = loadConfirmedRiddle(riddle);
   const contextPromise = Promise.all([loadAaNotesText(), loadTrackerDatabase()]).then(async ([aaNotes, trackerDatabase]) => ({
-    aaNotes, trackerDatabase, version: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}\n${aaNotes}\n${trackerDatabase}`),
+    aaNotes, trackerDatabase, version: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}\n${aaNotes}\n${trackerDatabase}\n${GAME_KNOWLEDGE_VERSION}`),
   }));
   // Website requests begin immediately, alongside the saved-answer lookup. Google stays last.
   const trackerReplies = Promise.all([askTracker(riddle, controller.signal), askTracker(riddle, controller.signal)]);
@@ -274,7 +278,7 @@ async function solveFresh(
   };
 
   // Ask the website AI and check the database (twice, in parallel) at the same time.
-  const fromDb = await checkTwice(key, buildDatabasePrompt(aaNotes, trackerDatabase), riddle, false, signal);
+  const fromDb = await checkTwice(key, buildDatabasePrompt(aaNotes, trackerDatabase, riddle), riddle, false, signal);
   if (fromDb.error) return fromDb.error;
 
   // Both database checks agree: it wins even over the website AI, so send it right away.

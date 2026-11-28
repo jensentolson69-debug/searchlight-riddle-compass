@@ -1,4 +1,5 @@
 import { INSTANT_RIDDLES } from "./instant-riddles";
+import { gameOfflineRules } from "./game-knowledge";
 
 // Snapshot of the existing solver's Sammy/SAB facts, not newly inferred answers.
 export const SAMMY_FACTS: ReadonlyArray<readonly [string, string]> = [
@@ -57,10 +58,13 @@ export function offlineRules(): Array<{ answer: string; riddles: string[] }> {
     });
   }
   rules.push({ answer: "MAY162025", riddles: ["when SAB came out", "when did SAB come out", "when did Steal a Brainrot come out"] });
+  rules.push(...gameOfflineRules());
   return rules;
 }
 
+let cachedDictionary: Record<string, string> | undefined;
 export function offlineDictionary(): Record<string, string> {
+  if (cachedDictionary) return cachedDictionary;
   const dictionary: Record<string, string> = {};
   for (const rule of offlineRules()) {
     for (const alias of rule.riddles) {
@@ -69,6 +73,7 @@ export function offlineDictionary(): Record<string, string> {
       dictionary[aliasKey] = rule.answer;
     }
   }
+  cachedDictionary = dictionary;
   return dictionary;
 }
 

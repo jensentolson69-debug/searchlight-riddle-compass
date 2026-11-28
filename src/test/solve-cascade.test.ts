@@ -101,6 +101,18 @@ describe("solveRiddle lookup order", () => {
     expect(r.answer).toBe("BLUE");
   });
 
+  it("supplies the expanded game context to both database checks", async () => {
+    stubFetch({ tracker: "UNKNOWN", database: "HACKERSLAP" });
+    const result = await solveRiddle("what gear came with Hacker");
+    expect(result.answer).toBe("HACKERSLAP");
+    const requests = vi.mocked(fetch).mock.calls.filter(([, init]) => typeof init?.body === "string" && init.body.includes("TRACKER WEBSITE DATABASE"));
+    expect(requests).toHaveLength(2);
+    for (const [, init] of requests) {
+      expect(init?.body).toContain("Hacker — gear: Hacker Slap");
+    }
+    expect(calls).not.toContain("google");
+  });
+
   it("sends the website AI's answer when the database doesn't know", async () => {
     stubFetch({ tracker: "Hacker (15×, reported)", database: "UNKNOWN" });
     const r = await solveRiddle("what is the newest mutation");

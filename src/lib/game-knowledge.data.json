@@ -1,0 +1,6129 @@
+{
+  "checkedAt": "2026-11-28T21:30:00Z",
+  "catalogSource": "https://stealabrainrot.wiki/wiki/brainrots/",
+  "catalog": [
+    {
+      "name": "Noobini Pizzanini",
+      "rarity": "Common"
+    },
+    {
+      "name": "Lirilì Larilà",
+      "rarity": "Common"
+    },
+    {
+      "name": "Tim Cheese",
+      "rarity": "Common"
+    },
+    {
+      "name": "Fluriflura",
+      "rarity": "Common"
+    },
+    {
+      "name": "Talpa Di Fero",
+      "rarity": "Common"
+    },
+    {
+      "name": "Svinina Bombardino",
+      "rarity": "Common"
+    },
+    {
+      "name": "Pipi Kiwi",
+      "rarity": "Common"
+    },
+    {
+      "name": "Noobini Santanini",
+      "rarity": "Common"
+    },
+    {
+      "name": "Raccooni Jandelini",
+      "rarity": "Common"
+    },
+    {
+      "name": "Tartaragno",
+      "rarity": "Common"
+    },
+    {
+      "name": "Pipi Corni",
+      "rarity": "Common"
+    },
+    {
+      "name": "Holy Arepa",
+      "rarity": "Common"
+    },
+    {
+      "name": "Trippi Troppi",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Gangster Footera",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Bandito Bobritto",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Boneca Ambalabu",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Cacto Hipopotamo",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Ta Ta Ta Ta Sahur",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Tric Trac Baraboom",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Cupcake Koala",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Frogo Elfo",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Pipi Avocado",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Pengolino Nuvoletto",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Pinealotto Fruttarino",
+      "rarity": "Rare"
+    },
+    {
+      "name": "Cappuccino Assassino",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Brr Brr Patapim",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Avocadini Antilopini",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Trulimero Trulicina",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Bambini Crostini",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Bananita Dolphinita",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Perochello Lemonchello",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Brri Brri Bicus Dicus Bombicus",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Avocadini Guffo",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Salamino Penguino",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Wombo Rollo",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Malame Amarele",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Ti Ti Ti Sahur",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Mangolini Parrocini",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Penguino Pumpkino",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Frogato Pirato",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Gato Celesto",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Doi Doi Do",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Penguin Tree",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Penguino Cocosino",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Mummio Rappitto",
+      "rarity": "Epic"
+    },
+    {
+      "name": "Burbaloni Loliloli",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Chimpanzini Bananini",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Ballerina Cappuccina",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Chef Crabracadabra",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Lionel Cactuseli",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Glorbo Fruttodrillo",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Quivioli Ameleonni",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Blueberrinni Octopusini",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Pipi Potato",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Strawberrelli Flamingelli",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Pandaccini Bananini",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Sigma Boy",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Clickerino Crabo",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Caramello Filtrello",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Cocosini Mama",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Bandito Axolito",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Quackula",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Pi Pi Watermelon",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Buho del Cielo",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Chocco Bunny",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Puffaball",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Sigma Girl",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Sealo Regalo",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Buho de Fuego",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Seraphino Gruyero",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Electro Quacko",
+      "rarity": "Legendary"
+    },
+    {
+      "name": "Mythic Lucky Block",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Frigo Camelo",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Orangutini Ananassini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Rhino Toasterino",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Bombardiro Crocodilo",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Bombombini Gusini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Cavallo Virtuoso",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Gorillo Watermelondrillo",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Lerulerulerule",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Te Te Te Sahur",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Tracoducotulu Delapeladustuz",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Cachorrito Melonito",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Toiletto Focaccino",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Brutto Gialutto",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Spioniro Golubiro",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Zibra Zubra Zibralini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Tigrilini Watermelini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Avocadorilla",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Stoppo Luminino",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Tob Tobi Tobi",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Ganganzelli Trulala",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Rhino Helicopterino",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Magi Ribbitini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Jingle Jingle Sahur",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Los Noobinis",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Spongini Quackini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Carloo",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Harpuccino",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Carrotini Brainini",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Centrucci Nuclucci",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Jacko Spaventosa",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Cocoteddy",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Bananito Bandito",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Tree Tree Tree Sahur",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Fizzy Soda",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Berenjello Angello",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Frostino Vampiro",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Bee Loco",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Bucketoro",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Tic Tic Ribbit",
+      "rarity": "Mythic"
+    },
+    {
+      "name": "Brainrot God Lucky Block",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Cocofanto Elefanto",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Girafa Celestre",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tralalero Tralala",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Odin Din Din Dun",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tralalita Tralala",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Trenostruzzo Turbo 3000",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Trippi Troppi Troppa Trippa",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Ballerino Lololo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Pakrahmatmamat",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Piccione Macchina",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tractoro Dinosauro",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Cacasito Satalito",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Aquanaut",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Appelini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Gattatino Nyanino",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Chihuanini Taconini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Matteo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Crocodillitos",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tigroligre Frutonni",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Money Money Man",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Alessio",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tipi Topi Taco",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Unclito Samito",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tukanno Bananno",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Extinct Ballerina",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Vampira Cappucina",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Espresso Signora",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Orcalero Orcala",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Jacko Jack Jack",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Urubini Flamenguini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Capi Taco",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Divino Platypio",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Chihuaninis",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Gattito Tacoto",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Las Capuchinas",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Vampi Ribbitini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Sundrilla Sundae",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Pineaplino",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Koala Parabala",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Bulbito Bandito Traktorito",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Tungtungtungcitos",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Ballerina Peppermintina",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Brr es Teh Patipum",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Pakrahmatmatina",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Bombinitos",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Orcalitos",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Orcalita Orcala",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Corn Corn Corn Sahur",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Mummy Ambalabu",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Snailenzo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Squalanana",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tartaruga Cisterna",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Trenotubo Axolotrico 9000",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Lazy Ducky",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Ginger Globo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Yeti Claus",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Crabbo Limonetta",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Granchiello Spiritell",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tootini Shrimpini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Tipi Tacos",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Frio Ninja",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Lumaca Malefica",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Quackalena",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Buho de Noelo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Piccionetta Machina",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Boba Panda",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Mastodontico Telepiedone",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Los Gattitos",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Bambu Bambu Sahur",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Chrismasmamat",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Anpali Babel",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Astrolero Cervalero",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Lemonita Splashita",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Luv Luv Luv",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Hippo Jacuzzo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Cappuccino Clownino",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Bombardini Tortinii",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Brasilini Berimbini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Mummelo Bandello",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Patteo",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Belula Beluga",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Krupuk Pagi Pagi",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Skull Skull Skull",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Cocoa Assassino",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tentacolo Tecnico",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Ginger Cisterna",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Pandanini Frostini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Dolphini Jetskini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Pop Pop Sahur",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Bunny Tralala",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Noo La Polizia",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Karkerheart Luvkur",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Skul Skuli Skuli",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Clovkur Kurkur",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Eggdin Egg Egg Dun",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Dumborino Miracello",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Beavo Potto",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Flippo Marino",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Robo Grafito",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tortuginni Sandcastlini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Tenini Ballini",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Candi Corni",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Slushi Huski",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Mortaruga",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Puffin Muffin",
+      "rarity": "Brainrot God"
+    },
+    {
+      "name": "Secret Lucky Block",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Vacca Saturno Saturnita",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Tralaleritos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Las Tralaleritas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Job Job Job Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fishboard",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Graipuss Medussi",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Berryno",
+      "rarity": "Secret"
+    },
+    {
+      "name": "To to to Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bling Luming",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicleteira Bicicleteira",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicleteirina Bicicleteirina",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gub",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Strawberrita",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sir Mangus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Grande Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bananito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Nuclearo Dinossauro",
+      "rarity": "Secret"
+    },
+    {
+      "name": "DJ Panda",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Money Money Puggy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Balloon Baboon",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noodle Noodle Poodle",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tang Tang Keletang",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ketupat Kepat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tictac Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ketchuru and Musturu",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Lavadorito Spinito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Garama and Madundung",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ventoliero Pavonero",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cangurato Gelato",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cash or Card",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pizza and Ranch",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Burguro And Fryuro",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Capitano Moby",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cerberus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Hydra Serpent",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Dragon Cannelloni",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Matteos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bisonte Giuppitere",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Karkerkar Kurkur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Trenostruzzo Turbo 4000",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Blackhole Goat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Jackorilla",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sammyni Spyderini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Torrtuginni Dragonfrutini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chachechi",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Agarrini la Palini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Spyderinis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Cucaracha",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Tortus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Vulturino Skeletono",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Boatito Auratito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Guerriro Digitale",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Extinct Tralalero",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Zombie Tralala",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Yess my Examen",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Reindeer Tralala",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Extinct Matteo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Dul Dul Dul",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rocco Disco",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Karkerkar Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Vacca Prese Presente",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pumpkini Spyderini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Frankentteo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Trios",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Karker Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Las Vaquitas Saturnitas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Karkeritos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Santteo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Buntteo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Vacca Jacko Linterino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Triplito Tralaleritos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Trickolino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Paradiso Axolottino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Honey Honey Narwhal",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Giftini Spyderini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "GOAT",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Perrito Burrito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Love Love Love Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bombardiro Vaccariro",
+      "rarity": "Secret"
+    },
+    {
+      "name": "1x1x1x1",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Vacca Lepre Lepreino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Treaters",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Cucarachas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Easter Easter Easter Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Hippo Golazo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Craburger",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Please my Present",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cuadramat and Pakrahmatmamat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gelato Lumacho",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bunnyman",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Nooo My Hotspot",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Jobcitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ski Ski Skunki",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Capibaro Celestino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pelican Pachetto",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Grim Cheese",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Co Co Co Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Sahur Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "List List List Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Telemorte",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Yess my Resume",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rexino Ramino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Toro Españolo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bunny Bunny Bunny Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Sigmas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pin Pin Pengu",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gelatina Volatina",
+      "rarity": "Secret"
+    },
+    {
+      "name": "25",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Glaciator",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pot Hotspot",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pirulitoita Bicicleteira",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Skooter Skelly",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Santa Hotspot",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Horegini Boom",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ref Ref Ref Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rocketini Frostini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Buho de Volto",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Naughty Naughty",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Quesadilla Crocodila",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bunito Bunito Spinito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pot Pumpkin",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rockarino Rockara",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Cornis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rosatops Triceratino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cupid Cupid Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ho Ho Ho Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Mi Gatito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Octoball",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Quesadillo Vampiro",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Brunito Marsito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cupid Hotspot",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Eid Eid Eid Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Marino Submarino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Luck Luck Luck Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "4th Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Flancito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Burrito Bandito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chill Puppy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Granny",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Bunitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Aquarino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Quesadillas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Zombie Bowl",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Candy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Arcadopus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicken Zombie",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Nooo My Hotspotsitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Serafinna Medusella",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Var Var Var",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Flipa Sandala",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rang Ring Bus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Present",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ombrello Topolino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Syrup Samurai",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Chicleteiras",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Eggs",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Mi Gatitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "67",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Zebrino Pianino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fangaro Lupino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Donkeyturbo Express",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Timmy Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sushi Inu",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bananito Skelito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "John Doe",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Burrito Bat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Burritos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los 25",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Conetto Morsetto",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noobini Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Futbolini Skatini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Mariachi Corazoni",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tacorillo Crocodillo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pogo Pogo Penguin",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Swag Soda",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spooky Kart",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Heart",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Gold",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los 67",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chimnino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Money Money Cat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gattino Hydrantino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Combinasionas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicleteira Noelteira",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bacuru and Egguru",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Baskito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicleteira Surfeiteira",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tacorita Bicicleta",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Sweethearts",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Motorino Bumbino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Camera Ramena",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spinny Hammy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Las Sis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Deputy Leopard",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Girafini Raftini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicleteira Cupideira",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Planitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Snailo Clovero",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Peschito Machito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicleteira Champeona",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Hotspotsitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Frullato Framingo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Spooky Combinasionas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Jolly Combinasionas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cigno Fulgoro",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Churrito Bunnito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Qamar Camelamp",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Capitano Gullini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Mobilis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Celularcini Viciosini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bat-in-the-Box",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Candies",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Fruits",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Extinct Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Spooky Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fang Fang Draculang",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chipso and Queso",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chillin Chili",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Money Money Reindeer",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Mieteteira Bicicleteira",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tacoturbo Tacorito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tuff Toucan",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Oni Oni Panda",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ranito Pepito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tralaledon",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gobblino Uniciclino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Globa Steppa",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Esok Sekolah",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Cupids",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sand Sand Sand",
+      "rarity": "Secret"
+    },
+    {
+      "name": "W or L",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Jolly Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Mariachis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pum Pum Pum",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Primos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Puffino Builderino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Eviledon",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bufalino Boomberino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Tacoritas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Esok Goala",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Resume",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Noo my Examen",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Lovin Rose",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fragola La La La",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Abyssaloco",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Coco and Mango",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Honey Honey Bear",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Dug dug dug",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Taco Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Boo Boo Rocket",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Orcaledon",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Puggies",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Swaggy Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Lucky Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Romantic Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Jacko Jakat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tosto Dino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Tangcitos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rico Dinero",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gym Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Jolly Jolly Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Orbi Mochi",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gold Gold Gold",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Money Money Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Chicli Chicla",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Scorpino Coasterino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Anniversary Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Nachorilla",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rosetti Tualetti",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Nacho Spyder",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pretzo Robo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Easter Grande",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Hopilikalika Hopilikalako",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Steakini Fattini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Caylusaurus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Candini Fluffini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cloverat Clapat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Tictacs",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spaghetti Tualetti",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spinny Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Grabatron",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pop Pop Petalini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spooky Spooky Sahur",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tang Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Quackini Snackini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Queen Bee",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Guest 666",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Panda Popanda",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Festive 67",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gorillo Subwoofero",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Spaghettis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Examen Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rubrikiko",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sammyni Fattini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rubiko and Kubiko",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Capitano Americano",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Chillis",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Craft Machine",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ginger Gerat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Ginger Sekolah",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Hackers",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cobra Gelato",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spooky and Pumpky",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Boppin Bunny",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Nacho Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Lavamanta",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tirilikalika Tirilikalako",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Gold and Diamond",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Scorpi Inferni",
+      "rarity": "Secret"
+    },
+    {
+      "name": "S'more Serat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Yetimatic",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sammyni Truckini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Duggy Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Food Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Flying Dutchman",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Tic Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Admins",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Fuse Machine",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Secret Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sammyni Spookyni",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fragrama and Chocrama",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Casa Boo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Papafrito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bearito Cabinito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Spooketti Tualetti",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Sekolahs",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sammyni Cakini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Scorpi Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Foxini Lanternini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Popcuru and Fizzuru",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fishino Clownino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Lionello Casarello",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Pancake and Syrup",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ball Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Reinito Sleighito",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Amigos",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Fortunu and Cashuru",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Scarino Crowino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cooki and Milki",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Machine Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Ketupat Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Secret Combinasionas",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Antonio",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Skelly and Coffy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cola Cat",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Rosey and Teddy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Breakfast Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bunny and Eggy",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Celestial Pegasus",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Bumbatron",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Venuspino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Jelly Moby",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Puppetmaster",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Sammyni Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Medusini and Demonini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Elefanto Frigo",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Kalika Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Hydra Bunny",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Kraken",
+      "rarity": "Secret"
+    },
+    {
+      "name": "La Supreme Combinasion",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Digi Narwhal",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Cabin Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Orchidox",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Arcadragon",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Moby Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Love Love Bear",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Scary Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Kitsune",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Draculino",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Signore Carapace",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Hydra Dragon Cannelloni",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Polaroidini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Dragon Skeletonini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Dragon Gingerini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Plant Bros",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Dragon Aquanini",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Griffin",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Los Dragons",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Phoenix",
+      "rarity": "Secret"
+    },
+    {
+      "name": "Skibidi Toilet",
+      "rarity": "OG"
+    },
+    {
+      "name": "John Pork",
+      "rarity": "OG"
+    },
+    {
+      "name": "Meowl",
+      "rarity": "OG"
+    },
+    {
+      "name": "Strawberry Elephant",
+      "rarity": "OG"
+    },
+    {
+      "name": "Headless Horseman",
+      "rarity": "OG"
+    },
+    {
+      "name": "Spyder Elephant",
+      "rarity": "OG"
+    },
+    {
+      "name": "Admin Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Los Lucky Blocks",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Taco Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Los Taco Blocks",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Spooky Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Festive Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Heart Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Leprechaun Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Egg Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Octo Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Bee Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Skull Lucky Block",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Gold Elf",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Gold Egg",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Dragon Frostini",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Coffin Tung Tung Tung Sahur",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Tung Tung Tung Sahur",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Chimpanzini Spiderini",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Statutino Libertino",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Gattatino Neonino",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Flappin Clover",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Rainbow and Gold",
+      "rarity": "Miscellaneous"
+    },
+    {
+      "name": "Smurf Cat",
+      "rarity": "Miscellaneous"
+    }
+  ],
+  "facts": [
+    {
+      "subject": "Timmy Bros",
+      "field": "recipe",
+      "value": "Tim Cheese + Grim Cheese",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": false
+    },
+    {
+      "subject": "Timmy Bros",
+      "field": "income per second",
+      "value": "7250000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Timmy Bros",
+      "field": "craft time in minutes",
+      "value": "5",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Timmy Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Noobini Bros",
+      "field": "recipe",
+      "value": "Noobini Pizzanini + Noobini Santanini",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Noobini Bros",
+      "field": "income per second",
+      "value": "11000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Noobini Bros",
+      "field": "craft time in minutes",
+      "value": "5",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Noobini Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Spinny Bros",
+      "field": "recipe",
+      "value": "Spinny Hammy + Lavadorito Spinito",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Spinny Bros",
+      "field": "income per second",
+      "value": "61500000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Spinny Bros",
+      "field": "craft time in minutes",
+      "value": "15",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Spinny Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tang Bros",
+      "field": "recipe",
+      "value": "Tang Tang Keletang + Fang Fang Draculang",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tang Bros",
+      "field": "income per second",
+      "value": "64000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tang Bros",
+      "field": "craft time in minutes",
+      "value": "15",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tang Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Nacho Bros",
+      "field": "recipe",
+      "value": "Nacho Spyder + Nachorilla",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Nacho Bros",
+      "field": "income per second",
+      "value": "82500000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Nacho Bros",
+      "field": "craft time in minutes",
+      "value": "30",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Nacho Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tic Bros",
+      "field": "recipe",
+      "value": "Jolly Jolly Sahur + Spooky Spooky Sahur",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tic Bros",
+      "field": "income per second",
+      "value": "94000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tic Bros",
+      "field": "craft time in minutes",
+      "value": "30",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Tic Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scorpi Bros",
+      "field": "recipe",
+      "value": "Scorpino Coasterino + Scorpi Inferni",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scorpi Bros",
+      "field": "income per second",
+      "value": "110000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scorpi Bros",
+      "field": "craft time in minutes",
+      "value": "30",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scorpi Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Ball Bros",
+      "field": "recipe",
+      "value": "DISPUTED: tracker says Tenini Ballini + Allesio; current wiki and photographed guide say Tenini Ballini + Futbolini Skatini. Do not return a recipe until confirmed.",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": false
+    },
+    {
+      "subject": "Ball Bros",
+      "field": "income per second",
+      "value": "125000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Ball Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Machine Bros",
+      "field": "recipe",
+      "value": "La Fuse Machine + La Craft Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Machine Bros",
+      "field": "income per second",
+      "value": "145000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Machine Bros",
+      "field": "craft time in minutes",
+      "value": "45",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Machine Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Sammyni Bros",
+      "field": "recipe",
+      "value": "Sammyni Fattini + Sammyni Cakini",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Sammyni Bros",
+      "field": "income per second",
+      "value": "177500000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Sammyni Bros",
+      "field": "craft time in minutes",
+      "value": "45",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Sammyni Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Cabin Bros",
+      "field": "recipe",
+      "value": "Lionello Casarello + Bearito Cabinito",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Cabin Bros",
+      "field": "income per second",
+      "value": "205000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Cabin Bros",
+      "field": "craft time in minutes",
+      "value": "60",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Cabin Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scary Bros",
+      "field": "recipe",
+      "value": "Fishino Clownino + Scarino Crowino",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scary Bros",
+      "field": "income per second",
+      "value": "230000000",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scary Bros",
+      "field": "craft time in minutes",
+      "value": "60",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Scary Bros",
+      "field": "obtained from",
+      "value": "Bros Machine",
+      "source": "https://stealabrainrot.wiki/wiki/bros-machine/",
+      "offline": true
+    },
+    {
+      "subject": "Kitsune",
+      "field": "income per second",
+      "value": "240000000",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Kitsune",
+      "field": "obtained from",
+      "value": "DLC",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Papafrito",
+      "field": "income per second",
+      "value": "105000000",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Papafrito",
+      "field": "obtained from",
+      "value": "DLC",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Puffin Muffin",
+      "field": "income per second",
+      "value": "324500",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Puffin Muffin",
+      "field": "obtained from",
+      "value": "DLC",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Hacker",
+      "field": "wheel",
+      "value": "Hacker Wheel",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Hacker",
+      "field": "gear",
+      "value": "Hacker Slap",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Update 76",
+      "field": "mutation",
+      "value": "Hacker",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Update 76",
+      "field": "base",
+      "value": "Turkey Base",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Update 76",
+      "field": "release date",
+      "value": "NOVEMBER212026",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-76/",
+      "offline": true
+    },
+    {
+      "subject": "Update 77",
+      "field": "release date",
+      "value": "NOVEMBER282026",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-77/",
+      "offline": true
+    },
+    {
+      "subject": "Update 77",
+      "field": "brainrot",
+      "value": "Bird Bros",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-77/",
+      "offline": false
+    },
+    {
+      "subject": "Update 77",
+      "field": "theme",
+      "value": "Christmas Stuff",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/update-77/",
+      "offline": false
+    },
+    {
+      "subject": "Default",
+      "field": "mutation multiplier",
+      "value": "1x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Default",
+      "field": "mutation details",
+      "value": "The brainrot retains its original appearance. Been in-game since the beginning.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Gold",
+      "field": "mutation multiplier",
+      "value": "1.25×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Gold",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot yellow/gold. Been in-game since 31st May 2025. 10% chance to spawn brainrot with this mutation on the Red Carpet.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Diamond",
+      "field": "mutation multiplier",
+      "value": "1.5×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Diamond",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot cyan/diamond. Been in-game since 31st May 2025 5% chance to spawn brainrot with this mutation on the Red Carpet.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Rainbow",
+      "field": "mutation multiplier",
+      "value": "10×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Rainbow",
+      "field": "mutation details",
+      "value": "Makes the mutated brainrot cycle between RGB colours. Been in-game since 21st June 2025 1% chance to spawn brainrot with this mutation on the Red Carpet. The chance increases with the Rainbow Machine Event .",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Bloodrot",
+      "field": "mutation multiplier",
+      "value": "2x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Bloodrot",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot dark red. Been in-game since Update 2 Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Bloodmoon event",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Candy",
+      "field": "mutation multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Candy",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot pink. Been in-game since 5th July 2025 Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Candy Aurora event",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Lava",
+      "field": "mutation multiplier",
+      "value": "6×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Lava",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot neon orange. Been in-game since July 25, 2025 Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Molten event Formerly Activated every 1/3 hours",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Galaxy",
+      "field": "mutation multiplier",
+      "value": "7×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Galaxy",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot neon purple. Been in-game since August 23, 2025 Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Galactic event Formerly Activated every 1/3 hours. Last mutation to do this.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Yin Yang",
+      "field": "mutation multiplier",
+      "value": "7.5x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Yin Yang",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot black and white. Been in-game since September 27, 2025 Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Yin Yang event Formerly Activated every 1/2 hours.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Radioactive",
+      "field": "mutation multiplier",
+      "value": "8.5×",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Radioactive",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot neon green and applies a hatch texture on it. Been in-game since November 15, 2025. Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Radioactive event Formerly Activated every 1/2 hours.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Cursed",
+      "field": "mutation multiplier",
+      "value": "9x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Cursed",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot red and black. Also applies a texture with red symbols that covers most of the brainrot's body. It also gives the brainrot red eyes, similar to the Tung Tung Attack trait. Been in-game since Jan 3, 2026. Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Cursed event Formerly activated every 1/2 hours.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Divine",
+      "field": "mutation multiplier",
+      "value": "10x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Divine",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot bright yellow and white. Also applies a texture with white symbols that covers most of the brainrot's body. Been in-game since Feb. 21, 2026. Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Divine event. Formerly activated every 1/2 hours.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Cyber",
+      "field": "mutation multiplier",
+      "value": "11x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Cyber",
+      "field": "mutation details",
+      "value": "Turns the mutated brainrot Black and Blue. Also makes the brainrot transparent, or neon with cybernetic pattern, on some parts of the body. Been in-game from Apr. 18, 2026. Unobtainable without Admin Abuse. Mild Chance to apply onto a brainrot during the Cyber event. Formerly activated every 1/2 hours.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Phantom",
+      "field": "mutation multiplier",
+      "value": "12x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Phantom",
+      "field": "mutation details",
+      "value": "Makes the brainrot a transparent black. constantly flashing in and out of transparency. Then certain parts (eyes, teeth etc.) flash white rapidly, and the brainrot's VFX is changed to black instead of it's original color. Been in-game from Jun. 13, 2026. Mild Chance to apply onto a brainrot during the Phantom event. Activated every 1/2 hours.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Crystal",
+      "field": "mutation multiplier",
+      "value": "13x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Crystal",
+      "field": "mutation details",
+      "value": "Turns the brainrot colour to purple and blue when mutated.Content some white colour and some flashing VFX released on July. 25, 2026. Mild Chance to apply onto a brainrot during the Crystal event. Activated every 1/2 hour.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Eclipse",
+      "field": "mutation multiplier",
+      "value": "14x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": true
+    },
+    {
+      "subject": "Eclipse",
+      "field": "mutation details",
+      "value": "Makes the brainrot have a black with specific parts like eyes, legs, and etc. being yellow and having a bright sun right above to them. released on October. 2, 2026. Mild Chance to apply onto a brainrot during the Eclipse event. Activated every 1/2 hour.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Hacker",
+      "field": "mutation multiplier",
+      "value": "15x",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Hacker",
+      "field": "mutation details",
+      "value": "Makes the brainrot have a Hacker Effect released on 2026. Mild Chance to apply onto a brainrot during the Hacker event. Activated every 1/2 hour.",
+      "source": "https://stealabrainrot.wiki/wiki/mutations/",
+      "offline": false
+    },
+    {
+      "subject": "Strawberry",
+      "field": "trait multiplier",
+      "value": "8×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Strawberry",
+      "field": "trait details",
+      "value": "Strawberry Elephant / Admin Abuse . Strawberry bushes appears with a tomato colored sky with special effects. Randomly applied to any Brainrots on the Red Carpet . A strawberry texture appears on the Brainrot, along with a stem hat.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Meowl",
+      "field": "trait multiplier",
+      "value": "7×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Meowl",
+      "field": "trait details",
+      "value": "Meowl / Admin Abuse . Many trees appear, with smaller Meowl's sitting on it. A Meowl randomly goes up to a Brainrot on the Red Carpet and gives it the trait. Cat ears and tail appear on the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "John Pork",
+      "field": "trait multiplier",
+      "value": "6.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "John Pork",
+      "field": "trait details",
+      "value": "John Pork / Admin Abuse . A phone with John Pork on it spawns above the cave and one half of the map emits Green Call buttons and the other half emits Red Decline Button Brainrot can get trait on or off the Carpet A Green Call and a Red Decline Call button appear infront of the brainrots face. Its name also has a \"Is Calling..\" text infront of it.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Skibidi",
+      "field": "trait multiplier",
+      "value": "6×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Skibidi",
+      "field": "trait details",
+      "value": "Skibidi Toilet / Admin Abuse . Heads of Skibidi can be seen popping out of the ground, with the sky having a bright blue swirl effect. A Brainrot randomly gets this trait during the event. Skibidi Toilet Head on the top of the head.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Granny",
+      "field": "trait multiplier",
+      "value": "5.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Granny",
+      "field": "trait details",
+      "value": "Admin Abuse . The map turns into church visionaries, having a resting place for Granny by the Brainrot spawn. Randomly applied to any Brainrots spawned in. Granny is visible to the right of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Fire",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Fire",
+      "field": "trait details",
+      "value": "Admin Abuse . A sun appears above the map and shoots out solar flares that move along the map. Randomly applied to any Brainrots that are struck by the solar flare. The Brainrot will appear to be burning, as multiple bursts of fire occur on the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Rose",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Rose",
+      "field": "trait details",
+      "value": "Admin Abuse . A concert like area with cool looks. Randomly applied to any Brainrots that are hit by a falling rose. The Brainrot will appear to have little roses around them.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Fireworks",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Fireworks",
+      "field": "trait details",
+      "value": "Admin Abuse . The map is lined with firework launchers that shoot fireworks. Randomly applied to any Brainrots that are struck by fireworks. A firework particle effect will be applied to the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Nyan",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Nyan",
+      "field": "trait details",
+      "value": "Admin Abuse . The map will be circled by a plethora of Nyan Cats. Randomly applied to any spawned-in Brainrots. A rainbow trail will be added onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Lightning",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Lightning",
+      "field": "trait details",
+      "value": "Admin Abuse . The sky turns galaxy-themed with mygame43 behind the Brainrot Spawn. Randomly applied to Brainrots struck by lightning. A lightning dragon will be beside the Brainrot or on their right shoulder.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Burger",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Burger",
+      "field": "trait details",
+      "value": "Admin Abuse . The map turns into a 70s restaurant, having a cracked spot by the Brainrot spawn. Randomly applied to any Brainrots spawned in. A burger with a face is added to the side of the brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Aura Shades",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Aura Shades",
+      "field": "trait details",
+      "value": "Admin Abuse . The map turns into a skyscraper oasis, a giant Caylus can be seen near the Red Carpet's Spawn. Randomly applied to any Brainrots spawned in. A pair of \"Deal With It\" shades are applied to the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Disco",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Disco",
+      "field": "trait details",
+      "value": "Admin Abuse . The screen goes dark with neon lights and music turning on shortly after. DJs Tralalero Tralala ( Link ) and Chimpanzini Bananini ( Link ) will appear behind the Brainrot Spawn. Randomly applied to any spawned-in Brainrots. A glowing aura will appear on the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Glitched",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Glitched",
+      "field": "trait details",
+      "value": "Admin Abuse . The sky turns dark and the map will appear glitchy. Randomly applied to Brainrots on the Red Carpet . A glitchy aura will be added onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Claws",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Claws",
+      "field": "trait details",
+      "value": "Admin Abuse . A seashore will be visible with water being on the sides of the Red Carpet , Crab Rave will play with crabs dancing. Crabs will occasionally pinch players. Randomly applied to Brainrots pinched by the crabs. Crab arms will be added onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Zombie",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Zombie",
+      "field": "trait details",
+      "value": "Admin Abuse . Evil Los Tung Tung's will come out of the caves to attack players. A huge Tung Tung Tung Sahur ( Link ) will appear behind the Brainrot Spawn. Randomly applied to Brainrots struck by the Evil Tung Tung's. Glowing red eyes will be added onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bubblegum",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Bubblegum",
+      "field": "trait details",
+      "value": "Admin Abuse . A bubblegum machine will spawn in front of the Brainrot Spawn. Randomly applied to Brainrots in the Bubblegum Machine. A bubblegum bubble will appear on their head.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Taco",
+      "field": "trait multiplier",
+      "value": "2×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Taco",
+      "field": "trait details",
+      "value": "Admin Abuse . Tacos start falling out of the sky and a cannon will appear above the Brainrot Spawn. Randomly applied to Brainrots hit by the Taco Cannon. A Taco will appear on the Brainrots head(s).",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "UFO",
+      "field": "trait multiplier",
+      "value": "2×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "UFO",
+      "field": "trait details",
+      "value": "Admin Abuse . The sky turns galaxy-themed and UFO's will appear. Randomly applied to Brainrots hit by the UFO's beam. A mini UFO will appear above the Brainrots head.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Sleepy",
+      "field": "trait multiplier",
+      "value": ".5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Sleepy",
+      "field": "trait details",
+      "value": "Admin Abuse . Beanstalks appear scattered across the map and a skull emoji will appear. \"YOU FELL ASLEEP\" will also pop up. Brainrots will become sleepy. Z's appear coming from the top and start vanishing off from the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bull",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bull",
+      "field": "trait details",
+      "value": "Admin Abuse . ??? with the Spain event a \"mini\" bull",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Paint",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Paint",
+      "field": "trait details",
+      "value": "Chicleteira Bicicleteira Ritual / Admin Abuse . The Red Carpet is designed to look like a highway. Randomly applied to any Brainrots on the Red Carpet . A graffiti aura appears under the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": ":3",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": ":3",
+      "field": "trait details",
+      "value": "Mi Gatito Ritual / Admin Abuse . A playful environment amasses the map, leaving cats from Los Mi Gatitos roaming around. Randomly applied to Brainrots that are currently spawned in. The Brainrot will have a speech bubble with \":3\" appear on their right side.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Tie",
+      "field": "trait multiplier",
+      "value": "3.75×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Tie",
+      "field": "trait details",
+      "value": "Dul Dul Dul Ritual / Admin Abuse . A graduation platform appears at the beginning of the Red Carpet , along with a Brainrot School in the background. Randomly applied to any Brainrots that step on the graduation platform. A tie appears, depending on the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Spider",
+      "field": "trait multiplier",
+      "value": "3.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Spider",
+      "field": "trait details",
+      "value": "Sammyni Spyderini Ritual / Admin Abuse . A giant cobweb spawns on the ground and spreads across the map, along with Spiders roaming around. Randomly applied to any spawned-in Brainrots. A spider covers the right eye of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Matteo Hat",
+      "field": "trait multiplier",
+      "value": "3.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Matteo Hat",
+      "field": "trait details",
+      "value": "Matteo Ritual / Admin Abuse . A tree sprouts from the middle of the Red Carpet , followed by lightning. Randomly applied to any Brainrots that walk into the tree or by being struck by lightning. A bowler hat, or Matteo's Hat, appears on the Brainrots head(s).",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Galactic",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Galactic",
+      "field": "trait details",
+      "value": "La Vacca Saturno Saturnita Ritual / Admin Abuse . The sky become galaxy like, shooting down comets. Randomly applied to any Brainrots that are struck by a comet. A purple aura is added onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Explosive",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Explosive",
+      "field": "trait details",
+      "value": "Bombardiro Crocodilo Ritual / Admin Abuse . A dark sky is overshadowed by multiple Bombardiro Crocodilo 's flying in the sky, dropping Svinina Bombardino 's. Randomly applied to any Brainrots that are struck by a Svinina Bombardino . A explosion aura is applied onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Shark Fin",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Shark Fin",
+      "field": "trait details",
+      "value": "Orcalero Orcala Ritual / Admin Abuse . The map swalloed in water, having Orcalero Orcala 's and Tralalero Tralala 's swimming around. Randomly applied to any Brainrots that are hit by Orcalero Orcala or Tralalero Tralala . A shark fin is applied onto the Brainrots back.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Job Application",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Job Application",
+      "field": "trait details",
+      "value": "Job Job Job Sahur Ritual / Admin Abuse . Job Applications Starts Falling Out The Map. 99% For Yess my Resume . 1% For Noo my Resume Randomly applied to any Brainrots that are hit by job applications There’s a 99% Chance  For a Yess my Resume To Spawn While There’s A 1% For A Noo my Resume To Spawm",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Reindeer Pet",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Reindeer Pet",
+      "field": "trait details",
+      "value": "Hourly Event on the Christmas Event Board . The map turns into a Ginger Bread world, with a deer on a helicopter landing pad. Mini Reindeers walk up to a Brainrot and hit it. A Mini Reindeer accompanies the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Santa Hat",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Santa Hat",
+      "field": "trait details",
+      "value": "Winter Hour . Similar to the snowy event, snow covers the map, though has distinct Christmas decorations. Sammy, dressed in a Festive costume, goes to a random brainrot on the red carpet. A Santa Hat appears on top of the Brainrots head(s).",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Jack O' Lantern Pet",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Jack O' Lantern Pet",
+      "field": "trait details",
+      "value": "Spawns during an hourly rotation of Halloween Events . A rollercoaster goes around the map, with houses place between bases. Randomly applied to any brainrots walking on the map. An orange pumpkin with green neon lights illuminating inside of it.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "RIP Gravestone",
+      "field": "trait multiplier",
+      "value": "3.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "RIP Gravestone",
+      "field": "trait details",
+      "value": "Grave Digger Event . A dark and veiny environment appears, with graves in the surroundings. Randomly applied to any Brainrots walking on the map. A Tombstone appears on top of the specified Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Witch Hat",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Witch Hat",
+      "field": "trait details",
+      "value": "Witching Hour Event . A purple environment appears, with pumpkins in the surroundings. Randomly applied to Brainrots on the red carpet. A Witch hat appears on top of the Brainrots head(s).",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait multiplier",
+      "value": "×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait details",
+      "value": "Spawns during the Trick Or Treat . a lot of House. Randomly applied to any brainrots walking on the map. An VFX white a animated Bat.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bunny Ears",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bunny Ears",
+      "field": "trait details",
+      "value": "Easter Hour . Bunny's appear around the map. Randomly applied to any brainrots walking on the map. Bunny ears appear on top of the Brainrots head.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Pink Egg",
+      "field": "trait multiplier",
+      "value": "6.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Pink Egg",
+      "field": "trait details",
+      "value": "Egg City . The map displays houses on the borders, easter decorations are visible in the maps environment. Randomly applied to any Brainrots. A shocked egg is visible to the right of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Blue Egg",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Blue Egg",
+      "field": "trait details",
+      "value": "Egg City . The map displays houses on the borders, easter decorations are visible in the maps environment. Randomly applied to any Brainrots. A happy egg is visible to the right of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Green Egg",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Green Egg",
+      "field": "trait details",
+      "value": "Egg City . The map displays houses on the borders, easter decorations are visible in the maps environment. Randomly applied to any Brainrots. A mad egg is visible to the right of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Orange Egg",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Orange Egg",
+      "field": "trait details",
+      "value": "Egg City . The map displays houses on the borders, easter decorations are visible in the maps environment. Randomly applied to any Brainrots. A scared egg is visible to the right of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "1 Year",
+      "field": "trait multiplier",
+      "value": "5.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "1 Year",
+      "field": "trait details",
+      "value": "1 Year Anniversary Event . Firework like launchers line up beside the path. Randomly applied to any Brainrots. A blue text above the Brainrot saying \"1YR.\" This looks similar to the 10B trait.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "26",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "26",
+      "field": "trait details",
+      "value": "New Year's Machine . A New York inspired design covers the map, full of skyscrapers and new year decorations. Randomly applied to any Brainrots spawned in. Text that says \"26\" will appear on top of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "10B",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "10B",
+      "field": "trait details",
+      "value": "10 Billion Visits Milestone Event . The map will be lined up with firework launchers which will shoot rainbow fireworks. Randomly applied to any Brainrots hit by a firework. Text that says \"10B\" will appear on top of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Rainbow Balloon",
+      "field": "trait multiplier",
+      "value": "6.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Rainbow Balloon",
+      "field": "trait details",
+      "value": "Eid Celebration . Eid designed marquees fill the map, giving the walls and floor a blue tint. Randomly applied to any spawned-in Brainrots. A balloon appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Pink Balloon",
+      "field": "trait multiplier",
+      "value": "5.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Pink Balloon",
+      "field": "trait details",
+      "value": "Eid Celebration . Eid designed marquees fill the map, giving the walls and floor a blue tint. Randomly applied to any spawned-in Brainrots. A balloon appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Red Balloon",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Red Balloon",
+      "field": "trait details",
+      "value": "Eid Celebration . Eid designed marquees fill the map, giving the walls and floor a blue tint. Randomly applied to any spawned-in Brainrots. A balloon appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Blue Balloon",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Blue Balloon",
+      "field": "trait details",
+      "value": "Eid Celebration Eid designed marquees fill the map, giving the walls and floor a blue tint. Randomly applied to any spawned-in Brainrots. A balloon appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Green Balloon",
+      "field": "trait multiplier",
+      "value": "3.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Green Balloon",
+      "field": "trait details",
+      "value": "Eid Celebration . Eid designed marquees fill the map, giving the walls and floor a blue tint. Randomly applied to any spawned-in Brainrots. A balloon appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Orange Balloon",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Orange Balloon",
+      "field": "trait details",
+      "value": "Eid Celebration . Eid designed marquees fill the map, giving the walls and floor a blue tint. Randomly applied to any spawned-in Brainrots. A balloon appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Halo",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Halo",
+      "field": "trait details",
+      "value": "Divine Event . The map is designed in elegant and heavenly embroidery, distinguishable symbols can be found. Randomly applied to Brainrots that have the Divine Mutation. A visible halo appears above the Brainrots head.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bee",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bee",
+      "field": "trait details",
+      "value": "Bee Shop event. ??? ??? Bee pet flying in top-right.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Fire Bee",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Fire Bee",
+      "field": "trait details",
+      "value": "Bee Shop event. ??? ??? Bee pet flying in top-right.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ice Bee",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ice Bee",
+      "field": "trait details",
+      "value": "Bee Shop event. ??? ??? Bee pet flying in top-right.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Queen Bee",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Queen Bee",
+      "field": "trait details",
+      "value": "Bee Shop event. ??? ??? Bee pet flying in top-right.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Lucky",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Lucky",
+      "field": "trait details",
+      "value": "Lucky Pot . No notable environment changes. Randomly applied to any Brainrots. A green overlay appears over the Brainrot, with coins coming out from it.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Sun",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Sun",
+      "field": "trait details",
+      "value": "Summer Hour . No notable environment changes. Randomly applied to any Brainrots. A small sun apparition appears to the left of the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ball",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Ball",
+      "field": "trait details",
+      "value": "Live Match Events . Two goal posts appear on both ends of the Red Carpet's tunnels. Randomly applied to any Brainrots hit by a Futbol. A ball appears to the right of a Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Chocolate",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Chocolate",
+      "field": "trait details",
+      "value": "Valentines Admin Abuses . A pink and vibrant environment covers the map, a chocolate heart box appears above the Brainrot Spawn. Randomly applied to any spawned-in Brainrots. A chocolate aura similar to Paint will be shown below the Brainrot, the Brainrot will appear to be covered in chocolate.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Skeleton",
+      "field": "trait multiplier",
+      "value": "3×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Skeleton",
+      "field": "trait details",
+      "value": "Extinct Event . A dried out environment covered with fossils. Randomly applied to any spawned-in Brainrots. Ribs comes out of the Brainrots chest.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Brazil",
+      "field": "trait multiplier",
+      "value": "5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Brazil",
+      "field": "trait details",
+      "value": "Admin Abuse . The screen will go dark and then clear after the map adds favelas, along with a giant speaker behind the Brainrots spawn. Randomly applied to any Brainrots that are struck by the laser beams. A Brazillian Flag particle effect is added onto the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Indonesian",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Indonesian",
+      "field": "trait details",
+      "value": "Admin Abuse . The map will turn into an Indonesian city. An 'Aura Boat' spawns shortly after the event starts. Randomly applied to any spawned-in Brainrots. An Indonesian Flag pulses in the center of the Brainrot, which is usually covered by the Brainrot itself.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Sombrero",
+      "field": "trait multiplier",
+      "value": "4×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Sombrero",
+      "field": "trait details",
+      "value": "Admin Abuse . The map will have Hacienda styled building on the sides, along with a Pinata that spawns in the middle. Cockroaches can be seen roaming around. Randomly applied to any spawned-in Brainrots. A Sombrero will appear on top of the Brainrots head(s).",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Algeria",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Algeria",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Argentina",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Argentina",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Australia",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Australia",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Austria",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Austria",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Belgium",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Belgium",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bosnia and Herzegovina",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Bosnia and Herzegovina",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Canada",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Canada",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Cape Verde",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Cape Verde",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Colombia",
+      "field": "trait multiplier",
+      "value": "???×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Colombia",
+      "field": "trait details",
+      "value": "Admin Abuse . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Croatia",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Croatia",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Curacao",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Curacao",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Czechia",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Czechia",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "DR Congo",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "DR Congo",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ecuador",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ecuador",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Egypt",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Egypt",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "England",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "England",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "France",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "France",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Germany",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Germany",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ghana",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ghana",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Haiti",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Haiti",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Iran",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Iran",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Iraq",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Iraq",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ivory Coast",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Ivory Coast",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Japan",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Japan",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Jordan",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Jordan",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Mexico",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Mexico",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Morocco",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Morocco",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Netherlands",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Netherlands",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "New Zealand",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "New Zealand",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Norway",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Norway",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Panama",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Panama",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Paraguay",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Paraguay",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Portugal",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Portugal",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Qatar",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Qatar",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Saudi Arabia",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Saudi Arabia",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Scotland",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Scotland",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Senegal",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Senegal",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "South Africa",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "South Africa",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "South Korea",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "South Korea",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Spain",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Spain",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Sweden",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Sweden",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Switzerland",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Switzerland",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Tunisia",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Tunisia",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Turkey",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Turkey",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "United States",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "United States",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Uruguay",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Uruguay",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Uzbekistan",
+      "field": "trait multiplier",
+      "value": "4.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Uzbekistan",
+      "field": "trait details",
+      "value": "Live Match Events . The map will activate small fireworks on the walls, cheering can be heard. Randomly applied to any spawned-in Brainrots. An aura surrounds the Brainrot featuring sparkles in unique colors, the countries flag, and a soccer ball.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Comet-struck",
+      "field": "trait multiplier",
+      "value": "2.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Comet-struck",
+      "field": "trait details",
+      "value": "Randomized. Stars will begin to fall out the sky. Randomly applied to Brainrots hit by the star fall. A Comet-struck aura of yellow and blue sparks will be added to Brainrots.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Snowy",
+      "field": "trait multiplier",
+      "value": "2×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": true
+    },
+    {
+      "subject": "Snowy",
+      "field": "trait details",
+      "value": "Randomized. Piles of snow are visible on the now white grass. Snow can visibly be seen falling from the sky. Randomly applied to any spawned-in Brainrots. Snowflakes will be added to the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Wet",
+      "field": "trait multiplier",
+      "value": "1.5×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "Wet",
+      "field": "trait details",
+      "value": "Randomized. The sky turns cloudy and rain starts to pour; It begins to rain. There is a myth that rain is activated if it's raining where Sammy is at the moment. Randomly applied to any spawned-in Brainrots. Water droplets will be applied to the Brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait multiplier",
+      "value": "×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait details",
+      "value": "Drakonite. Drakonite gives it to you. Black horns are added to the top of brainrot.",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait multiplier",
+      "value": "×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait details",
+      "value": "Mazen Mazen gives it to you. 2 Fedoras are on top of the brainrot",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait multiplier",
+      "value": "×",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "' [[File:|120px]]",
+      "field": "trait details",
+      "value": "Nachito Nachito gives it to you. A Teddy bear with a suit on stands next to the brainrot",
+      "source": "https://stealabrainrot.wiki/wiki/traits/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Slap | $500 | An average hand to slap thieves and send them flying! | A stronger alternative to the default Bat - allows you to smack thieves and return your brainrots. It has longer range than the bat. | No rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Speed Coil | $750 | Zoom around the map with additional speed. | While equipped, increases your move speed by 50% (from 34 to 51). | No rebirths required | Improves mobility | N/A | When the player equips in hand:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Trap | $1K | Place traps that freeze thieves for 7 seconds | They can be placed on the ground anywhere on the map and can trigger as soon as they are placed. Each player can have up to 5 Traps in the combined space of the map and/or their inventory (for example, there can be a maximum of 5 only on the map, 5 only in the inventory, or anywhere in between such as 2 on the map and 3 in the inventory). If the maximum has been reached, the player will not be able to buy any more Traps until one gets triggered. Note that other players can move around or over placed Traps. | No rebirths required | Traps players | N/A | When the player gets stuck:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Iron Slap | $2.5K | Heavy iron slap that knocks players flying! | Stronger version of the Slap. | 1 rebirth required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Gravity Coil | $3K | Reduced gravity coil lets you jump extra high! | While equipped, increases your jump height by 100% (from 7.2 to 14.4). Also reduces your gravity, making you fall slower. | 1 rebirth required | Increases mobility | N/A | When the player equips it in the hand:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Bee Launcher | $ 10K | Release bees to attack your opponent and invert their controls! | Reverses affected player's controls, zooms their FOV, and applies a yellow tint to their vision. Bees can be seen flying around the affected player. The effect lasts 5 seconds. | 1 rebirth required | Ranged weapon | 10s | The sound of the player affected by the Bee Launcher:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Gold Slap | $15K | Powerful golden slap that knocks enemies farther back. | Stronger version of the Iron Slap. | 2 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Coil Combo | $20K | Speed and jump coil combined for a double boost. | Provides the effects of the Speed and Gravity Coils at the same time. | 2 rebirths required | Increases mobility | N/A | When the player equips:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Rage Table | $25K | Throw a table to fling players and return your Brainrots. | When used, a screaming sound is made and a table spawns in front of the player. After a short delay, the table moves in the direction the item was used and goes a short distance. Other players who touch the table will be ragdolled. | 2 rebirths required | Ranged weapon | 4s | The sound when the table is thrown:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Diamond Slap | $50K | Charge up* a diamond slap to knock others away. *This text is misleading because it cannot actually be charged. | Stronger version of the Gold Slap. | 3 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Grapple Gun | $75K | Swing across the map with speed! | Shoots a grappling hook that pulls the player to the point where the hook collided with an object, which can be used to efficiently reach certain places. | 3 rebirths required | Ranged weapon | 3s | When the hook hits something:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Taser | $100K | Stun enemies with a taser to fling them and return your Brainrots. | Forces affected player into ragdoll mode for 3 seconds. | 3 rebirths required | Ranged weapon | 5s | When the taser gun hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Emerald Slap | $200K | Gem-infused slap that sends enemies flying with extra force. | Stronger version of the Diamond Slap. | 4 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Invisibility Cloak | $300K | Cloak yourself to vanish and sprint at super speed. | When used, turns you invisible and increases your speed by 100% (from 34 to 68). The effect lasts until the item is used again or unequipped. | 4 rebirths required Invisibility/Increases mobility | Increases mobility | N/A | When it makes the player invisible: When it makes the player visible:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Boogie Bomb | $500K | Throw this at thieves to make them dance! | When touched by another player, it explodes, causing all players in the area of effect to drop any held Brainrots and start dancing (more specifically, performing Fortnite's \"Take the L\" dance) for 10 seconds. The affected players's FOV also constantly changes. | 4 rebirths required | Area weapon | 10s | When the player is affected by the boogie bomb:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Ruby Slap | $1M | Ultimate ruby-powered slap sends enemies flying far. | Stronger version of the Emerald Slap. | 5 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Medusa’s Head | $5M | Turn enemies into stone and recover stolen brainrots. Turns all other players in the area of effect into stone, making them immobile and unable to use some gears for 3 seconds. Players enter ragdoll mode when the effect ends. | 5 rebirths required | Melee weapon | 25s | Area weapon | When Medusa's head is used:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Dark Matter Slap | $1.5M | Send enemies flying with the power of dark matter. | Stronger version of the Ruby Slap. | 6 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Web Slinger | $2M | Pull enemies and trap them close to you! Use this in many ways to your advantage.. | Shoots out a web, which tangles hit players. The tangled players are immobile for 10 seconds, and can be pulled by you. Players caught in the web will not be able to use gears. | 6 rebirths required | Ranged Weapon | 12s | When the Web Slinger is used: When the Web Slinger hits a player: When the Web Slinger cooldown ends:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Flame Slap | $2.5M | Burn your enemies while sending them flying. | Stronger version of the Dark Matter Slap. | 7 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Quantum Cloner | $3.5M | Clone yourself and use this tool as a decoy or for other reasons. | Creates an NPC clone of your character that occasionally moves around short distances. You can swap places with the NPC at any time. The cooldown for swapping positions with the clone and placing it is 10 seconds. | 7 rebirths required | Teleports the player | 10s | When the clone is summoned: When the player switches positions with the clone:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "All-Seeing Sentry | $5M | Use this sentry turret as means of automated protection for you and your items. | Creates a sentry, which after 5 seconds of preparation will start automatically shooting other players that get in its range (even through walls or invisible players). It lasts for up to 1 minute and can be destroyed using Slap tools. | 7 rebirths required | Ranged weapon | 5s | When the sentry is placed: When the sentry is ready: When the sentry shoots:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Nuclear Slap | $6M | A radioactive slap that explodes with nuclear force. | Stronger version of the Flame Slap. | 8 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Rainbowrath Sword | $10M | It may shine like a rainbow, but it strikes like thunder. | The Rainbowrath Sword has a higher swing cooldown than the slaps, however every third swing, you lunge forward, flinging any player in the way. Sometimes may glitch and kill the player hit. | 8 rebirths required | Melee weapon | N/A | When the player equips the sword in their hand: When the player uses the sword:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Galaxy Slap | $15M | Slap on every hit with star power. Cosmic blasts on every hit. | Stronger version of the Nuclear Slap. | 9 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Laser Cape | $20M | Puts on cape. Shoots laser from eyes. X-ray vision. | While equipped, you can see invisible players and shoot lasers from your eyes. The shooting ability has a 1 second cooldown and the lasers have somewhat limited range. Also increases your move speed by approximately 50%. | 9 rebirths required | Ranged weapon and x-ray vision | 1s | When the laser cape is used:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Glitched Slap | $25M | Corrupt reality. Unleash chaotic glitches with every step. | Stronger version of the Galaxy Slap. | 10 rebirths required | Melee weapon | N/A | When it is used: When it hits a player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Body Swap Potion | $50M | Switch souls. Trade bodies and confuse your foes. | Swaps your position with the affected player and drops any held brainrot that a player has. | 10 rebirths required | Teleports the player | 30s | When the position is swapped with another player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Splatter Slap | $75M | Slap. Splash. Style. | Stronger version of the Glitch Slap. Splatters the slapped player's screen with paint for a short time. | 11 rebirths required | Melee weapon | N/A | When it is used: When it hits a player: |",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Paintball Gun | $100M | A colorful weapon for playful defense and friendly battles. | Shoots paintball bullets that can travel far distances. When a paintball bullet hits a player, their speed is redcued by 60% (from 34 to 13.6) and a paint splatter appears on their screen, slightly limiting their view. If a player is hit 5 times in a row, they briefly go into ragdoll mode. The splatter stays on the player's screen for 5 seconds. | 11 rebirths required | Ranged weapon | 0.3s | When the player uses the paintball gun:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Heart Balloon | $150M | Press and hold to inflate the balloon and float higher in the sky. | Allows you to float upwards, lasting 10 seconds. (Note: There is a height limit for the balloon,when it reaches the map’s height limit, the balloon will pop and the cooldown will start)You also take less gravity like you would if you get hit with a gravity or coil combo in your hands,which means you fall down slower. | 12 rebirths required | Increases mobility | 15s | When the player uses the balloon: When the player uses the balloon for more than 2 seconds and then stops using it: When the balloon pops:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Magnet | $200M | Use a magnetic force to throw your enemies off or to help your allies! | When used on a player, a yellow energy emerges from the magnet to the player affected by it, and a type of \"circle\" will appear around the player. The player affected by the magnet will have difficulty moving and will be pulled toward the magnet in the player's hand. | 12 rebirths required | Ranged weapon | 15s | When the magnet attracts a person to it:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Megaphone | $250M | Jumpscare other players and ragdoll them! | Plays a loud sound, and ragdolls all players in the area of effect. | 13 rebirths required | Melee weapon | 20s | When it is used:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Beehive | $300M | Place this near your base for some extra defense | The player can therefore place it on the ground, and it lasts 60 seconds. The player who placed it on the ground cannot remove it until it ends. It works similarly to the Bee Launcher and the Sentinel. When placed, all nearby enemy players will have bees on their bodies, their controls become inverted (for example: you move to the right, but go to the left), their screen takes on a yellow tint, and their surroundings(seeing farther out)zooms in. The effect lasts 5 seconds, and the hive cannot be destroyed by any player. | 13 rebirths required | Ranged weapon | 60s | Sound of the player affected by the beehive:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Gummy Slap | $400M | Slap other players with a gummy bear, freezing them inside one on impact! | Improved version of the Splatter Slap. Also freezes the hit player inside of a gummy bear for 3 seconds, preventing them from moving or using Gears. | 14 rebirths required | Melee weapon | N/A | TBA",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Subspace Mine | $500M | Hide these around our* base for extra defense on your best Brainrots! Place a max of 2 at once. *Typo, likely meant to say \"your\". | They can be placed on the ground, becoming invisible shortly after (though the particles can still be seen). Up to a maximum of 2 mines from the same player can exist at the same time. If the player attempts to place a third one, the one placed earliest will disappear. If another player comes into contact with it when it is fully invisible, the mine explodes in an area. All players affected by the explosion will get a purple aura, have an item unqeuipped from their hand, thrown far away, and ragdolled for 9 seconds. The cooldown is 15 seconds for the first mine and 20 seconds for the second one. | 14 rebirths required | Trap | 15/20s | When the mine is placed: When the player steps on the mine:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Heatseeker | $700M | Auto lock on opponents and fire a missile to chase them down | When equipped, when the nearest player enters the missile's range, a red square will appear over the nearest player. When used, fires a guided missile at the target that explodes on impact. If the missile does not hit the target within 5 seconds, it disappears. The weapon can detect invisible players within its range, and the player holding the weapon can enter ragdoll mode even if it's their own weapon. | 15 rebirths required | Ranged weapon | 10s | When it doesn't detect the player (loop): When it detects the player (loop): When the missile hits the player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Attack Doge | $1B | Unleash your attack doge to defend you from your enemies | When used, it spawns a companion dog by your side. If the dog doesn't see any player within its range, it follows the owner. When a different player comes within the dog's range, the dog runs to that player, and if the player touches the dog, the player will go into ragdoll mode. The other player can destroy the dog by hitting it with some gear (like a slap or another gear). The dog disappears after 11 seconds if no one destroys it. | 16 rebirths required | Summon ability | 30s | When the doge is summoned: When the doge chases the player:",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Giant potion | $1.5B | Tower over your opponents! | When used, the player drinks the potion and becomes huge (about 4x bigger), the player will have light green particles around them and most of the gears will also become huge. The huge player becomes immune to ragdoll and has a higher jump, and the giant effect lasts 20 seconds. After 20 seconds, the player returns to normal size. | 17 rebirths required | Increases the player's size | 40s | TBA",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Flash teleport | $3B | Instantly teleport a short distance. | Teleports the player in a short distance with a ghost version to tell them where they'll land which also allows you to teleport to higher ground when you zoom your camera up | 18 rebirths required | Teleports the user on the marked spot. | 20s | TBA",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "",
+      "field": "gear details",
+      "value": "Grief Shield | $10B | An energy bubble that helps against griefers while stealing | When activated the next time you’re hit by something you won’t be ragdolled and lose the brainrot your holding. However the shield gets disabled. | 19 rebirths required | Protects you from getting griefed | 20s | TBA",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": false
+    },
+    {
+      "subject": "Rainbow Slap",
+      "field": "gear event",
+      "value": "Rainbow Event",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Rainbow Hammer",
+      "field": "gear event",
+      "value": "Rainbow Event",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Bloodmoon Slap",
+      "field": "gear event",
+      "value": "Bloodrot",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Bloodmoon Hammer",
+      "field": "gear event",
+      "value": "Bloodrot",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Candy Slap",
+      "field": "gear event",
+      "value": "Candy",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Candy Sentry",
+      "field": "gear event",
+      "value": "Candy",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Lava Slap",
+      "field": "gear event",
+      "value": "Lava",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Lava Blaster",
+      "field": "gear event",
+      "value": "Lava",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Alien Slap",
+      "field": "gear event",
+      "value": "Galaxy",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Blackhole Bomb",
+      "field": "gear event",
+      "value": "Galaxy",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Ying Yang Slap",
+      "field": "gear event",
+      "value": "Ying Yang",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Ying Yang Lamp",
+      "field": "gear event",
+      "value": "Yin Yang",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Radioactive Slap",
+      "field": "gear event",
+      "value": "Radioactive",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Radioactive Airstrikes",
+      "field": "gear event",
+      "value": "Radioactive",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Christmas Coils",
+      "field": "gear event",
+      "value": "Christmas Wheel",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Cursed Slap",
+      "field": "gear event",
+      "value": "Cursed",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Demon's Head",
+      "field": "gear event",
+      "value": "Cursed",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Divine Slap",
+      "field": "gear event",
+      "value": "Divine",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Cyber Slap",
+      "field": "gear event",
+      "value": "Cursed",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Phantom Slap",
+      "field": "gear event",
+      "value": "Phantom",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Crystal Slap",
+      "field": "gear event",
+      "value": "Crystal",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Crystal Hammer",
+      "field": "gear event",
+      "value": "Crystal",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Eclipse Slap",
+      "field": "gear event",
+      "value": "Eclipse",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Eclipse Hammer",
+      "field": "gear event",
+      "value": "Eclipse",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Hacker Slap",
+      "field": "gear event",
+      "value": "Hacker",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Hacker Hammer",
+      "field": "gear event",
+      "value": "Hacker",
+      "source": "https://stealabrainrot.wiki/wiki/gears/",
+      "offline": true
+    },
+    {
+      "subject": "Rebirth 1",
+      "field": "requirements",
+      "value": "$ 500K (Formerly 1M | Trippi Troppi Gangster Footera (Needed Tung Tung Tung Sahur until he was was removed, even after being added back). | x0.5 | $5K | +10 Sec | None | Friend Controller Unlock, Iron Slap, Gravity Coil, Bee Launcher",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 2",
+      "field": "requirements",
+      "value": "$1.5M (Formerly 3M) | Boneca Ambalabu Brr Brr Patapim | x1 | $10K | +10 Sec | +1 (2nd floor) | Gold Slap, Coil Combo, Rage Table",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 3",
+      "field": "requirements",
+      "value": "$12.5M (Formerly 7.5M) | Trulimero Trulicina Chimpanzini Bananini | x2 | $25K | +10 Sec | +1 | Diamond Slap, Grapple Hook, Taser Gun",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 4",
+      "field": "requirements",
+      "value": "$ 35M (Formerly 25M) | Chef Crabracadabra Glorbo Fruttodrillo | x3 | $50K | +10 Sec | +1 | Emerald Slap, Invisibility Cloak, Boogie Bomb",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 5",
+      "field": "requirements",
+      "value": "$100M | Frigo Camelo Orangutini Ananassini | x4 | $100K | +10 Sec | +1 | Ruby Slap, Medusa's Head",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 5",
+      "field": "cash required",
+      "value": "100000000",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": true
+    },
+    {
+      "subject": "Rebirth 6",
+      "field": "requirements",
+      "value": "$350M | Bombardiro Crocodilo | x5 | $250K | +10 Sec | +1 | Dark Matter Slap, Web Slinger",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 6",
+      "field": "cash required",
+      "value": "350000000",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": true
+    },
+    {
+      "subject": "Rebirth 7",
+      "field": "requirements",
+      "value": "$1B | Bombombini Gusini | x6 | $500K | +10 Sec | +1 | Flame Slap, Quantum Cloner, All Seeing Sentry",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 7",
+      "field": "cash required",
+      "value": "1000000000",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": true
+    },
+    {
+      "subject": "Rebirth 8",
+      "field": "requirements",
+      "value": "$5B | Te Te Te Sahur (previously required Cocofanto Elefanto before Rebirth 14 Update) | x7 | $1M | +10 Sec | +1 | Nuclear Slap, Rainbowrath Sword",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 8",
+      "field": "cash required",
+      "value": "5000000000",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": true
+    },
+    {
+      "subject": "Rebirth 9",
+      "field": "requirements",
+      "value": "$12.5B (Formerly 25B) | Cocofanto Elefanto (previously required Girafa Celestre before Rebirth 14 Update and Tralalero Tralala before Rebirth 10 Update) | x8 | $5M | +10 Sec | +1 | Galaxy Slap, Laser Cape",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 10",
+      "field": "requirements",
+      "value": "$125B (Formerly 250B) | Girafa Celestre (previously required Tralalero Tralala before Rebirth 14 Update) | x9 | $25M | +10 Sec | +1 (3rd floor) | Glitched Slap, Body Swap Potion",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 11",
+      "field": "requirements",
+      "value": "$800B (Formerly 1T) | Tralalero Tralala (previously required Odin Din Din Dun before Rebirth 14 Update) | x10 | $100M | +10 Sec | +1 | Splatter Slap, Paintball Gun",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 12",
+      "field": "requirements",
+      "value": "$3.5T (Formerly 7T) | Odin Din Din Dun (previously required Trenostruzzo Turbo 3000 before Rebirth 14 Update) | x11 | $500M | +10 Sec | +1 | Heart Balloon, Magnet",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 13",
+      "field": "requirements",
+      "value": "$14T | Trenostruzzo Turbo 3000 (previously required Ballerino Lololo before Rebirth 14 Update) | x12 | $1B | +10 Sec | +1 | Megaphone, BeeHive",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 14",
+      "field": "requirements",
+      "value": "$40T (Formerly 100T) | Trippi Troppi Troppa Trippa | x13 | $2.5T | +10 Sec | +1 | Gummy Bear, Subspace Mine",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 15",
+      "field": "requirements",
+      "value": "$100T (Formerly 500T) | Pakrahmatmamat | x15 | $10T | +10 Sec | +1 | Heatseeker",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 16",
+      "field": "requirements",
+      "value": "$1Qa | Los Tralaleritos | x16 | $25T | +10 sec | +1 | Attack Doge",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 17",
+      "field": "requirements",
+      "value": "$2Qa | Job Job Job Sahur Chicleteira Bicicleteira | x17 | $50T | +10 sec | +1 | Giant Potion",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 18",
+      "field": "requirements",
+      "value": "$10Qa | Graipuss Medussi | x18 | $100T | +10 sec | +1 | Flash Teleport",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Rebirth 19",
+      "field": "requirements",
+      "value": "$30Qa | La Grande Combinasion | x19 | $250T | +10 sec | +1 | Grief Guard",
+      "source": "https://stealabrainrot.wiki/wiki/rebirth/",
+      "offline": false
+    },
+    {
+      "subject": "Update 76",
+      "field": "update details",
+      "value": "Hacker Mutation Update 76 | November 21, 2026 | New Mutation",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 77",
+      "field": "update details",
+      "value": "Next UPD Update 77 | November 28, 2026 | Christmas Stuff",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 1",
+      "field": "update details",
+      "value": "Mutations Update 1 | May 31, 2025 | Added Gold and Diamond mutations; Added Rebirths 6 and 7 And Secret Rarity was also added",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 2",
+      "field": "update details",
+      "value": "Bloodmoon Event Update 2 | June 7, 2025 | Added Bloodmoon Event ; Added Bloodrot mutation.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 3",
+      "field": "update details",
+      "value": "NEW BRAINROTS Update 3 | June 14, 2025 | Added Rebirth 9.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 4",
+      "field": "update details",
+      "value": "Rainbow Mutation Update 4 | June 21, 2025 | Added Rainbow Machine ; Added Rainbow mutation.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 5",
+      "field": "update details",
+      "value": "TRAITS Update 5 | June 28, 2025 | Added Traits .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 6",
+      "field": "update details",
+      "value": "CANDY MUTATION Update 6 | July 5, 2025 | Added Candy Aurora Event ; Added Candy mutation.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 7",
+      "field": "update details",
+      "value": "LUCKY BLOCKS :3 Update 7 | July 12, 2025 | Added Lucky Blocks and Rebirth 12.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 8",
+      "field": "update details",
+      "value": "Bubblegum Machine Update 8 | July 18, 2025 | Added Bubblegum Trait.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 9",
+      "field": "update details",
+      "value": "LAVA MUTATION Update 9 | July 25, 2025 | Added Molten Event and Rebirth 13.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 10",
+      "field": "update details",
+      "value": "FUSE MACHINE Update 10 | August 1, 2025 | Added Fuse Machine ( Link )",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 11",
+      "field": "update details",
+      "value": "NEW BRAINROTS Update 11 | August 8, 2025 | Added Rebirth 14.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 12",
+      "field": "update details",
+      "value": "NEW BRAINROTS Update 12 | August 15, 2025 | Added Brazil Event.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 13",
+      "field": "update details",
+      "value": "ADMIN WAR Update 13 | August 23, 2025 | Added Galaxy Event .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 14",
+      "field": "update details",
+      "value": "NEW BRAINROTS Update 14 | August 30, 2025 | Added OG rarity and Strawberry Elephant .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 15",
+      "field": "update details",
+      "value": "CRAFT MACHINE Update 15 | September 6, 2025 | Added Rebirth 15 and Craft Machine .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 16",
+      "field": "update details",
+      "value": "EXTINCT EVENT Update 16 | September 13, 2025 | Added Extinct .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 17",
+      "field": "update details",
+      "value": "MEXICO EVENT Update 17 | September 20, 2025 | Added Mexico Event.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 18",
+      "field": "update details",
+      "value": "YIN & YANG Update 18 | September 27, 2025 | Added Yin-Yang Event .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 19",
+      "field": "update details",
+      "value": "REBIRTH 16 Update 19 | October 4, 2025 | Added Los Lucky Blocks and added Rebirth 16",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 20",
+      "field": "update details",
+      "value": "WITCH FUSE Update 20 | October 11, 2025 | Added Witch Fuse and Witching Hour .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 21",
+      "field": "update details",
+      "value": "INDONESIA EVENT Update 21 | October 18, 2025 | Added Meowl and Indonesian Event .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 22",
+      "field": "update details",
+      "value": "FRIGHTROT Update 22 | October 25, 2025 | Added Halloween .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 23",
+      "field": "update details",
+      "value": "1x1x1x1 RITUAL Update 23 | November 1, 2025 | New 1x1x1x1 ritual .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 24",
+      "field": "update details",
+      "value": "BRAINROT DEALER Update 24 | November 8, 2025 | Extended Yin-Yang Event event, added Brainrot Dealer",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 25",
+      "field": "update details",
+      "value": "RADIOACTIVE MUTATION Update 25 | November 15, 2025 | Added Radioactive along with Brainrot Trader and Fishing .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 26",
+      "field": "update details",
+      "value": "NEW REBIRTH Update 26 | November 22, 2025 | Added Rebirth 17.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 27",
+      "field": "update details",
+      "value": "HE'S COMING BACK Update 27 | November 29, 2025 | Return of Tung Tung Tung Sahur .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 28",
+      "field": "update details",
+      "value": "SANTA'S FUSE Update 28 | December 6, 2025 | Added Winter Hour and Santa's Fuse machine.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 29",
+      "field": "update details",
+      "value": "NORTH POLE Update 29 | December 13, 2025 | New North Pole Event + Festive Lucky Block !",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 30",
+      "field": "update details",
+      "value": "GINGERBREAD TOWN Update 30 | December 20, 2025 | Event + New Index",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 31",
+      "field": "update details",
+      "value": "SKIBIDI Update 31 | December 27, 2025 | Added new OG Skibidi Toilet .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 32",
+      "field": "update details",
+      "value": "CURSED MUTATION Update 32 | January 3, 2026 | Added Cursed Mutation.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 33",
+      "field": "update details",
+      "value": "DUELS Update 33 | January 10, 2026 | New Duels Machine",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 34",
+      "field": "update details",
+      "value": "BRUNO MARS Update 34 | January 17, 2026 | Concert + More",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 35",
+      "field": "update details",
+      "value": "THE RETURN... Update 35 | January 24, 2026 | Fuse + LTM + Rebirth",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 36",
+      "field": "update details",
+      "value": "AY MI GATITO Update 36 | January 31, 2026 | New Ritual + Brainrots",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 37",
+      "field": "update details",
+      "value": "VALENTINE'S DAY PT 1 Update 37 | February 7, 2026 | Cupid's Machine + Heart Lucky Block",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 38",
+      "field": "update details",
+      "value": "VALENTINE'S DAY PT 2 Update 38 | February 14, 2026 | Admin Machine + 25% OFF",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 39",
+      "field": "update details",
+      "value": "TRADE MACHINE Update 39 | February 21, 2026 | Trade Machine + Brainrots + Divine Mutation",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 40",
+      "field": "update details",
+      "value": "DIVINE ADMIN MACHINE Update 40 | February 28, 2026 | Divine Admin Machine + New OP Brainrot + New Headless Horseman Base Skin",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 41",
+      "field": "update details",
+      "value": "DIVINE FUSE MACHINE Update 41 | March 7, 2026 | Divine Fuse + New Brainrots",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 42",
+      "field": "update details",
+      "value": "ST PATRICKS Update 42 | March 14, 2026 | Lucky Pot + Lucky Blocks",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 43",
+      "field": "update details",
+      "value": "RIP MY GRANNY Update 43 | March 21, 2026 | GRANNY'S FUNERAL + EID CELEBRATION",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 44",
+      "field": "update details",
+      "value": "EASTER PART 1 Update 44 | March 28, 2026 | Easter Hour",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 45",
+      "field": "update details",
+      "value": "EASTER PART 2 Update 45 | April 4, 2026 | Egg Lucky Block + Brainrots + Base Skins + Event + Egg Hunt + Fishing LTM + Egg City",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 46",
+      "field": "update details",
+      "value": "NEW FOOD BRAINROTS Update 46 | April 11, 2026 | New Brainrots: Berryno, Appelini, Strawberrita, Cash or Card and Bananito",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 47",
+      "field": "update details",
+      "value": "CRAFT MACHINE + CYBER MUTATION Update 47 | April 18, 2026 | New Mutation Cyber ; new Cyber Craft Machine .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 48",
+      "field": "update details",
+      "value": "NEW CRAFT BRAINROTS Update 48 | April 25, 2026 | Buffed Guest 666 , new Cyber Admin Machine , and new Cyber Craft Machine Brainrots.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 49",
+      "field": "update details",
+      "value": "JOHN PORK Update 49 | May 2, 2026 | NEW JOHN PORK OG BRAINROT",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 50",
+      "field": "update details",
+      "value": "BACKROOMS Update 50 | May 9, 2026 | Backrooms Event",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 51",
+      "field": "update details",
+      "value": "1 YEAR EVENT Update 51 | May 16, 2026 | 1 year + 30x luck",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 52",
+      "field": "update details",
+      "value": "SUMMER FUSE Update 52 | May 23, 2026 | New Summer Fuse",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 52",
+      "field": "update details",
+      "value": "STEAKS ADMIN ABUSE Update 52.5 | May 30, 2026 | New limited Steakini Fattini",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 52",
+      "field": "update details",
+      "value": "CAYLUS ADMIN ABUSE Update 52.75 | June 6th, 2026 | New limited Caylusaurus",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 53",
+      "field": "update details",
+      "value": "SUMMER UPDATE Update 53 | June 13th, 2026 | New Phantom Mutation, Summer Lucky Block etc. Past seasonal mutation will obtainable from index. Trade Machine will removed",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 54",
+      "field": "update details",
+      "value": "SUMMER UPDATE PT 2 Update 54 | June 20th, 2026 | New Trade Plaza",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 55",
+      "field": "update details",
+      "value": "FUTBOL UPDATE Update 55 | June 27th, 2026 | New Live Match Events",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 56",
+      "field": "update details",
+      "value": "NEW 4TH OF JULY BRAINROTS Update 56 | July 4th, 2026 | New 4th of July Brainrots and Var Var Var",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 57",
+      "field": "update details",
+      "value": "LOS TRADERS Update 57 | July 11th, 2026 | New Los Traders with 6 new brainrots",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 58",
+      "field": "update details",
+      "value": "NEXT UPD Update 58 | July 18th, 2026 | Added 2 New Red Carpet Brainrots, 1 Los Traders Brainrot and more.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 59",
+      "field": "update details",
+      "value": "NEW MUTATION Update 59 | July 25th, 2026 | New Mutation Called Crystal .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 60",
+      "field": "update details",
+      "value": "NEW RITUAL Update 60 | August 1st, 2026 | Summer Fuse Removal + new Ritual",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 61",
+      "field": "update details",
+      "value": "RNG MACHINE Update 61 | August 8th, 2026 | Bee Event + RNG Machine",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 62",
+      "field": "update details",
+      "value": "REBIRTH 19 Update 62 | August 15th, 2026 | More RNG Machine brainrots + La Fuse Machine",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 63",
+      "field": "update details",
+      "value": "Bee Event Part 2 Update 63 | August 22nd, 2026 | New Bee Base and Bee Flying Gear",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 64",
+      "field": "update details",
+      "value": "Bee Event Part 3 Update 64 | August 29th, 2026 | New Bee Admin Machine and new brainrots",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 65",
+      "field": "update details",
+      "value": "Money Puggy Ritual Update 65 | September 5th, 2026 | Money Puggy Ritual",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 66",
+      "field": "update details",
+      "value": "OG CRAFT Update 66 | September 12th, 2026 | Craft Machine is back!",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 67",
+      "field": "update details",
+      "value": "Mini UPD Update 67 | September 19th, 2026 | New Craft Machine Brainrots",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 68",
+      "field": "update details",
+      "value": "New LTM Update 68 | September 26th, 2026 | Jump for Eggs LTM",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 69",
+      "field": "update details",
+      "value": "ECLIPSE + HAUNTED FUSE Update 69 | October 3rd, 2026 | Haunted Fuse + New Eclipse Mutation",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 70",
+      "field": "update details",
+      "value": "NEXT UPD Update 70 | October 10th, 2026 | New bases and Skull Lucky Block",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 71",
+      "field": "update details",
+      "value": "NEXT UPD Update 71 | October 17th, 2026 | New Spooky Scary Skeletons event.",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 72",
+      "field": "update details",
+      "value": "NEXT UPD Update 72 | October 24th, 2026 | New Dig Event .",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 73",
+      "field": "update details",
+      "value": "NEXT UPD Update 73 | October 31st, 2026 | Headless Merchant",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 74",
+      "field": "update details",
+      "value": "NEXT UPD Update 74 | November 7th, 2026 | 2 New Carpet Brainrots",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Update 75",
+      "field": "update details",
+      "value": "Next UPD Update 75 | November 14th, 2026 | Bros Machine + Buffs and Nerfs",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": false
+    },
+    {
+      "subject": "Red Carpet / conveyor",
+      "field": "mechanics",
+      "value": "Buy Brainrots walking past with cash. Other players can outbid and redirect them.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Stealing",
+      "field": "mechanics",
+      "value": "Walk into an unlocked base, grab a Brainrot and carry it home before getting hit.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Fuse Machine",
+      "field": "mechanics",
+      "value": "Put in 4 Brainrots for a random result. Seasonal versions: Witch, Santa, Divine, Summer, Haunted Fuse.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Craft / OG Craft / Cyber Craft",
+      "field": "mechanics",
+      "value": "Feed a set recipe of Brainrots to get a specific one (e.g. Los Dragons from OG Craft).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Bros Machine",
+      "field": "mechanics",
+      "value": "Added in update 75 (Nov 14, 2026) — pair 2 specific Brainrots + a cash fee to craft a Secret “Bros”. New Bros added in update 76 (Timmy Bros, Ball Bros); their ingredient pairs are not documented by any source yet.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "RNG Machine",
+      "field": "mechanics",
+      "value": "Roll randomized offers and claim them (was replaced by OG Craft in Sept 2026).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Lucky Blocks",
+      "field": "mechanics",
+      "value": "Open for random Brainrots — bought with cash, Robux, or dropped in events (Spooky, Festive, Taco, Skull, Heart blocks…).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Admin Abuse",
+      "field": "mechanics",
+      "value": "Sammy spawns rare Brainrots, gifts and server lotteries live on Saturdays and Taco Tuesday.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Rituals",
+      "field": "mechanics",
+      "value": "Place specific Brainrots together to summon a new one (e.g. 1x1x1x1, Ay Mi Gatito, Money Money Puggy → Los Puggies).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Eggs / incubator",
+      "field": "mechanics",
+      "value": "Hatch eggs from egg hunts, Jump for Eggs and Island Egg events.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Fishing",
+      "field": "mechanics",
+      "value": "Fish for Brainrots from rare pools during fishing events.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Digging / Grave Hunt",
+      "field": "mechanics",
+      "value": "Dig up Brainrots in grave and dig events (Halloween).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Skeleton & seasonal events",
+      "field": "mechanics",
+      "value": "Hourly skeletons, Trick-or-Treat, event shops, currencies, advent calendars and reward wheels.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "NPC traders",
+      "field": "mechanics",
+      "value": "Dealer, Trader, Los Traders and Headless Merchant sell or swap limited stock.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Player trading",
+      "field": "mechanics",
+      "value": "Trade Machine, then Trade Plaza (stealing is off there).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Robux shop",
+      "field": "mechanics",
+      "value": "Starter pack (includes Brr Brr Patapim), Robux Lucky Blocks and wheel spins.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Codes",
+      "field": "mechanics",
+      "value": "Redeem public codes for free Brainrots (e.g. La Vacca Saturno Saturnita).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Merch codes",
+      "field": "mechanics",
+      "value": "Each real plush comes with a one-time code (e.g. Festive 67, Boppin Bunny).",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    },
+    {
+      "subject": "Not a source",
+      "field": "mechanics",
+      "value": "Rebirths use up Brainrots for cash/perks; Index rewards give multipliers and base skins, not Brainrots.",
+      "source": "https://sab-trackerai.lovable.app/",
+      "offline": false
+    }
+  ],
+  "limitations": [
+    "Community documentation, not an exhaustive or developer-verified list.",
+    "Tracker still labels Update 76 as latest; Update 77 page is a stub. Update 77 content is context only.",
+    "Never infer newest, rarest, active codes, undocumented drops, disputed recipes or fractional-number codes from this snapshot.",
+    "User-confirmed answers override all community data."
+  ],
+  "license": "Wiki-derived data adapted under CC BY-SA 4.0. Source URLs identify pages and original contributor attribution; see GAME_KNOWLEDGE_SOURCES.md.",
+  "version": "00ae529ca444d353b4c0de5b06ae8018aca0eca7ed93d53d4695e3e84a6c255d"
+}

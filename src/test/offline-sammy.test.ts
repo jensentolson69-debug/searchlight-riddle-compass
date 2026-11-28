@@ -30,6 +30,12 @@ describe("full offline Sammy dictionary", () => {
       ["Riddle: my cat name + my favorite drink + my age", "NOVAWATER24"],
       ["my favorite color and my favorite food, my age", "BLUEPIZZA24"],
       ["sixteenth mutation + eighteenth machine", "HACKERLOSTRADERS"],
+      ["what rarity is Kitsune", "SECRET"],
+      ["what is the recipe for Scary Bros", "FISHINOCLOWNINOSCARINOCROWINO"],
+      ["my cat name + what rarity is Kitsune + Update 76 mutation", "NOVASECRETHACKER"],
+      ["what is the recipe for Ball Bros", null],
+      ["what is the recipe for Timmy Bros", null],
+      ["Update 77 brainrot", null],
       ["my age + unknown", null], ["my age +", null], ["my age and my favorite food today", null],
     ];
     const assertions = examples.map(([riddle, answer]) => `assert(G.solveRiddle(${JSON.stringify(riddle)}) == ${answer === null ? "nil" : JSON.stringify(answer)}, ${JSON.stringify(riddle)})`).join("\n");

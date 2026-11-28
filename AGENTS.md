@@ -40,3 +40,4 @@ use the editor.
 - Keep exact user-confirmed riddle aliases in the shared instant-riddles module and generate Lua lookup from it; unknown wording falls through to the full double-checked solver so local speed cannot introduce guessed answers.
 - Coalesce identical in-flight server solves with a bounded map and delete entries on settlement; saves duplicate AI work without caching unredeemed results.
 - Generate the script's offline facts and complete-clause compound lookup from `offline-sammy.ts`; the server keeps its existing strict lookup and cascade, while script solves never make HTTP calls or guess missing clauses.
+- Keep sourced game knowledge in the dated, licensed game-knowledge snapshot; generate only unambiguous offline field aliases and send bounded relevant context to both server checks, including its version in cache hashes — expands coverage without overriding user facts, guessing disputes or sending the full catalog on every solve.

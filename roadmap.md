@@ -1,5 +1,8 @@
 # Riddle speed and AA updates
 
+- [x] Expand offline game knowledge with sourced catalog rarities, recipes, income, gear, mutations, traits, mechanics, rebirths and dated updates; uncertain details stay contextual, not guessed offline codes.
+- [x] Verify expanded offline Lua and online game context (145 tests; actual hosted Lua runs with zero solve HTTP; page returns HACKERSLAP without runtime errors).
+
 - [x] Embed all existing Sammy/SAB facts and ordered lists in the Roblox script with offline compound lookup.
 - [x] Verify generated and served Lua answers known/compound riddles without HTTP and rejects unknown clauses; all 121 tests pass.
 
