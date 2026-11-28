@@ -1,7 +1,6 @@
 import { publicDatabase } from "./public-database.server";
 import { TRACKER_DATABASE } from "./tracker-database.server";
 import { TRACKER_ORIGIN } from "./tracker-reply";
-import { extractTrackerDatabase, trackerPage } from "./tracker-snapshot";
 
 export async function loadTrackerDatabase(): Promise<string> {
   const db = publicDatabase();
@@ -14,6 +13,7 @@ export async function loadTrackerDatabase(): Promise<string> {
 
 /** Fixed work budget: one HTML page and at most two same-origin route assets; no AI calls. */
 export async function fetchTrackerSnapshot(): Promise<string> {
+  const { extractTrackerDatabase, trackerPage } = await import("./tracker-snapshot");
   const response = await fetch(`${TRACKER_ORIGIN}/`, { redirect: "manual", signal: AbortSignal.timeout(12_000) });
   if (!response.ok) throw new Error(`Tracker refresh failed (${response.status})`);
   const html = await response.text();

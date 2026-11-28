@@ -1,5 +1,4 @@
 import { parse } from "acorn";
-import { load } from "cheerio";
 
 type Ast = Record<string, unknown>;
 function node(value: unknown): Ast | null { return value && typeof value === "object" && !Array.isArray(value) ? value as Ast : null; }
@@ -82,10 +81,24 @@ export function extractTrackerDatabase(source: string): string | null {
   return result;
 }
 
+function stripHtmlText(html: string): string {
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  const body = bodyMatch ? bodyMatch[1] ?? "" : html;
+  return body
+    .replace(/<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function trackerPage(html: string, origin: string) {
-  const $ = load(html);
-  $("script,style,nav,footer").remove();
-  const text = $("body").text().replace(/\s+/g, " ").trim();
+  const text = stripHtmlText(html);
   const assets = [...html.matchAll(/(?:src|href)=["']([^"']*\/assets\/routes-[^"']+\.js)["']/g)]
     .map((m) => new URL(m[1] ?? "", origin)).filter((url) => url.origin === origin).slice(0, 2);
   return { text, assets };
