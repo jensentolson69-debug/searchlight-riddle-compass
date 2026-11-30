@@ -1,5 +1,8 @@
 # Riddle speed and AA updates
 
+- [x] Add four user-confirmed Bird Bros, cat color and Keyman riddles to shared instant/server/script answers; both solve links, mobile UI and hosted Lua verified (zero solve HTTP calls for these clues).
+- [x] Improve unfamiliar-riddle interpretation and relevant evidence retrieval without extra sequential AI calls; all 267 tests pass, live initial-concept paraphrase returns GRIFFINPHOENIX in 1.87s locally (not an in-game speed guarantee).
+
 - [x] Add 848 attributed research sections from 130 additional/refreshed pages and 28 scalar facts (26 offline candidates); preserve canonical priority, database/tracker checks and Google-last fallback. Source rate limits prevented reading 221 additional pages; existing coverage is retained, not replaced with guesses.
 - [x] Verify 255 tests, mobile/desktop page, both solve links and actually hosted Lua with zero solve HTTP for new exact clues; live AI paraphrase returned BUBBLEGUM in 1.91s locally and unfamiliar general riddle returned PARIS. Real Roblox race speed remains untested.
 - [x] Add SAB abbreviation STEALABRAINROT to shared instant/server/script answers; verified 128 tests, mobile page, both solve links and actually hosted Lua with zero HTTP lookups; existing redemption-confirmed repeat-cache tests pass (real Roblox redemption timing remains untested).

@@ -6,9 +6,22 @@ import {
   appendResearchRules,
   completeResearchClue,
   researchKnowledgeContext,
+  researchQueryTerms,
 } from "@/lib/research-knowledge";
 
 describe("sourced developer and technical knowledge", () => {
+  it("retrieves income evidence for informal makes wording without treating it as price", () => {
+    expect(researchQueryTerms("how much Bird Bros makes")).toContain("income");
+    expect(researchQueryTerms("how much Bird Bros makes")).not.toContain("price");
+  });
+  it("retrieves concept evidence for an original-design paraphrase", () => {
+    expect(researchQueryTerms("Bird Bros initial concept")).toContain("original");
+    expect(researchQueryTerms("Bird Bros initial concept")).toContain("design");
+  });
+  it("uses color spelling variants for evidence retrieval only", () => {
+    expect(researchQueryTerms("which colour is the grey cat")).toEqual(expect.arrayContaining(["color", "gray"]));
+    expect(offlineSammyAnswer("which colour is the grey cat")).toBeNull();
+  });
   it.each([
     ["what machine did Brainrot Dealer replace", "WITCHFUSE"],
     ["what machine replaced Brainrot Dealer", "BRAINROTTRADER"],

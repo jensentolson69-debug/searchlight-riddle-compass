@@ -135,6 +135,17 @@ describe("solveRiddle lookup order", () => {
     );
   }
 
+  it.each([
+    ["Most recent brainrot I made and how much it Makes", "BIRDBROS77.5M"],
+    ["What colour that my cats like?", "RED"],
+    ["Where does keyman come from", "JUPITER"],
+    ["What was the original design for bird bros", "GRIFFINPHOENIX"],
+  ])("returns the new confirmed riddle without AI waiting: %s", async (riddle, answer) => {
+    stubFetch({ tracker: "WRONG", database: "WRONG" });
+    expect((await solveRiddle(riddle)).answer).toBe(answer);
+    expect(calls).toHaveLength(0);
+  });
+
   it("returns the confirmed multipart answer without waiting for website or AI calls", async () => {
     stubFetch({
       tracker: "Nova, 24 years old, and Strawberry Elephant.",

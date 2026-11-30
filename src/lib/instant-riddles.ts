@@ -1,5 +1,9 @@
 /** Only user-confirmed answers belong here. Unknown wording must use the full solver. */
 export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly string[] }> = [
+  { answer: "BIRDBROS77.5M", riddles: ["Most recent brainrot I made and how much it Makes", "What is the most recent brainrot I made and how much does it make"] },
+  { answer: "RED", riddles: ["What colour that my cats like", "What color that my cats like", "What colour do my cats like", "What color does my cat like"] },
+  { answer: "JUPITER", riddles: ["Where does keyman come from", "Where is keyman from"] },
+  { answer: "GRIFFINPHOENIX", riddles: ["What was the original design for bird bros", "What was bird bros original design"] },
   { answer: "STEALABRAINROT", riddles: ["what does SAB stand for", "what does SAB mean", "what is SAB short for"] },
   { answer: "SPYDERELEPHANT", riddles: ["what was the limited quantity elephant", "what is the limited quantity elephant"] },
   { answer: "DRAGONAQUANINI", riddles: ["what was the summer reskin for dragon cannelloni", "what is the summer reskin for dragon cannelloni"] },

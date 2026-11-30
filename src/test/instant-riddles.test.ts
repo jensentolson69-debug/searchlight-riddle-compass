@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { instantRiddleAnswer } from "@/lib/instant-riddles";
 
 describe("exact user-confirmed instant answers", () => {
+  it("preserves Bird Bros confirmed income decimal", () => expect(instantRiddleAnswer("Most recent brainrot I made and how much it Makes")).toBe("BIRDBROS77.5M"));
+  it("uses RED for the cats' color preference", () => expect(instantRiddleAnswer("What colour that my cats like?")).toBe("RED"));
+  it("uses JUPITER for Keyman's origin", () => expect(instantRiddleAnswer("Where does keyman come from")).toBe("JUPITER"));
+  it("uses GRIFFINPHOENIX for Bird Bros original design", () => expect(instantRiddleAnswer("What was the original design for bird bros")).toBe("GRIFFINPHOENIX"));
+  it("does not guess a later release from a dated confirmed riddle", () => expect(instantRiddleAnswer("Most recent brainrot I made today and how much it makes")).toBeNull());
   it.each(["What does SAB stand for", "WHAT DOES SAB STAND FOR?", "what does sab mean", "what is SAB short for"])("answers the SAB abbreviation instantly for %s", (riddle) => expect(instantRiddleAnswer(riddle)).toBe("STEALABRAINROT"));
   it("returns the confirmed limited quantity elephant", () => expect(instantRiddleAnswer("What was the limited quantity elephant?")).toBe("SPYDERELEPHANT"));
   it("returns the confirmed Dragon Cannelloni summer reskin", () => expect(instantRiddleAnswer("What was the summer reskin for dragon cannelloni")).toBe("DRAGONAQUANINI"));

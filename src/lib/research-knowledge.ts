@@ -12,7 +12,7 @@ const snapshot = {
   ],
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:question-aliases-v2`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:question-aliases-v3`;
 
 function code(text: string): string {
   return text
@@ -183,6 +183,26 @@ function words(text: string): string[] {
     ),
   ];
 }
+/** Retrieval only: semantic expansion must never create guessed offline aliases. */
+export function researchQueryTerms(riddle: string): string[] {
+  const terms = new Set(words(riddle));
+  const groups = [
+    ["colour", "color"], ["grey", "gray"],
+    ["income", "earning", "earn", "make", "produce", "production"],
+    ["price", "cost", "buy", "purchase"],
+    ["original", "initial", "design", "concept"],
+    ["origin", "inspiration", "inspired", "based"],
+    ["developer", "dev", "creator", "created"],
+    ["recent", "newest", "latest", "release", "released"],
+  ];
+  for (const group of groups) {
+    if (group.some((term) => terms.has(term))) for (const term of group) terms.add(term);
+  }
+  if (/\bhow much\b/i.test(riddle) && /\b(?:makes?|earns?|produces?)\b/i.test(riddle)) {
+    terms.add("income");
+  }
+  return [...terms];
+}
 const rows = [
   ...snapshot.facts.map((fact) => ({
     subject: fact.subject,
@@ -233,8 +253,8 @@ for (const [index, row] of rows.entries()) {
 
 /** A pre-indexed, bounded selection; never sends the full research archive to either checker. */
 export function researchKnowledgeContext(riddle: string): string {
-  const query = words(riddle);
-  const requestedEntities = query.filter((word) => entityTerms.has(word));
+  const query = researchQueryTerms(riddle);
+  const requestedEntities = words(riddle).filter((word) => entityTerms.has(word));
   const candidates = new Set(query.flatMap((term) => [...(termRows.get(term) ?? [])]));
   const matches = [...candidates]
     .flatMap((index) => {
