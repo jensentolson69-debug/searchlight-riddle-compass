@@ -27,7 +27,8 @@ const CONFIRMED_RIDDLES = INSTANT_RIDDLES.map(({ answer, riddles }) =>
   `${riddles.join(" / ")} = ${answer}`,
 ).join("\n");
 const EVIDENCE_RULES = `Interpret informal spelling and paraphrases, but preserve the requested subject and relationship.
-"My" means Sammy; his cats' preferred color is not Sammy's favorite color. Origin, original design, release event and creator are different fields.
+"My" means Sammy; his car color and his cats' preferred color are not Sammy's favorite color. Origin, original design, release event and creator are different fields.
+"Came out with" requires an explicitly documented co-release relationship, not merely a mutation that can appear on a brainrot. Accepted exact riddle codes still win, but do not imply shared release dates. Never infer one unique brainrot when an update added several.
 Resolve every requested clause against evidence, then concatenate in the original order. A source's "A and B" design is one complete answer, not permission to pick only A.
 For income use the requested base/per-second amount, not price or mutated income; preserve numeric decimals and M/B units when the accepted code specifies them.
 Never select the first of conflicting alternatives. Prefer explicit relevant evidence; if identity or any clause remains unresolved, return UNKNOWN.

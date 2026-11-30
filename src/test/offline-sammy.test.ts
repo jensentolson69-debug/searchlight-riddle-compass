@@ -84,6 +84,10 @@ describe("full offline Sammy dictionary", () => {
   });
   it("executes the complete generated script without any solve HTTP calls", () => {
     const examples: Array<readonly [string, string | null]> = [
+      ["What brainrot came out with cursed", "CERBERUS"],
+      ["What colour is my car", "RED"],
+      ["What colour is my car + my favorite color", "REDBLUE"],
+      ["What brainrot came out with cursed + unknown", null],
       ["what machine did Brainrot Dealer replace", "WITCHFUSE"],
       ["what machine replaced Brainrot Trader", "SANTASFUSE"],
       ["how many candy brainrots did the bubblegum machine need", "10"],

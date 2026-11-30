@@ -137,6 +137,8 @@ describe("solveRiddle lookup order", () => {
 
   it.each([
     ["Most recent brainrot I made and how much it Makes", "BIRDBROS77.5M"],
+    ["What brainrot came out with cursed", "CERBERUS"],
+    ["What colour is my car", "RED"],
     ["What colour that my cats like?", "RED"],
     ["Where does keyman come from", "JUPITER"],
     ["What was the original design for bird bros", "GRIFFINPHOENIX"],

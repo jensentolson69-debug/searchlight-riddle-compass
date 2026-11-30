@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { instantRiddleAnswer } from "@/lib/instant-riddles";
 
 describe("exact user-confirmed instant answers", () => {
+  it("uses the accepted Cursed clue code without inferring a release date", () => expect(instantRiddleAnswer("What brainrot came out with cursed")).toBe("CERBERUS"));
+  it("uses RED for Sammy's car color", () => expect(instantRiddleAnswer("What colour is my car")).toBe("RED"));
   it("preserves Bird Bros confirmed income decimal", () => expect(instantRiddleAnswer("Most recent brainrot I made and how much it Makes")).toBe("BIRDBROS77.5M"));
   it("uses RED for the cats' color preference", () => expect(instantRiddleAnswer("What colour that my cats like?")).toBe("RED"));
   it("uses JUPITER for Keyman's origin", () => expect(instantRiddleAnswer("Where does keyman come from")).toBe("JUPITER"));

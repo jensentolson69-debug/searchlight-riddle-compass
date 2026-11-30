@@ -1,5 +1,7 @@
 /** Only user-confirmed answers belong here. Unknown wording must use the full solver. */
 export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly string[] }> = [
+  { answer: "CERBERUS", riddles: ["What brainrot came out with cursed", "Which brainrot came out with cursed", "What brainrot came out with the cursed mutation"] },
+  { answer: "RED", riddles: ["What colour is my car", "What color is my car", "What colour is Sammy's car", "What color is Sammy's car"] },
   { answer: "BIRDBROS77.5M", riddles: ["Most recent brainrot I made and how much it Makes", "What is the most recent brainrot I made and how much does it make"] },
   { answer: "RED", riddles: ["What colour that my cats like", "What color that my cats like", "What colour do my cats like", "What color does my cat like"] },
   { answer: "JUPITER", riddles: ["Where does keyman come from", "Where is keyman from"] },

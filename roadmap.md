@@ -1,5 +1,9 @@
 # Riddle speed and AA updates
 
+- [x] Add confirmed CERBERUS and RED car-color answers to shared instant/server/script lookup.
+- [x] Add 88 dated sourced facts and 124 sections from 90 retained Sammy, origin and update pages; keep disputed and multi-answer relationships contextual, retaining older good content for unavailable pages.
+- [x] Verify all 284 tests, mobile answers and both solve links; hosted Lua answers six tested clues without HTTP, and an unfamiliar origin paraphrase returns GREEKMYTHOLOGY in 2.88 seconds locally (not an in-game speed guarantee).
+
 - [x] Add four user-confirmed Bird Bros, cat color and Keyman riddles to shared instant/server/script answers; both solve links, mobile UI and hosted Lua verified (zero solve HTTP calls for these clues).
 - [x] Improve unfamiliar-riddle interpretation and relevant evidence retrieval without extra sequential AI calls; all 267 tests pass, live initial-concept paraphrase returns GRIFFINPHOENIX in 1.87s locally (not an in-game speed guarantee).
 

@@ -1,18 +1,21 @@
 import original from "./research-knowledge.data.json";
 import expansion from "./research-expansion.data.json";
+import relationships from "./research-relationships.data.json";
 
-export const RESEARCH_REFRESHED_SOURCES = new Set<string>(expansion.refreshedSources);
+export const RESEARCH_REFRESHED_SOURCES = new Set<string>([...expansion.refreshedSources, ...relationships.refreshedSources]);
+const relationshipSources = new Set<string>(relationships.refreshedSources);
 const snapshot = {
-  checkedAt: expansion.checkedAt,
-  limitations: [...new Set([...original.limitations, ...expansion.limitations])],
-  facts: [...original.facts, ...expansion.facts],
+  checkedAt: relationships.checkedAt,
+  limitations: [...new Set([...original.limitations, ...expansion.limitations, ...relationships.limitations])],
+  facts: [...original.facts, ...expansion.facts, ...relationships.facts],
   records: [
     ...original.records.filter((row) => !RESEARCH_REFRESHED_SOURCES.has(row.source)),
-    ...expansion.records,
+    ...expansion.records.filter((row) => !relationshipSources.has(row.source)),
+    ...relationships.records,
   ],
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:question-aliases-v3`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:question-aliases-v4`;
 
 function code(text: string): string {
   return text
@@ -194,7 +197,15 @@ export function researchQueryTerms(riddle: string): string[] {
     ["origin", "inspiration", "inspired", "based"],
     ["developer", "dev", "creator", "created"],
     ["recent", "newest", "latest", "release", "released"],
+    ["release", "released", "debut", "added", "introduced", "launch"],
+    ["reskin", "reskinned", "variant"],
   ];
+  if (/\bwhere\b.*\bcomes? from\b|\bwhat\b.*\b(?:inspired|originated)\b/i.test(riddle)) {
+    for (const term of ["origin", "inspiration", "inspired", "based"]) terms.add(term);
+  }
+  if (/\bcame out\b|\bco[ -]?release\b/i.test(riddle)) {
+    for (const term of ["release", "released", "added", "introduced", "debut"]) terms.add(term);
+  }
   for (const group of groups) {
     if (group.some((term) => terms.has(term))) for (const term of group) terms.add(term);
   }

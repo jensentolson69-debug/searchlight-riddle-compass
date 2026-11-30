@@ -10,6 +10,34 @@ import {
 } from "@/lib/research-knowledge";
 
 describe("sourced developer and technical knowledge", () => {
+  it.each([
+    ["where does Cerberus come from", "GREEKMYTHOLOGY"],
+    ["what story does Headless Horseman come from", "THELEGENDOFSLEEPYHOLLOW"],
+    ["whose alternate account was 1x1x1x1", "SHEDLETSKY"],
+    ["what other test account was created alongside John Doe", "JANEDOE"],
+    ["what brainrot is Hydra Bunny a reskin of", "CERBERUS"],
+    ["what machine does Dragon Aquanini come from", "SUMMERFUSE"],
+    ["what group did Sammy make Mining Clicker Simulator under", "SPYDERCREW"],
+    ["what role does Sammy have at Do Big Studios", "CHIEFPRODUCTIONOFFICER"],
+    ["what brainrot came out with the duels machine", "CERBERUS"],
+    ["what OG brainrot came out with the Indonesian event", "MEOWL"],
+    ["when did Update 33 come out", "JANUARY102026"],
+  ])("resolves sourced origins and explicit release facts: %s", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+  });
+  it("keeps accepted Cursed clue separate from documented release chronology", () => {
+    expect(offlineSammyAnswer("What brainrot came out with cursed")).toBe("CERBERUS");
+    const context = researchKnowledgeContext("Cursed Cerberus release chronology");
+    expect(context).toContain("January 3, 2026");
+    expect(context).toContain("January 10, 2026");
+    expect(context.length).toBeLessThanOrEqual(4500);
+    expect(offlineSammyAnswer("what brainrot came out with Divine")).toBeNull();
+  });
+  it("expands origin and co-release paraphrases for evidence, not guessed codes", () => {
+    expect(researchQueryTerms("where does Cerberus come from")).toContain("origin");
+    expect(researchQueryTerms("what came out with Divine")).toContain("introduced");
+    expect(offlineSammyAnswer("where does the mystery creature come from")).toBeNull();
+  });
   it("retrieves income evidence for informal makes wording without treating it as price", () => {
     expect(researchQueryTerms("how much Bird Bros makes")).toContain("income");
     expect(researchQueryTerms("how much Bird Bros makes")).not.toContain("price");

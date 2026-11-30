@@ -32,6 +32,12 @@ At the first pass the Update 77 page had only a short lead; its later sections a
 
 ## Answer safeguards
 
+### Sammy, origins and release relationships — November 30, 2026
+
+The separately versioned `research-relationships.data.json` adds 124 attributed sections and 88 scalar facts after checking 102 targeted pages and retaining 90. Sources include [Sammy's public development history](https://stealabrainrot.wiki/wiki/spydersammy/), [developer roles](https://stealabrainrot.wiki/wiki/brazilian-spyder/), individual brainrot origins and documented Update 10–75 announcements. Ten paths were missing and Update 76/77 returned rate limits; their previous good context is retained, with no further retries. Wiki adaptations retain CC BY-SA 4.0 and attribution to each linked page and its contributors.
+
+New exact facts include public studio/group roles, Greek and Roblox myth origins, reskin relationships, 65 dated update releases and explicit unique release clues. Multi-brainrot announcements remain context rather than guessed single answers. Cursed's documented Update 32 release (January 3) and Cerberus's Update 33 release (January 10) are distinct; the user's accepted exact Cursed clue still returns CERBERUS, without rewriting those dates. Car color RED is separately confirmed and never replaces Sammy's favorite color BLUE. The existing indexed, bounded retrieval and source-version invalidation cover this expansion, with no extra network lookup stage.
+
 ### Additional source discovery, November 28 at 23:48 UTC
 
 An additional sitemap-led pass attempted 351 pages and retained substantive sections from 130 (128 downloaded pages plus two already fetched pages). It adds 848 attributed sections and 28 scalar facts, of which 26 are offline candidates subject to canonical-conflict filtering. This includes event histories, machine replacements, crafting alternatives, brainrot families, base skins, fishing, game mechanics and the updated Update 77/ritual pages. Source URLs and CC BY-SA 4.0 attribution are retained in `research-expansion.data.json`. No requests were retried after the source imposed rate limits; 221 pages remain unavailable to this pass, and earlier saved coverage is retained.
