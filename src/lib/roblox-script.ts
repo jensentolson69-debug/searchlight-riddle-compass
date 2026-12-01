@@ -267,22 +267,63 @@ end
 -- ============================================================
 -- CHAT LISTENER (only works while the AI button is ON)
 -- ============================================================
+local SAMMY_USER_ID = 2678001507
+local function isSammySpeaker(senderName, displayName, userId)
+    if userId == SAMMY_USER_ID then return true end
+    local n = string.lower(tostring(senderName or ""))
+    local d = string.lower(tostring(displayName or ""))
+    return n == "spydersammy" or d == "spydersammy" or d == "sammy"
+end
+
+local function looksLikeRiddle(lowerText)
+    return string.find(lowerText, "riddle", 1, true) ~= nil
+        or string.find(lowerText, "what my", 1, true) ~= nil
+        or string.find(lowerText, "what is", 1, true) ~= nil
+        or string.find(lowerText, "what was", 1, true) ~= nil
+        or string.find(lowerText, "who is", 1, true) ~= nil
+        or string.find(lowerText, "where does", 1, true) ~= nil
+        or string.find(lowerText, "how much", 1, true) ~= nil
+        or string.find(lowerText, "+", 1, true) ~= nil
+        or string.find(lowerText, "?", 1, true) ~= nil
+end
+
+local function looksLikeGameOrSammyInfo(lowerText)
+    if #lowerText < 6 then return false end
+    return string.find(lowerText, "update", 1, true) ~= nil
+        or string.find(lowerText, "brainrot", 1, true) ~= nil
+        or string.find(lowerText, "mutation", 1, true) ~= nil
+        or string.find(lowerText, "trait", 1, true) ~= nil
+        or string.find(lowerText, "event", 1, true) ~= nil
+        or string.find(lowerText, "ritual", 1, true) ~= nil
+        or string.find(lowerText, "lucky block", 1, true) ~= nil
+        or string.find(lowerText, "sammy", 1, true) ~= nil
+        or string.find(lowerText, "code", 1, true) ~= nil
+        or string.find(lowerText, "next", 1, true) ~= nil
+        or string.find(lowerText, "new ", 1, true) ~= nil
+        or string.find(lowerText, "my ", 1, true) ~= nil
+end
+
 local seen = {}
-local function onChat(senderName, messageText)
+local function onChat(senderName, messageText, displayName, userId)
     if not G.AI_ENABLED then return end
     if type(messageText) ~= "string" or messageText == "" then return end
-    local sender = string.lower(senderName or "")
-    if sender ~= "spydersammy" then return end
-    if seen[messageText] then return end
-    seen[messageText] = true
+    local clean = messageText:gsub("^%s+", ""):gsub("%s+$", "")
+    if clean == "" then return end
+    local fromSammy = isSammySpeaker(senderName, displayName, userId)
+    local isSystem = (senderName == nil or senderName == "" or senderName == "SYSTEM")
+    local t = string.lower(clean)
+    if not fromSammy then
+        if not (isSystem and looksLikeGameOrSammyInfo(t)) then return end
+    end
+    if seen[t] then return end
+    seen[t] = true
 
-    local t = string.lower(messageText)
-    if string.find(t, "riddle", 1, true) or string.find(t, "what my", 1, true)
-        or string.find(t, "what is", 1, true) or string.find(t, "who is", 1, true)
-        or string.find(t, "+", 1, true) then
-        handleRiddle(messageText)
+    if fromSammy and looksLikeRiddle(t) then
+        handleRiddle(clean)
     else
-        saveSammyNote(messageText)
+        if #clean >= 4 then
+            saveSammyNote(clean)
+        end
     end
 end
 
@@ -292,15 +333,38 @@ if not G.__SAB_SOLVER_HOOKED then
         TextChatService.MessageReceived:Connect(function(msg)
             if msg.TextSource then
                 local p = Players:GetPlayerByUserId(msg.TextSource.UserId)
-                if p then G.__SAB_ONCHAT(p.Name, msg.Text) end
+                if p then
+                    G.__SAB_ONCHAT(p.Name, msg.Text, p.DisplayName, p.UserId)
+                else
+                    G.__SAB_ONCHAT(msg.TextSource.Name, msg.Text, nil, msg.TextSource.UserId)
+                end
+            elseif type(msg.Text) == "string" and msg.Text ~= "" then
+                G.__SAB_ONCHAT("SYSTEM", msg.Text, nil, nil)
             end
         end)
     else
         local function hook(p)
-            p.Chatted:Connect(function(m) G.__SAB_ONCHAT(p.Name, m) end)
+            p.Chatted:Connect(function(m) G.__SAB_ONCHAT(p.Name, m, p.DisplayName, p.UserId) end)
         end
         for _, p in ipairs(Players:GetPlayers()) do hook(p) end
         Players.PlayerAdded:Connect(hook)
+    end
+    local lp = Players.LocalPlayer
+    local pg = lp and lp:FindFirstChildOfClass("PlayerGui")
+    if pg then
+        pg.DescendantAdded:Connect(function(inst)
+            if not G.AI_ENABLED then return end
+            if not (inst:IsA("TextLabel") or inst:IsA("TextButton")) then return end
+            local ok, text = pcall(function() return inst.Text end)
+            if not ok or type(text) ~= "string" or #text < 12 or #text > 500 then return end
+            local parentName = inst.Parent and string.lower(inst.Parent.Name) or ""
+            local name = string.lower(inst.Name)
+            if string.find(name, "announce", 1, true) or string.find(name, "banner", 1, true)
+                or string.find(name, "global", 1, true) or string.find(name, "admin", 1, true)
+                or string.find(parentName, "announce", 1, true) or string.find(parentName, "admin", 1, true) then
+                G.__SAB_ONCHAT("SYSTEM", text, nil, nil)
+            end
+        end)
     end
 end
 G.__SAB_ONCHAT = onChat

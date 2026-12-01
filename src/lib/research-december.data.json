@@ -1,0 +1,120 @@
+{
+  "version": "research-december-2026-12-01",
+  "checkedAt": "2026-12-01",
+  "license": "Wiki adaptations: CC BY-SA 4.0; attribution to linked source pages and their contributors.",
+  "limitations": [
+    "Dated community research as of December 1, 2026; future updates and live Admin Abuse statements are captured via live AA notes."
+  ],
+  "refreshedSources": [
+    "https://stealabrainrot.wiki/wiki/update-log/",
+    "https://stealabrainrot.wiki/wiki/spydersammy/",
+    "https://stealabrainrot.wiki/wiki/admin-abuse/",
+    "https://bloxultra.com/updates/steal-a-brainrot"
+  ],
+  "facts": [
+    {
+      "subject": "Update 75",
+      "field": "release date",
+      "value": "November 14, 2026",
+      "source": "https://bloxswaps.com/blog/steal-a-brainrot-update-schedule",
+      "offline": true,
+      "aliases": ["when did Update 75 come out", "when was Update 75 released", "when did The Bros UPD come out"]
+    },
+    {
+      "subject": "Update 76",
+      "field": "release date",
+      "value": "November 21, 2026",
+      "source": "https://bloxultra.com/updates/steal-a-brainrot",
+      "offline": true,
+      "aliases": ["when did Update 76 come out", "when was Update 76 released", "when did Hacker Mutation come out"]
+    },
+    {
+      "subject": "Update 77",
+      "field": "release date",
+      "value": "November 28, 2026",
+      "source": "https://stealabrainrot.wiki/wiki/update-log/",
+      "offline": true,
+      "aliases": ["when did Update 77 come out", "when was Update 77 released", "when did Keyman Ritual come out"]
+    },
+    {
+      "subject": "SpyderSammy",
+      "field": "full name",
+      "value": "Sam Brakta",
+      "source": "https://bloxboom.com/blog/who-is-sammy-in-steal-a-brainrot",
+      "offline": true,
+      "aliases": ["what is Sammy's full name", "what is SpyderSammy's real name", "Sammy last name"]
+    },
+    {
+      "subject": "SpyderSammy",
+      "field": "studio",
+      "value": "Do Big Studios",
+      "source": "https://stealabrainrot.wiki/wiki/spydersammy/",
+      "offline": true,
+      "aliases": ["what studio does Sammy work for", "what studio is SpyderSammy Chief Production Officer of"]
+    },
+    {
+      "subject": "SpyderSammy",
+      "field": "first original game",
+      "value": "Crab Game",
+      "source": "https://stealabrainrot.wiki/wiki/spydersammy/",
+      "offline": true,
+      "aliases": ["what was Sammy's first original game", "what was SpyderSammy's first game"]
+    },
+    {
+      "subject": "Steal a Brainrot",
+      "field": "co-creator",
+      "value": "do_small",
+      "source": "https://stealabrainrot.wiki/wiki/steal-a-brainrot-game/",
+      "offline": true,
+      "aliases": ["who co-created Steal a Brainrot with Sammy", "who made Steal a Brainrot with SpyderSammy"]
+    },
+    {
+      "subject": "Taco Tuesday",
+      "field": "time",
+      "value": "6PM EST",
+      "source": "https://stealabrainrot.wiki/wiki/admin-abuse/",
+      "offline": false,
+      "aliases": ["what time is Taco Tuesday"]
+    },
+    {
+      "subject": "Saturday Admin Abuse",
+      "field": "time",
+      "value": "3PM EST",
+      "source": "https://stealabrainrot.wiki/wiki/admin-abuse/",
+      "offline": false,
+      "aliases": ["what time is Saturday Admin Abuse"]
+    }
+  ],
+  "records": [
+    {
+      "subject": "Update 77 - Keyman Ritual",
+      "heading": "Overview",
+      "source": "https://bloxultra.com/updates/steal-a-brainrot",
+      "text": "Update 77 released on November 28, 2026. It introduced the Keyman Ritual with a new Ritual Key and Key Trait, plus three new Secret brainrots: Bird Bros ($77.5M/s), Los Keymen ($7.75M/s, $1.275B), and Keyman ($2.4M/s, $590M). It also set up the Christmas Advent Calendar starting Tuesday, December 1, 2026."
+    },
+    {
+      "subject": "Update 76 - Hacker Mutation",
+      "heading": "Overview",
+      "source": "https://bloxultra.com/updates/steal-a-brainrot",
+      "text": "Update 76 released on November 21, 2026. It introduced the Hacker mutation, Hacker Wheel, Hacker Slap gear, and the limited 14-day Turkey Base. New brainrots included Kitsune (Secret, $240M/s, $240B, DLC), Ball Bros (Secret, $125M/s, $50B, Bros Machine), Papafrito (Secret, $105M/s, DLC), Timmy Bros (Secret, $7.25M/s, $1.225B, Bros Machine), and Puffin Muffin (Brainrot God, $324.5K/s, DLC)."
+    },
+    {
+      "subject": "Update 75 - The Bros UPD",
+      "heading": "Overview",
+      "source": "https://bloxultra.com/updates/steal-a-brainrot",
+      "text": "Update 75 (The Bros UPD) released on November 14, 2026, adding Scary Bros, Cabin Bros, Sammyni Bros, and Machine Bros."
+    },
+    {
+      "subject": "SpyderSammy Biography & History",
+      "heading": "Developer History",
+      "source": "https://stealabrainrot.wiki/wiki/spydersammy/",
+      "text": "Sam 'Sammy' Brakta (SpyderSammy, Roblox User ID 2678001507, joined June 2021) is the creator of Steal a Brainrot (co-created with do_small under BRAZILIAN SPYDER, a subsidiary of Spyder Crew) and Chief Production Officer of Do Big Studios. His game development started in 2013; his first original Roblox project was Crab Game (2022, Spyder Games), followed by Mining Clicker Simulator (Spyder Crew), lead developer on Blade Ball (late 2023), and Pixel Tower Defense (2024, Red Spyder, discontinued April 2025 with 26M+ visits). He also worked on Race Clicker, Fisch, Blue Lock: Rivals, DIG, Build A Plane, Steal a Car, TCG Card Shop Simulator, Schedule, and Line to Fight."
+    },
+    {
+      "subject": "Admin Abuse Schedule & Mechanics",
+      "heading": "Weekly Events",
+      "source": "https://stealabrainrot.wiki/wiki/admin-abuse/",
+      "text": "Admin Abuse events are hosted by Sammy (SpyderSammy), Steak, or Caylus. Weekly Saturday updates drop around 3:00 PM EST (8:00 PM UTC) followed by 30-60 minutes of Admin Abuse. Taco Tuesday runs every Tuesday at 6:00 PM EST and features Fat Sammy, a machine where players put Brainrots with the Taco trait to get special Brainrots like Nooo My Hotspot. Sammy regularly gives an early bird present (usually a Secret Lucky Block) about one hour before the event begins."
+    }
+  ]
+}

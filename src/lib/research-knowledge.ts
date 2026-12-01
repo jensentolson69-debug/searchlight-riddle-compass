@@ -1,21 +1,37 @@
 import original from "./research-knowledge.data.json";
 import expansion from "./research-expansion.data.json";
 import relationships from "./research-relationships.data.json";
+import december from "./research-december.data.json";
 
-export const RESEARCH_REFRESHED_SOURCES = new Set<string>([...expansion.refreshedSources, ...relationships.refreshedSources]);
+export const RESEARCH_REFRESHED_SOURCES = new Set<string>([
+  ...expansion.refreshedSources,
+  ...relationships.refreshedSources,
+  ...december.refreshedSources,
+]);
 const relationshipSources = new Set<string>(relationships.refreshedSources);
+const decemberSources = new Set<string>(december.refreshedSources);
 const snapshot = {
-  checkedAt: relationships.checkedAt,
-  limitations: [...new Set([...original.limitations, ...expansion.limitations, ...relationships.limitations])],
-  facts: [...original.facts, ...expansion.facts, ...relationships.facts],
+  checkedAt: december.checkedAt,
+  limitations: [
+    ...new Set([
+      ...original.limitations,
+      ...expansion.limitations,
+      ...relationships.limitations,
+      ...december.limitations,
+    ]),
+  ],
+  facts: [...original.facts, ...expansion.facts, ...relationships.facts, ...december.facts],
   records: [
     ...original.records.filter((row) => !RESEARCH_REFRESHED_SOURCES.has(row.source)),
-    ...expansion.records.filter((row) => !relationshipSources.has(row.source)),
-    ...relationships.records,
+    ...expansion.records.filter(
+      (row) => !relationshipSources.has(row.source) && !decemberSources.has(row.source),
+    ),
+    ...relationships.records.filter((row) => !decemberSources.has(row.source)),
+    ...december.records,
   ],
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:question-aliases-v4`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:question-aliases-v5`;
 
 function code(text: string): string {
   return text

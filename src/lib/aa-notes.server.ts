@@ -35,6 +35,9 @@ export async function addAaNote(content: string, source = "script"): Promise<AaN
   const trimmed = content.trim();
   if (!trimmed || trimmed.length > 1000) return null;
   const cleanSource = source === "manual" ? "manual" : "script";
+  const recent = await listAaNotes(MAX_NOTES_IN_PROMPT);
+  const existing = recent.find((n) => n.content.trim().toLowerCase() === trimmed.toLowerCase());
+  if (existing) return existing;
   const { data, error } = await admin
     .from("aa_notes")
     .insert({ content: trimmed, source: cleanSource })
