@@ -76,12 +76,29 @@ describe("sourced developer and technical knowledge", () => {
       offlineSammyAnswer("what machine did Brainrot Dealer replace + an unknown machine"),
     ).toBeNull();
   });
-  it("replaces stale Update 77 prose while keeping new rituals contextual", () => {
+  it("replaces stale Update 77 prose and resolves newly corroborated ritual output", () => {
     const context = gameKnowledgeContext("Update 77 Keyman ritual new brainrots");
     expect(context).toContain("Los Keymen");
     expect(context).not.toContain("only lists Christmas Stuff");
     expect(context).not.toContain("Update 77 page is a stub");
-    expect(offlineSammyAnswer("what does the keyman ritual spawn")).toBeNull();
+    expect(offlineSammyAnswer("what does the keyman ritual spawn")).toBe("LOSKEYMEN");
+  });
+  it.each([
+    ["what brainrot does Keyman summon", "LOSKEYMEN"],
+    ["where do you get Los Keymen", "KEYMANRITUAL"],
+    ["how much does Los Keymen make", "7750000"],
+    ["who created the original Meowl meme", "ZHUMAOKELE"],
+    ["what update did Cerberus come out", "UPDATE33"],
+    ["which update introduced Cerberus", "33"],
+    ["which update introduced Meowl", "21"],
+    ["what is Cerberus based on", "GREEKMYTHOLOGY"],
+  ])("answers additional complete sourced wording: %s", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+  });
+  it("keeps new output compounds complete and rejects unsupported rewards", () => {
+    expect(offlineSammyAnswer("what brainrot does Keyman summon + my age")).toBe("LOSKEYMEN24");
+    expect(offlineSammyAnswer("what brainrot does Keyman summon + unknown reward")).toBeNull();
+    expect(offlineSammyAnswer("what will Christmas Elephant cost")).toBeNull();
   });
   it("bounds larger event and machine context and retrieves unknown terms as empty", () => {
     const context = researchKnowledgeContext("Bubblegum Machine candy trait");

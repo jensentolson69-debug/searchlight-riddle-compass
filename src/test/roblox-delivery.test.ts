@@ -1,0 +1,108 @@
+import { execFileSync } from "node:child_process";
+import { describe, expect, it } from "vitest";
+import { robloxScript } from "@/lib/roblox-script";
+
+function runLua(assertions: string): void {
+  const harness = `
+local G = {__SAB_SOLVER_HOOKED=true, AI_ENABLED=true}
+-- Luau permits yields inside protected calls; Lua 5.1 needs an equivalent test shim.
+function pcall(fn, ...)
+  local thread = coroutine.create(fn)
+  local args = {...}
+  while true do
+    local values = {coroutine.resume(thread, unpack(args))}
+    if not values[1] then return false, values[2] end
+    if coroutine.status(thread) == "dead" then return unpack(values) end
+    table.remove(values, 1)
+    args = {coroutine.yield(unpack(values))}
+  end
+end
+function getgenv() return G end
+function warn() end
+local calls, gets, scheduled, redemptions = 0, 0, 0, 0
+local reply = {success=true, answer="ESOKGOALA32.5M", confirmation="signed-ticket"}
+local lastRequest
+local requestBehavior
+local service = {}
+function service:JSONDecode() return reply end
+function service:JSONEncode() return "encoded-riddle" end
+function service:UrlEncode(s) return s end
+local remote = {}
+function remote:IsA(kind) return kind == "RemoteFunction" end
+function remote:InvokeServer(code) redemptions=redemptions+1; return {success=true} end
+function service:FindFirstChild() return remote end
+game = {}
+function game:GetService() return service end
+function game:HttpGet() gets=gets+1; return "{}" end
+function request(options)
+  calls=calls+1; lastRequest=options
+  if requestBehavior then return requestBehavior(options) end
+  return {Body="{}"}
+end
+task = {}
+function task.spawn(fn) scheduled=scheduled+1; fn() end
+function task.wait() coroutine.yield() end
+${robloxScript("https://example.test")}
+${assertions}
+print("DELIVERY_VERIFIED")`;
+  expect(execFileSync("lua", ["-"], { input: harness, encoding: "utf8" })).toContain("DELIVERY_VERIFIED");
+}
+
+describe("Roblox checked answer delivery", () => {
+  it("delivers known answers without an HTTP request or a scheduled solve", () => {
+    runLua(`
+G.__SAB_ONCHAT("spydersammy", "What colour is my car", "Sammy", 2678001507)
+assert(redemptions == 1)
+assert(calls == 0 and gets == 0)
+-- Only post-redemption confirmation may be scheduled, never the solve itself.
+assert(scheduled == 1)
+`);
+  });
+  it("sends unknown wording directly to the checked solver and preserves decimal codes", () => {
+    runLua(`
+assert(G.solveRiddle("a previously unseen riddle") == "ESOKGOALA32.5M")
+assert(calls == 1 and gets == 0)
+assert(lastRequest.Url == "https://example.test/api/public/solve")
+assert(lastRequest.Method == "POST")
+reply = {saved=true}
+assert(G.confirmRiddle("ESOKGOALA32.5M", true) == true)
+assert(gets == 1)
+`);
+  });
+  it("does not repeat AI work after a valid no-answer reply", () => {
+    runLua(`
+reply = {success=false, error="No answer found"}
+assert(G.solveRiddle("an unanswered riddle") == nil)
+assert(calls == 1 and gets == 0)
+`);
+  });
+  it("falls back to GET only when the executor transport fails", () => {
+    runLua(`
+requestBehavior = function() error("transport unavailable") end
+assert(G.solveRiddle("transport fallback riddle") == "ESOKGOALA32.5M")
+assert(calls == 1 and gets == 1)
+`);
+  });
+  it("coalesces concurrent identical solves without persisting unredeemed results", () => {
+    runLua(`
+requestBehavior = function() coroutine.yield(); return {Body="{}"} end
+local a, b
+local first = coroutine.create(function() a=G.solveRiddle("concurrent unknown riddle") end)
+local second = coroutine.create(function() b=G.solveRiddle("concurrent unknown riddle") end)
+assert(coroutine.resume(first))
+assert(coroutine.resume(second))
+assert(calls == 1)
+assert(coroutine.resume(first))
+assert(coroutine.resume(second))
+assert(a == "ESOKGOALA32.5M" and b == a)
+local later = coroutine.create(function() G.solveRiddle("concurrent unknown riddle") end)
+assert(coroutine.resume(later))
+assert(calls == 2)
+`);
+  });
+  it.each(["32..5M", ".5M", "32.M", "UNKNOWN CODE"])("rejects malformed server code %s", (answer) => {
+    runLua(`reply = {success=true, answer=${JSON.stringify(answer)}}
+assert(G.solveRiddle("malformed reply riddle") == nil)
+assert(calls == 1 and gets == 0)`);
+  });
+});

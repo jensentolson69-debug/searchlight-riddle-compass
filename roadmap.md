@@ -1,5 +1,9 @@
 # Riddle speed and AA updates
 
+- [x] Restore direct online fallback for unknown script riddles, coalesce duplicate in-flight requests, and deliver known chat answers without scheduling; retain independent checks and signed redemption confirmation.
+- [x] Add 579 attributed sections from 119 retained pages and 10 scalar/context facts; expand safe release/creator/origin wording while preserving existing exact code formats.
+- [x] Verify 302 tests, mobile UI, both solve links and actually hosted Lua: known clues use zero HTTP; unfamiliar ritual wording returns LOSKEYMEN through one real solve in 1.49 seconds locally. Actual Roblox race/redemption timing remains untested.
+
 - [x] Add confirmed CERBERUS and RED car-color answers to shared instant/server/script lookup.
 - [x] Add 88 dated sourced facts and 124 sections from 90 retained Sammy, origin and update pages; keep disputed and multi-answer relationships contextual, retaining older good content for unavailable pages.
 - [x] Verify all 284 tests, mobile answers and both solve links; hosted Lua answers six tested clues without HTTP, and an unfamiliar origin paraphrase returns GREEKMYTHOLOGY in 2.88 seconds locally (not an in-game speed guarantee).

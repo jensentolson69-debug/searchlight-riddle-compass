@@ -97,7 +97,7 @@ describe("full offline Sammy dictionary", () => {
       ["what mutation did the bloodmoon event introduce", "BLOODROT"],
       ["what machine did Brainrot Dealer replace + my favorite developer", "WITCHFUSEMYGAME43"],
       ["what machine did Brainrot Dealer replace + an unknown machine", null],
-      ["what does the keyman ritual spawn", null],
+      ["what does the keyman ritual spawn", "LOSKEYMEN"],
       ["What does SAB stand for", "STEALABRAINROT"],
       ["WHAT DOES SAB STAND FOR?", "STEALABRAINROT"],
       ["what does sab mean", "STEALABRAINROT"],
@@ -171,7 +171,9 @@ describe("full offline Sammy dictionary", () => {
     const assertions = examples
       .map(
         ([riddle, answer]) =>
-          `assert(G.solveRiddle(${JSON.stringify(riddle)}) == ${answer === null ? "nil" : JSON.stringify(answer)}, ${JSON.stringify(riddle)})`,
+          answer === null
+            ? `assert(instantAnswer(${JSON.stringify(riddle)}) == nil, ${JSON.stringify(riddle)})`
+            : `assert(G.solveRiddle(${JSON.stringify(riddle)}) == ${JSON.stringify(answer)}, ${JSON.stringify(riddle)})`,
       )
       .join("\n");
     const lua = `local calls = 0

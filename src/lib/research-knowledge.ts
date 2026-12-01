@@ -2,36 +2,41 @@ import original from "./research-knowledge.data.json";
 import expansion from "./research-expansion.data.json";
 import relationships from "./research-relationships.data.json";
 import december from "./research-december.data.json";
+import speed from "./research-speed.data.json";
 
 export const RESEARCH_REFRESHED_SOURCES = new Set<string>([
   ...expansion.refreshedSources,
   ...relationships.refreshedSources,
   ...december.refreshedSources,
+  ...speed.refreshedSources,
 ]);
 const relationshipSources = new Set<string>(relationships.refreshedSources);
 const decemberSources = new Set<string>(december.refreshedSources);
+const speedSources = new Set<string>(speed.refreshedSources);
 const snapshot = {
-  checkedAt: december.checkedAt,
+  checkedAt: speed.checkedAt,
   limitations: [
     ...new Set([
       ...original.limitations,
       ...expansion.limitations,
       ...relationships.limitations,
       ...december.limitations,
+      ...speed.limitations,
     ]),
   ],
-  facts: [...original.facts, ...expansion.facts, ...relationships.facts, ...december.facts],
+  facts: [...original.facts, ...expansion.facts, ...relationships.facts, ...december.facts, ...speed.facts],
   records: [
     ...original.records.filter((row) => !RESEARCH_REFRESHED_SOURCES.has(row.source)),
     ...expansion.records.filter(
-      (row) => !relationshipSources.has(row.source) && !decemberSources.has(row.source),
+      (row) => !relationshipSources.has(row.source) && !decemberSources.has(row.source) && !speedSources.has(row.source),
     ),
-    ...relationships.records.filter((row) => !decemberSources.has(row.source)),
-    ...december.records,
+    ...relationships.records.filter((row) => !decemberSources.has(row.source) && !speedSources.has(row.source)),
+    ...december.records.filter((row) => !speedSources.has(row.source)),
+    ...speed.records,
   ],
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:question-aliases-v5`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:question-aliases-v6`;
 
 function code(text: string): string {
   return text
@@ -93,6 +98,15 @@ export function unambiguousResearchRules(rules: Rule[]): Rule[] {
 
 export function researchOfflineRules(): Rule[] {
   const rules: Rule[] = [];
+  const explicitAliases = new Map<string, Set<string>>();
+  for (const fact of snapshot.facts) {
+    if (!fact.offline) continue;
+    for (const alias of fact.aliases) {
+      const answers = explicitAliases.get(key(alias)) ?? new Set<string>();
+      answers.add(code(fact.value));
+      explicitAliases.set(key(alias), answers);
+    }
+  }
   for (const fact of snapshot.facts) {
     if (
       !fact.offline ||
@@ -117,7 +131,34 @@ export function researchOfflineRules(): Rule[] {
       aliases.add(`how much does ${fact.subject} cost`);
       aliases.add(`what is the price of ${fact.subject}`);
     }
-    const riddles = [...aliases].flatMap((alias) =>
+    if (fact.field === "rarity") {
+      aliases.add(`what rarity is ${fact.subject}`);
+    }
+    if (fact.field === "original creator") {
+      aliases.add(`who originally created ${fact.subject}`);
+      aliases.add(`who is the original creator of ${fact.subject}`);
+      aliases.add(`who created the original ${fact.subject} meme`);
+    }
+    if (fact.field === "release update number") {
+      aliases.add(`what update did ${fact.subject} come out`);
+      aliases.add(`what update was ${fact.subject} added in`);
+      aliases.add(`which update introduced ${fact.subject}`);
+    }
+    if (/^(?:mythological|myth|story) origin$/.test(fact.field)) {
+      aliases.add(`where does ${fact.subject} come from`);
+      aliases.add(`what is ${fact.subject} based on`);
+    }
+    if (fact.field === "reskin of") {
+      aliases.add(`what brainrot is ${fact.subject} a reskin of`);
+    }
+    if (fact.field === "obtained from machine") {
+      aliases.add(`what machine does ${fact.subject} come from`);
+    }
+    // New phrasing cannot displace an already sourced exact code's stored format.
+    const riddles = [...aliases].filter((alias) => {
+      const existing = explicitAliases.get(key(alias));
+      return !existing || existing.has(answer);
+    }).flatMap((alias) =>
       ["", "what is ", "what's ", "who is "].map((prefix) => prefix + alias),
     );
     rules.push({ answer, riddles });

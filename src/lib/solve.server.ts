@@ -283,6 +283,12 @@ async function checkTwice(
 }
 
 const coalesceSolve = createSolveCoalescer<SolveResult>();
+let staticFactsVersion: Promise<string> | undefined;
+
+function instantFactsVersion(): Promise<string> {
+  staticFactsVersion ??= factsVersion(`${CONFIRMED}\n${OWN_FACTS}\n${GAME_KNOWLEDGE_VERSION}`);
+  return staticFactsVersion;
+}
 
 export function solveRiddle(riddle: string): Promise<SolveResult> {
   return coalesceSolve(riddle, () => solveUnshared(riddle));
@@ -296,7 +302,7 @@ async function solveUnshared(riddle: string): Promise<SolveResult> {
       error: null,
       status: 200,
       source: "database",
-      factsVersion: await factsVersion(`${CONFIRMED}\n${OWN_FACTS}\n${GAME_KNOWLEDGE_VERSION}`),
+      factsVersion: await instantFactsVersion(),
     };
   }
   const controller = new AbortController();

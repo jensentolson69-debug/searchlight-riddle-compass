@@ -32,6 +32,14 @@ At the first pass the Update 77 page had only a short lead; its later sections a
 
 ## Answer safeguards
 
+### Delivery and research expansion — December 1, 2026
+
+The dated `research-speed.data.json` snapshot retains 579 substantive sections from 119 newly read/refreshed pages and 10 scalar/context facts after attempting 132 pages. It includes Sammy's base, public developer roles and history, seasonal events, rituals, families, shops, trading, luck, stealing, and game mechanics. Non-game wiki maintenance pages and page notices are excluded; one North Pole path was unavailable and the correctly named North Pole Event article is retained. Every wiki adaptation retains CC BY-SA 4.0 attribution to the linked page and its contributors.
+
+New Keyman and Los Keymen pages both document Los Keymen as the ritual output, allowing complete exact output/source clauses to become local answers. Labeled costs and incomes retain their explicit numeric format; hypothetical Christmas Elephant rewards/price, current stock, unconfirmed odds and incomplete recipes remain context only. The historical 2025 Advent Calendar is not conflated with the 2026 calendar. Additional exact release-update, original-meme-creator and origin wording uses existing unambiguous scalar facts, never fuzzy matching.
+
+The script now sends unknown wording directly to the existing checked server solver; a valid failure is not retried through another transport. Identical concurrent script solves share a request, known answers are delivered without scheduling a solve, and successful online replies retain signed redemption confirmation. The static local-facts hash is reused per server instance; live facts and notes continue to invalidate cache versions normally. In-game race/redemption timing is not verified by local Lua tests.
+
 ### Sammy, origins and release relationships — November 30, 2026
 
 The separately versioned `research-relationships.data.json` adds 124 attributed sections and 88 scalar facts after checking 102 targeted pages and retaining 90. Sources include [Sammy's public development history](https://stealabrainrot.wiki/wiki/spydersammy/), [developer roles](https://stealabrainrot.wiki/wiki/brazilian-spyder/), individual brainrot origins and documented Update 10–75 announcements. Ten paths were missing and Update 76/77 returned rate limits; their previous good context is retained, with no further retries. Wiki adaptations retain CC BY-SA 4.0 and attribution to each linked page and its contributors.

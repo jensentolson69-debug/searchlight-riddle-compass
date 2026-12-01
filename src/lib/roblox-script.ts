@@ -14,6 +14,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local G = (getgenv and getgenv()) or _G
 local BASE_URL = "${baseUrl}"
+local SOLVE_URL = BASE_URL .. "/api/public/solve"
 local NOTES_URL = BASE_URL .. "/api/public/aa-notes"
 local CONFIRM_URL = BASE_URL .. "/api/public/confirm-riddle"
 local pending = {}
@@ -224,29 +225,66 @@ end
 -- ============================================================
 -- SOLVE A RIDDLE (returns the code, or nil)
 -- ============================================================
+local solving = {}
 G.solveRiddle = function(riddleText)
-    if type(riddleText) ~= "string" or riddleText == "" then return nil end
+    if type(riddleText) ~= "string" or riddleText == "" or #riddleText > 1000 then return nil end
     local known = instantAnswer(riddleText)
-    if known then
-        print("[AI Solver] Confirmed local answer (no waiting for internet)")
-        return known
+    if known then return known end
+    local key = instantKey(riddleText)
+    local active = solving[key]
+    if active then
+        while not active.done do task.wait() end
+        return active.answer
     end
-    warn("[AI Solver] Not in the offline dictionary; no internet request made")
-    return nil
+    local state = { done = false }
+    solving[key] = state
+    local ok, data = pcall(function()
+        -- One direct request; the server races saved answers against its checked solver.
+        -- A valid no-answer reply is final, not a reason to repeat expensive AI calls.
+        if rawRequest then
+            local sent, response = pcall(function()
+                return rawRequest({ Url = SOLVE_URL, Method = "POST",
+                    Headers = { ["Content-Type"] = "application/json" },
+                    Body = HttpService:JSONEncode({ riddle = riddleText }) })
+            end)
+            if sent and type(response) == "table" then
+                local parsed = decode(response.Body or response.body)
+                if parsed then return parsed end
+            end
+        end
+        return getJson(SOLVE_URL .. "?riddle=" .. HttpService:UrlEncode(riddleText))
+    end)
+    if ok and type(data) == "table" and data.success == true and type(data.answer) == "string" then
+        local answer = data.answer
+        local valid = #answer > 0 and #answer <= 400 and string.match(answer, "^[A-Z0-9.]+$") ~= nil
+        for position in string.gmatch(answer, "()%.") do
+            if not string.match(string.sub(answer, position - 1, position - 1), "%d")
+                or not string.match(string.sub(answer, position + 1, position + 1), "%d") then valid = false end
+        end
+        if valid then
+            state.answer = answer
+            if type(data.confirmation) == "string" then pending[answer] = data.confirmation end
+        end
+    end
+    state.done = true
+    solving[key] = nil
+    if not state.answer then warn("[AI Solver] No checked answer available") end
+    return state.answer
 end
 
 local function handleRiddle(riddleText)
-    print("[AI Solver] Riddle: " .. riddleText)
+    local function deliver(code)
+        if redeemAnswer(code) then
+            task.spawn(function() G.confirmRiddle(code, true) end)
+        else
+            watchForBrainrotSpawn(code, 8)
+        end
+    end
+    local known = instantAnswer(riddleText)
+    if known then deliver(known); return end
     task.spawn(function()
         local code = G.solveRiddle(riddleText)
-        if code then
-            print("[AI Solver] Answer: " .. code)
-            if redeemAnswer(code) then
-                G.confirmRiddle(code, true)
-            else
-                watchForBrainrotSpawn(code, 8)
-            end
-        end
+        if code then deliver(code) end
     end)
 end
 
@@ -276,7 +314,13 @@ local function isSammySpeaker(senderName, displayName, userId)
 end
 
 local function looksLikeRiddle(lowerText)
-    return string.find(lowerText, "riddle", 1, true) ~= nil
+    return instantAnswer(lowerText) ~= nil
+        or string.match(lowerText, "^what%s") ~= nil
+        or string.match(lowerText, "^which%s") ~= nil
+        or string.match(lowerText, "^who%s") ~= nil
+        or string.match(lowerText, "^where%s") ~= nil
+        or string.match(lowerText, "^how%s") ~= nil
+        or string.find(lowerText, "riddle", 1, true) ~= nil
         or string.find(lowerText, "what my", 1, true) ~= nil
         or string.find(lowerText, "what is", 1, true) ~= nil
         or string.find(lowerText, "what was", 1, true) ~= nil
