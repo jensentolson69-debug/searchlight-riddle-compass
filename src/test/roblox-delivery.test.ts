@@ -138,4 +138,20 @@ assert(redemptions == 1)
 assert(savedNotes() == 0)
 `);
   });
+  it("does not auto-save system or player messages when Sammy is not in the server and has not spoken", () => {
+    runLua(`
+reply = {saved=true}
+G.__SAB_ONCHAT("SYSTEM", "The advent calendar is now open!", nil, nil)
+G.__SAB_ONCHAT("RandomPlayer", "The new update has a dragon", "RandomPlayer", 12345)
+assert(savedNotes() == 0)
+`);
+  });
+  it("auto-saves system announcements when Sammy is present in the server", () => {
+    runLua(`
+reply = {saved=true}
+function service:GetPlayers() return {{ Name = "SpyderSammy", DisplayName = "Sammy", UserId = 2678001507 }} end
+G.__SAB_ONCHAT("SYSTEM", "The advent calendar is now open!", nil, nil)
+assert(savedNotes() == 1)
+`);
+  });
 });

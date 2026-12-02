@@ -390,6 +390,18 @@ local function looksLikeGameOrSammyInfo(lowerText)
 end
 
 local seen = {}
+local sammyActive = false
+local function isSammyInServer()
+    local ok, list = pcall(function() return Players:GetPlayers() end)
+    if not ok or type(list) ~= "table" then return false end
+    for _, p in ipairs(list) do
+        if isSammySpeaker(p.Name, p.DisplayName, p.UserId) then
+            return true
+        end
+    end
+    return false
+end
+
 local function onChat(senderName, messageText, displayName, userId)
     if not G.AI_ENABLED then return end
     if type(messageText) ~= "string" or messageText == "" then return end
@@ -401,9 +413,13 @@ local function onChat(senderName, messageText, displayName, userId)
         local tagged = stripSammyTag(clean)
         if tagged then clean = tagged; fromSammy = true end
     end
+    if fromSammy then sammyActive = true end
     local t = string.lower(clean)
     if not fromSammy then
-        if not (isSystem and looksLikeGameOrSammyInfo(t)) then return end
+        -- Skip auto-updating when Sammy isn't in the server and hasn't spoken (probably not AA).
+        if not ((sammyActive or isSammyInServer()) and isSystem and looksLikeGameOrSammyInfo(t)) then
+            return
+        end
     end
     if seen[t] then return end
     seen[t] = true
