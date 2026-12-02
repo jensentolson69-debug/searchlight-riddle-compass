@@ -1,6 +1,6 @@
 import { cleanAnswer } from "./solve-answer";
 import { publicDatabase } from "./public-database.server";
-import { MANUAL_FACTS_VERSION, riddleKey } from "./riddle-cache";
+import { isWholeRiddle, MANUAL_FACTS_VERSION, riddleKey } from "./riddle-cache";
 
 export type UnansweredRiddle = {
   riddle_key: string;
@@ -14,7 +14,7 @@ const TEN_YEARS_MS = 10 * 365 * 24 * 60 * 60 * 1000;
 
 export async function recordUnansweredRiddle(riddle: string): Promise<void> {
   const trimmed = riddle.trim();
-  if (!trimmed || trimmed.length > 1000) return;
+  if (!isWholeRiddle(trimmed)) return;
   const key = riddleKey(trimmed);
   if (!key) return;
   try {

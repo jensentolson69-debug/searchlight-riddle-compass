@@ -3,6 +3,7 @@ import { handleSolve } from "@/lib/solve-handler";
 import { solveRiddle } from "@/lib/solve.server";
 
 vi.mock("@/lib/solve.server", () => ({ solveRiddle: vi.fn() }));
+vi.mock("@/lib/unanswered-riddles.server", () => ({ recordUnansweredRiddle: vi.fn() }));
 
 describe("solve API response compatibility", () => {
   beforeEach(() => vi.resetAllMocks());

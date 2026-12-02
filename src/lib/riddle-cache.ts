@@ -6,6 +6,15 @@ export function riddleKey(riddle: string): string {
   return riddle.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ").replace(/[?!.]+$/, "").trim();
 }
 
+/** Only whole riddles belong in the Unanswered Riddles list, never single words or fragments. */
+export function isWholeRiddle(riddle: string): boolean {
+  const trimmed = riddle.normalize("NFKC").trim().replace(/\s+/g, " ");
+  if (trimmed.length < 8 || trimmed.length > 1000) return false;
+  const words = trimmed.split(" ").filter((word) => /[a-z0-9]/i.test(word));
+  if (words.length >= 3) return true;
+  return words.length === 2 && /[?+]/.test(trimmed);
+}
+
 export function cacheLifetime(riddle: string): number {
   return /\b(new|newest|latest|last|today|now|current|nerfed|update)\b/i.test(riddle) ? 2 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
 }
