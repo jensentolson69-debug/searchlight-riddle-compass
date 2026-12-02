@@ -55,6 +55,23 @@ function Index() {
   useEffect(() => {
     void fetchNotes();
     void fetchUnanswered();
+
+    const poll = () => {
+      if (document.visibilityState !== "visible") return;
+      void fetchNotes();
+      void fetchUnanswered();
+    };
+
+    const interval = window.setInterval(poll, 4000);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") poll();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   async function onSaveUnanswered(e: FormEvent, key: string) {
