@@ -1,5 +1,29 @@
 /** Only user-confirmed answers belong here. Unknown wording must use the full solver. */
 export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly string[] }> = [
+  {
+    answer: "COCOANDMALLO25",
+    riddles: [
+      "what is the name of the brainrot you get for the 14 day streak from the advent calendar? and what day of the month is christmas (number) ?",
+      "what is the name of the brainot you get for the 14 day streak from the advent calendar? and what day of the month is christmas (number) ?",
+      "what is the name of the brainrot you get for the 14 day streak from the advent calendar and what day of the month is christmas",
+    ],
+  },
+  {
+    answer: "COCOANDMALLO",
+    riddles: [
+      "what is the name of the brainrot you get for the 14 day streak from the advent calendar",
+      "what is the name of the brainot you get for the 14 day streak from the advent calendar",
+      "what brainrot do you get for the 14 day streak from the advent calendar",
+      "what brainrot you get for the 14 day streak from the advent calendar",
+    ],
+  },
+  {
+    answer: "25",
+    riddles: [
+      "what day of the month is christmas (number)",
+      "what day of the month is christmas",
+    ],
+  },
   { answer: "CERBERUS", riddles: ["What brainrot came out with cursed", "Which brainrot came out with cursed", "What brainrot came out with the cursed mutation"] },
   { answer: "RED", riddles: ["What colour is my car", "What color is my car", "What colour is Sammy's car", "What color is Sammy's car"] },
   { answer: "BIRDBROS77.5M", riddles: ["Most recent brainrot I made and how much it Makes", "What is the most recent brainrot I made and how much does it make"] },

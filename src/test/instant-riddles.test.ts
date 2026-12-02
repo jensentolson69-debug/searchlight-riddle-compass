@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import { instantRiddleAnswer } from "@/lib/instant-riddles";
 
 describe("exact user-confirmed instant answers", () => {
+  it.each([
+    "what is the name of the brainot you get for the 14 day streak from th e advent calendar? and what day of the month is christmas (number) ?",
+    "What is the name of the brainrot you get for the 14 day streak from the advent calendar? And what day of the month is Christmas (number)?",
+  ])("returns COCOANDMALLO25 for the Advent Calendar + Christmas riddle: %s", (riddle) =>
+    expect(instantRiddleAnswer(riddle)).toBe("COCOANDMALLO25"),
+  );
+  it("returns COCOANDMALLO for the 14-day Advent Calendar streak brainrot", () =>
+    expect(instantRiddleAnswer("What is the name of the brainrot you get for the 14 day streak from the advent calendar?")).toBe("COCOANDMALLO"),
+  );
   it("uses the accepted Cursed clue code without inferring a release date", () => expect(instantRiddleAnswer("What brainrot came out with cursed")).toBe("CERBERUS"));
   it("uses RED for Sammy's car color", () => expect(instantRiddleAnswer("What colour is my car")).toBe("RED"));
   it("preserves Bird Bros confirmed income decimal", () => expect(instantRiddleAnswer("Most recent brainrot I made and how much it Makes")).toBe("BIRDBROS77.5M"));
