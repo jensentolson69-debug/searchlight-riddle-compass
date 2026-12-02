@@ -1,12 +1,11 @@
-import { publicDatabase } from "./public-database.server";
 import { TRACKER_DATABASE } from "./tracker-database.server";
 import { TRACKER_ORIGIN } from "./tracker-reply";
 
 export async function loadTrackerDatabase(): Promise<string> {
-  const db = publicDatabase();
-  if (!db) return TRACKER_DATABASE;
+  if (!process.env["SUPABASE_URL"] && !process.env["VITE_SUPABASE_URL"]) return TRACKER_DATABASE;
   try {
-    const { data } = await db.from("tracker_snapshots").select("content").eq("id", "current").maybeSingle();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin.from("tracker_snapshots").select("content").eq("id", "current").maybeSingle();
     return data?.content || TRACKER_DATABASE;
   } catch { return TRACKER_DATABASE; }
 }

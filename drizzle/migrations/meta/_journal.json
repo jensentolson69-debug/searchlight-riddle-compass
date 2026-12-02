@@ -29,6 +29,13 @@
       "when": 1796175886511,
       "tag": "0003_create_unanswered_riddles",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796176634622,
+      "tag": "0004_restrict_aa_notes_and_tracker_snapshots_reads",
+      "breakpoints": true
     }
   ]
 }
