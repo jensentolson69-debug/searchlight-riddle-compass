@@ -154,4 +154,28 @@ G.__SAB_ONCHAT("SYSTEM", "The advent calendar is now open!", nil, nil)
 assert(savedNotes() == 1)
 `);
   });
+  it("ignores imposter players using Sammy or SpyderSammy as a display name", () => {
+    runLua(`
+reply = {saved=true}
+function service:GetPlayers() return {{ Name = "RandomFan99", DisplayName = "Sammy", UserId = 99999999 }} end
+G.__SAB_ONCHAT("RandomFan99", "What colour is my car", "Sammy", 99999999)
+G.__SAB_ONCHAT("AnotherFan", "The new update drops tomorrow", "SpyderSammy", 88888888)
+G.__SAB_ONCHAT("SYSTEM", "The advent calendar is now open!", nil, nil)
+assert(redemptions == 0)
+assert(savedNotes() == 0)
+`);
+  });
+  it("stops auto-saving untagged system announcements after Sammy leaves the server", () => {
+    runLua(`
+reply = {saved=true}
+local players = {{ Name = "SpyderSammy", DisplayName = "Sammy", UserId = 2678001507 }}
+function service:GetPlayers() return players end
+G.__SAB_ONCHAT("spydersammy", "Christmas update is live!", "Sammy", 2678001507)
+assert(savedNotes() == 1)
+players = {}
+G.__SAB_ONPLAYERREMOVING({ Name = "SpyderSammy", DisplayName = "Sammy", UserId = 2678001507 })
+G.__SAB_ONCHAT("SYSTEM", "The advent calendar is now open!", nil, nil)
+assert(savedNotes() == 1)
+`);
+  });
 });

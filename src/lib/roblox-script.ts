@@ -309,8 +309,7 @@ local SAMMY_USER_ID = 2678001507
 local function isSammySpeaker(senderName, displayName, userId)
     if userId == SAMMY_USER_ID then return true end
     local n = string.lower(tostring(senderName or ""))
-    local d = string.lower(tostring(displayName or ""))
-    return n == "spydersammy" or d == "spydersammy" or d == "sammy"
+    return n == "spydersammy"
 end
 
 -- Admin messages often arrive as system/banner text like "[SpyderSammy]: ..." or "Sammy: ...".
@@ -435,8 +434,18 @@ local function onChat(senderName, messageText, displayName, userId)
     end
 end
 
+local function onPlayerRemoving(p)
+    if p and isSammySpeaker(p.Name, p.DisplayName, p.UserId) then
+        sammyActive = false
+    end
+end
+G.__SAB_ONPLAYERREMOVING = onPlayerRemoving
+
 if not G.__SAB_SOLVER_HOOKED then
     G.__SAB_SOLVER_HOOKED = true
+    if Players.PlayerRemoving then
+        Players.PlayerRemoving:Connect(function(p) G.__SAB_ONPLAYERREMOVING(p) end)
+    end
     if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
         TextChatService.MessageReceived:Connect(function(msg)
             if msg.TextSource then
