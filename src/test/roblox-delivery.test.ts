@@ -33,7 +33,15 @@ function remote:InvokeServer(code) redemptions=redemptions+1; return {success=tr
 function service:FindFirstChild() return remote end
 game = {}
 function game:GetService() return service end
-function game:HttpGet() gets=gets+1; return "{}" end
+local getUrls = {}
+function game:HttpGet(url) gets=gets+1; getUrls[#getUrls+1]=url; return "{}" end
+local function savedNotes()
+  local n = 0
+  for _, url in ipairs(getUrls) do
+    if string.find(url, "/api/public/aa-notes?message=", 1, true) then n = n + 1 end
+  end
+  return n
+end
 function request(options)
   calls=calls+1; lastRequest=options
   if requestBehavior then return requestBehavior(options) end
@@ -104,5 +112,30 @@ assert(calls == 2)
     runLua(`reply = {success=true, answer=${JSON.stringify(answer)}}
 assert(G.solveRiddle("malformed reply riddle") == nil)
 assert(calls == 1 and gets == 0)`);
+  });
+  it("auto-saves Sammy's questions about new stuff and still solves them", () => {
+    runLua(`
+reply = {saved=true}
+G.__SAB_ONCHAT("spydersammy", "Who is ready for the christmas calendar tomorrow?", "Sammy", 2678001507)
+assert(savedNotes() == 1)
+`);
+  });
+  it("auto-saves Sammy-tagged system and banner messages", () => {
+    runLua(`
+reply = {saved=true}
+G.__SAB_ONCHAT("SYSTEM", "[SpyderSammy]: The christmas calendar gives a new dragon on day 5", nil, nil)
+assert(savedNotes() == 1)
+G.__SAB_ONCHAT("SYSTEM", "The advent calendar is now open!", nil, nil)
+assert(savedNotes() == 2)
+G.__SAB_ONCHAT("SYSTEM", "Player123 stole your brainrot", nil, nil)
+assert(savedNotes() == 2)
+`);
+  });
+  it("does not save riddles already in the instant dictionary as notes", () => {
+    runLua(`
+G.__SAB_ONCHAT("spydersammy", "What colour is my car", "Sammy", 2678001507)
+assert(redemptions == 1)
+assert(savedNotes() == 0)
+`);
   });
 });

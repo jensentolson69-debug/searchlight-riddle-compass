@@ -7,6 +7,13 @@ export type AaNote = {
 };
 
 const MAX_NOTES_IN_PROMPT = 50;
+// Short per-isolate cache so back-to-back solves don't wait on the same notes query.
+const NOTES_TTL_MS = 2000;
+let notesCache: { at: number; text: string } | null = null;
+
+function invalidateNotesCache(): void {
+  notesCache = null;
+}
 
 async function getAdmin() {
   if (!process.env["SUPABASE_URL"] && !process.env["VITE_SUPABASE_URL"]) return null;
@@ -47,6 +54,7 @@ export async function addAaNote(content: string, source = "script"): Promise<AaN
     console.error("aa_notes insert error", error.message);
     return null;
   }
+  invalidateNotesCache();
   return data as AaNote;
 }
 
@@ -54,6 +62,7 @@ export async function deleteAaNote(id: string): Promise<boolean> {
   const admin = await getAdmin();
   if (!admin) return false;
   const { error } = await admin.from("aa_notes").delete().eq("id", id);
+  invalidateNotesCache();
   return !error;
 }
 
@@ -61,15 +70,26 @@ export async function clearAaNotes(): Promise<boolean> {
   const admin = await getAdmin();
   if (!admin) return false;
   const { error } = await admin.from("aa_notes").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+  invalidateNotesCache();
   return !error;
 }
 
-/** Formats recent Admin Abuse notes for the riddle solver prompt. Returns "" when none exist. */
+/** Formats one note with its UTC time so the newest statement wins for "what did I just say" riddles. */
+export function formatAaNote(note: Pick<AaNote, "content" | "created_at">): string {
+  const at = new Date(note.created_at);
+  const stamp = Number.isNaN(at.getTime()) ? "" : `[${at.toISOString().slice(0, 16).replace("T", " ")} UTC] `;
+  return `- ${stamp}${note.content}`;
+}
+
+/** Formats recent Admin Abuse notes (newest first) for the riddle solver prompt. Returns "" when none exist. */
 export async function loadAaNotesText(): Promise<string> {
+  const now = Date.now();
+  if (notesCache && now - notesCache.at < NOTES_TTL_MS) return notesCache.text;
   try {
     const notes = await listAaNotes(MAX_NOTES_IN_PROMPT);
-    if (notes.length === 0) return "";
-    return notes.map((n) => `- ${n.content}`).join("\n");
+    const text = notes.map(formatAaNote).join("\n");
+    notesCache = { at: now, text };
+    return text;
   } catch {
     return "";
   }

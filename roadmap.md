@@ -1,5 +1,9 @@
 # Riddle speed and AA updates
 
+- [x] Auto-save everything Sammy says in AA (questions, Sammy-tagged system/banner text, changing banner labels) and broaden Christmas/calendar announcement capture; verified with 305 tests and a local note→riddle solve (1.5s).
+- [x] Add dated Advent Calendar 2026/2025, Christmas 2025 and Taco Tuesday knowledge.
+- [ ] Add the real Dec 1 calendar statement and dragon riddle answer once the user shares them.
+
 - [x] Restore direct online fallback for unknown script riddles, coalesce duplicate in-flight requests, and deliver known chat answers without scheduling; retain independent checks and signed redemption confirmation.
 - [x] Add 579 attributed sections from 119 retained pages and 10 scalar/context facts; expand safe release/creator/origin wording while preserving existing exact code formats.
 - [x] Verify 302 tests, mobile UI, both solve links and actually hosted Lua: known clues use zero HTTP; unfamiliar ritual wording returns LOSKEYMEN through one real solve in 1.49 seconds locally. Actual Roblox race/redemption timing remains untested.

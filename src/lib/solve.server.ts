@@ -150,7 +150,7 @@ function buildDatabasePrompt(
   riddle = "",
 ): string {
   const aaSection = aaNotes
-    ? `\n\n=== LIVE ADMIN ABUSE NOTES (Sammy talking in-game about new updates/stuff — newest facts) ===\n${aaNotes}`
+    ? `\n\n=== LIVE ADMIN ABUSE NOTES (Sammy talking in-game, saved automatically, newest first with UTC time — newest facts; a riddle about "what I said"/"what I just talked about" refers to these, the newest matching note first) ===\n${aaNotes}`
     : "";
   return `You turn riddles about the Roblox game "Steal a Brainrot" (SAB) and its creator Sammy (SpyderSammy) into a code.
 The riddle is written as if Sammy is speaking ("my cat" = Sammy's cat, "my age" = Sammy's age).

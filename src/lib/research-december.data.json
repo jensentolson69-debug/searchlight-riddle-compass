@@ -1,6 +1,6 @@
 {
-  "version": "research-december-2026-12-01",
-  "checkedAt": "2026-12-01",
+  "version": "research-december-2026-12-02",
+  "checkedAt": "2026-12-02",
   "license": "Wiki adaptations: CC BY-SA 4.0; attribution to linked source pages and their contributors.",
   "limitations": [
     "Dated community research as of December 1, 2026; future updates and live Admin Abuse statements are captured via live AA notes."
@@ -9,7 +9,11 @@
     "https://stealabrainrot.wiki/wiki/update-log/",
     "https://stealabrainrot.wiki/wiki/spydersammy/",
     "https://stealabrainrot.wiki/wiki/admin-abuse/",
-    "https://bloxultra.com/updates/steal-a-brainrot"
+    "https://bloxultra.com/updates/steal-a-brainrot",
+    "https://lootester.com/steal-a-brainrot-advent-calendar/",
+    "https://stealabrainrot.wiki/wiki/advent-calendar/",
+    "https://bloxultra.com/blog/steal-a-brainrot-christmas",
+    "https://stealabrainrot.wiki/wiki/taco-tuesday/"
   ],
   "facts": [
     {
@@ -18,7 +22,11 @@
       "value": "November 14, 2026",
       "source": "https://bloxswaps.com/blog/steal-a-brainrot-update-schedule",
       "offline": true,
-      "aliases": ["when did Update 75 come out", "when was Update 75 released", "when did The Bros UPD come out"]
+      "aliases": [
+        "when did Update 75 come out",
+        "when was Update 75 released",
+        "when did The Bros UPD come out"
+      ]
     },
     {
       "subject": "Update 76",
@@ -26,7 +34,11 @@
       "value": "November 21, 2026",
       "source": "https://bloxultra.com/updates/steal-a-brainrot",
       "offline": true,
-      "aliases": ["when did Update 76 come out", "when was Update 76 released", "when did Hacker Mutation come out"]
+      "aliases": [
+        "when did Update 76 come out",
+        "when was Update 76 released",
+        "when did Hacker Mutation come out"
+      ]
     },
     {
       "subject": "Update 77",
@@ -34,7 +46,11 @@
       "value": "November 28, 2026",
       "source": "https://stealabrainrot.wiki/wiki/update-log/",
       "offline": true,
-      "aliases": ["when did Update 77 come out", "when was Update 77 released", "when did Keyman Ritual come out"]
+      "aliases": [
+        "when did Update 77 come out",
+        "when was Update 77 released",
+        "when did Keyman Ritual come out"
+      ]
     },
     {
       "subject": "SpyderSammy",
@@ -42,7 +58,11 @@
       "value": "Sam Brakta",
       "source": "https://bloxboom.com/blog/who-is-sammy-in-steal-a-brainrot",
       "offline": true,
-      "aliases": ["what is Sammy's full name", "what is SpyderSammy's real name", "Sammy last name"]
+      "aliases": [
+        "what is Sammy's full name",
+        "what is SpyderSammy's real name",
+        "Sammy last name"
+      ]
     },
     {
       "subject": "SpyderSammy",
@@ -50,7 +70,10 @@
       "value": "Do Big Studios",
       "source": "https://stealabrainrot.wiki/wiki/spydersammy/",
       "offline": true,
-      "aliases": ["what studio does Sammy work for", "what studio is SpyderSammy Chief Production Officer of"]
+      "aliases": [
+        "what studio does Sammy work for",
+        "what studio is SpyderSammy Chief Production Officer of"
+      ]
     },
     {
       "subject": "SpyderSammy",
@@ -58,7 +81,10 @@
       "value": "Crab Game",
       "source": "https://stealabrainrot.wiki/wiki/spydersammy/",
       "offline": true,
-      "aliases": ["what was Sammy's first original game", "what was SpyderSammy's first game"]
+      "aliases": [
+        "what was Sammy's first original game",
+        "what was SpyderSammy's first game"
+      ]
     },
     {
       "subject": "Steal a Brainrot",
@@ -66,7 +92,10 @@
       "value": "do_small",
       "source": "https://stealabrainrot.wiki/wiki/steal-a-brainrot-game/",
       "offline": true,
-      "aliases": ["who co-created Steal a Brainrot with Sammy", "who made Steal a Brainrot with SpyderSammy"]
+      "aliases": [
+        "who co-created Steal a Brainrot with Sammy",
+        "who made Steal a Brainrot with SpyderSammy"
+      ]
     },
     {
       "subject": "Taco Tuesday",
@@ -74,7 +103,9 @@
       "value": "6PM EST",
       "source": "https://stealabrainrot.wiki/wiki/admin-abuse/",
       "offline": false,
-      "aliases": ["what time is Taco Tuesday"]
+      "aliases": [
+        "what time is Taco Tuesday"
+      ]
     },
     {
       "subject": "Saturday Admin Abuse",
@@ -82,7 +113,9 @@
       "value": "3PM EST",
       "source": "https://stealabrainrot.wiki/wiki/admin-abuse/",
       "offline": false,
-      "aliases": ["what time is Saturday Admin Abuse"]
+      "aliases": [
+        "what time is Saturday Admin Abuse"
+      ]
     }
   ],
   "records": [
@@ -115,6 +148,30 @@
       "heading": "Weekly Events",
       "source": "https://stealabrainrot.wiki/wiki/admin-abuse/",
       "text": "Admin Abuse events are hosted by Sammy (SpyderSammy), Steak, or Caylus. Weekly Saturday updates drop around 3:00 PM EST (8:00 PM UTC) followed by 30-60 minutes of Admin Abuse. Taco Tuesday runs every Tuesday at 6:00 PM EST and features Fat Sammy, a machine where players put Brainrots with the Taco trait to get special Brainrots like Nooo My Hotspot. Sammy regularly gives an early bird present (usually a Secret Lucky Block) about one hour before the event begins."
+    },
+    {
+      "subject": "Advent Calendar 2026 (Christmas tree)",
+      "heading": "Overview",
+      "source": "https://lootester.com/steal-a-brainrot-advent-calendar/",
+      "text": "The 2026 Steal a Brainrot Advent Calendar opened on Tuesday, December 1, 2026, set up by Update 77 (Keyman Ritual, November 28, 2026). Daily rewards are claimed from a large Christmas tree next to the Shop, which showed a countdown from November 29. The opening was estimated at about 5:30 PM EST (10:30 PM UTC). The only reward the developer had confirmed before opening was a new base skin; the day-by-day reward list, streak rewards and end date were not revealed. If it copies 2025's 25-door layout, Day 25 is Friday, December 25, 2026 (an inference, not an announcement)."
+    },
+    {
+      "subject": "Advent Calendar (2025)",
+      "heading": "History and rules",
+      "source": "https://stealabrainrot.wiki/wiki/advent-calendar/",
+      "text": "The first Advent Calendar was a machine added on 11/29/2025 (Update 27) and ran from November 30, 2025 to December 25, 2025. Players had to join the game on each participating day and collect from the calendar; it reset at 7:00 PM EST (12:00 AM UTC) daily. Unclaimed rewards stayed available until the event ended, and missed days could be bought back with \"Recover\", which did not restore the streak. Many players could not open it on the first day. The calendar is a Christmas tree with brainrot ornaments (top to bottom): Los Combinasionas, Los Hotspotsitos, Nuclearo Dinossauro, La Vacca Saturno Saturnita, Torrtuginni Dragonfrutini, Tralaledon, Strawberry Elephant, La Grande Combinasion, Pot Hotspot, Graipuss Medussi, Meowl, Ketchuru and Musturu, Burguro and Fryuro, Karkerkar Kurkur. The ornaments are decoration, not the calendar rewards. 2x Luck multipliers from presents did not stack with an active multiplier."
+    },
+    {
+      "subject": "Christmas 2025 event",
+      "heading": "Overview",
+      "source": "https://bloxultra.com/blog/steal-a-brainrot-christmas",
+      "text": "Christmas 2025 in Steal a Brainrot ran from November 30, 2025 to January 3, 2026 and grew each week: the Advent Calendar, then Santa's Fuse and the Winter Hour, then the North Pole event and the Festive Lucky Block, then Gingerbread Town. Wiki lists name 43 Christmas brainrots, mostly Secrets. Dragon Gingerini (from Santa's Fuse, $350M/s) has the highest base income of the Christmas brainrots. There were no Christmas mutations in 2025; it added two traits: Santa Hat and Reindeer Pet. Christmas machines and events were removed on January 3, 2026. As of November 29, 2026 the full Christmas 2026 event beyond the Advent Calendar was not announced; the Update Log listed Update 78 (December 5, 2026) as \"Christmas RNG\" (not sure)."
+    },
+    {
+      "subject": "Taco Tuesday",
+      "heading": "Overview",
+      "source": "https://stealabrainrot.wiki/wiki/taco-tuesday/",
+      "text": "Taco Tuesday is an Admin Abuse every Tuesday, usually 6:00 PM EST (formerly 5:00 PM), lasting 30-60 minutes or until SpyderSammy finishes his tacos. Sammy runs admin weathers that give traits and spawns Taco Lucky Blocks and Los Taco Blocks. The Fat Sammy NPC near the Robux Shop takes ten Taco-trait brainrots (previously fifteen) to spawn one of Tipi Topi Taco, Nooo My Hotspot, Bombardini Tortinii or Capi Taco on the Red Carpet. Sammy can also spawn the Taco Truck (taco brainrots such as La Taco Combinasion). Saturday updates arrive around 3 PM ET followed by an Admin Abuse, and an early-bird present (usually a Secret Lucky Block) is often given about an hour before."
     }
   ]
 }

@@ -313,6 +313,22 @@ local function isSammySpeaker(senderName, displayName, userId)
     return n == "spydersammy" or d == "spydersammy" or d == "sammy"
 end
 
+-- Admin messages often arrive as system/banner text like "[SpyderSammy]: ..." or "Sammy: ...".
+-- Returns the message without the Sammy tag, or nil when the text is not tagged as Sammy.
+local function stripSammyTag(text)
+    if type(text) ~= "string" then return nil end
+    local plain = text:gsub("<[^>]->", "")
+    local lower = string.lower(plain)
+    for _, tag in ipairs({ "spydersammy", "sammy" }) do
+        local s, e = string.find(lower, "^%s*%[?%s*" .. tag .. "%s*%]?%s*[:%-]%s*")
+        if s then
+            local rest = string.sub(plain, e + 1):gsub("^%s+", ""):gsub("%s+$", "")
+            if rest ~= "" then return rest end
+        end
+    end
+    return nil
+end
+
 local function looksLikeRiddle(lowerText)
     return instantAnswer(lowerText) ~= nil
         or string.match(lowerText, "^what%s") ~= nil
@@ -333,6 +349,12 @@ end
 
 local function looksLikeGameOrSammyInfo(lowerText)
     if #lowerText < 6 then return false end
+    -- Skip routine gameplay notifications so they don't crowd out real announcements.
+    if string.find(lowerText, "stole", 1, true) or string.find(lowerText, "stealing", 1, true)
+        or string.find(lowerText, "joined", 1, true) or string.find(lowerText, "left the game", 1, true)
+        or string.find(lowerText, "you bought", 1, true) or string.find(lowerText, "purchased", 1, true) then
+        return false
+    end
     return string.find(lowerText, "update", 1, true) ~= nil
         or string.find(lowerText, "brainrot", 1, true) ~= nil
         or string.find(lowerText, "mutation", 1, true) ~= nil
@@ -345,6 +367,26 @@ local function looksLikeGameOrSammyInfo(lowerText)
         or string.find(lowerText, "next", 1, true) ~= nil
         or string.find(lowerText, "new ", 1, true) ~= nil
         or string.find(lowerText, "my ", 1, true) ~= nil
+        or string.find(lowerText, "christmas", 1, true) ~= nil
+        or string.find(lowerText, "calendar", 1, true) ~= nil
+        or string.find(lowerText, "advent", 1, true) ~= nil
+        or string.find(lowerText, "santa", 1, true) ~= nil
+        or string.find(lowerText, "festive", 1, true) ~= nil
+        or string.find(lowerText, "present", 1, true) ~= nil
+        or string.find(lowerText, "gift", 1, true) ~= nil
+        or string.find(lowerText, "dragon", 1, true) ~= nil
+        or string.find(lowerText, "reskin", 1, true) ~= nil
+        or string.find(lowerText, "admin", 1, true) ~= nil
+        or string.find(lowerText, "spawn", 1, true) ~= nil
+        or string.find(lowerText, "release", 1, true) ~= nil
+        or string.find(lowerText, "coming", 1, true) ~= nil
+        or string.find(lowerText, "leak", 1, true) ~= nil
+        or string.find(lowerText, "secret", 1, true) ~= nil
+        or string.find(lowerText, "machine", 1, true) ~= nil
+        or string.find(lowerText, "fuse", 1, true) ~= nil
+        or string.find(lowerText, "base", 1, true) ~= nil
+        or string.find(lowerText, "tomorrow", 1, true) ~= nil
+        or string.find(lowerText, "today", 1, true) ~= nil
 end
 
 local seen = {}
@@ -355,6 +397,10 @@ local function onChat(senderName, messageText, displayName, userId)
     if clean == "" then return end
     local fromSammy = isSammySpeaker(senderName, displayName, userId)
     local isSystem = (senderName == nil or senderName == "" or senderName == "SYSTEM")
+    if not fromSammy and isSystem then
+        local tagged = stripSammyTag(clean)
+        if tagged then clean = tagged; fromSammy = true end
+    end
     local t = string.lower(clean)
     if not fromSammy then
         if not (isSystem and looksLikeGameOrSammyInfo(t)) then return end
@@ -362,12 +408,14 @@ local function onChat(senderName, messageText, displayName, userId)
     if seen[t] then return end
     seen[t] = true
 
-    if fromSammy and looksLikeRiddle(t) then
+    local known = fromSammy and instantAnswer(clean) or nil
+    if fromSammy and (known or looksLikeRiddle(t)) then
         handleRiddle(clean)
-    else
-        if #clean >= 4 then
-            saveSammyNote(clean)
-        end
+    end
+    -- Everything Sammy says (except riddles already in the dictionary) is saved automatically,
+    -- even questions, so a riddle about what he just said can use it.
+    if not known and #clean >= 4 then
+        saveSammyNote(clean)
     end
 end
 
@@ -383,7 +431,12 @@ if not G.__SAB_SOLVER_HOOKED then
                     G.__SAB_ONCHAT(msg.TextSource.Name, msg.Text, nil, msg.TextSource.UserId)
                 end
             elseif type(msg.Text) == "string" and msg.Text ~= "" then
-                G.__SAB_ONCHAT("SYSTEM", msg.Text, nil, nil)
+                local prefix = type(msg.PrefixText) == "string" and msg.PrefixText:gsub("<[^>]->", "") or ""
+                if stripSammyTag(prefix .. " " .. msg.Text) then
+                    G.__SAB_ONCHAT("SYSTEM", prefix .. " " .. msg.Text, nil, nil)
+                else
+                    G.__SAB_ONCHAT("SYSTEM", msg.Text, nil, nil)
+                end
             end
         end)
     else
@@ -396,19 +449,36 @@ if not G.__SAB_SOLVER_HOOKED then
     local lp = Players.LocalPlayer
     local pg = lp and lp:FindFirstChildOfClass("PlayerGui")
     if pg then
-        pg.DescendantAdded:Connect(function(inst)
-            if not G.AI_ENABLED then return end
-            if not (inst:IsA("TextLabel") or inst:IsA("TextButton")) then return end
-            local ok, text = pcall(function() return inst.Text end)
-            if not ok or type(text) ~= "string" or #text < 12 or #text > 500 then return end
+        local watched = setmetatable({}, { __mode = "k" })
+        local function isAnnouncementLabel(inst)
             local parentName = inst.Parent and string.lower(inst.Parent.Name) or ""
             local name = string.lower(inst.Name)
-            if string.find(name, "announce", 1, true) or string.find(name, "banner", 1, true)
-                or string.find(name, "global", 1, true) or string.find(name, "admin", 1, true)
-                or string.find(parentName, "announce", 1, true) or string.find(parentName, "admin", 1, true) then
+            for _, key in ipairs({ "announce", "banner", "global", "admin", "broadcast", "notif", "message" }) do
+                if string.find(name, key, 1, true) or string.find(parentName, key, 1, true) then return true end
+            end
+            return false
+        end
+        local function readLabel(inst, announcement)
+            if not G.AI_ENABLED then return end
+            local ok, text = pcall(function() return inst.Text end)
+            if not ok or type(text) ~= "string" or #text < 8 or #text > 500 then return end
+            if announcement or stripSammyTag(text) then
                 G.__SAB_ONCHAT("SYSTEM", text, nil, nil)
             end
-        end)
+        end
+        local function watch(inst)
+            if watched[inst] then return end
+            if not (inst:IsA("TextLabel") or inst:IsA("TextButton")) then return end
+            local announcement = isAnnouncementLabel(inst)
+            readLabel(inst, announcement)
+            if announcement then
+                -- Admin banners usually reuse one label and just change its text.
+                watched[inst] = true
+                inst:GetPropertyChangedSignal("Text"):Connect(function() readLabel(inst, true) end)
+            end
+        end
+        for _, inst in ipairs(pg:GetDescendants()) do pcall(watch, inst) end
+        pg.DescendantAdded:Connect(function(inst) pcall(watch, inst) end)
     end
 end
 G.__SAB_ONCHAT = onChat
