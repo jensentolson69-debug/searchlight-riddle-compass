@@ -21,6 +21,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -44,6 +45,7 @@ export type Database = {
           riddle_key: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           expires_at: string
@@ -70,6 +72,7 @@ export type Database = {
           lease_until: string | null
           refreshed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           content?: string
           id: string
@@ -86,12 +89,40 @@ export type Database = {
         }
         Relationships: []
       }
+      unanswered_riddles: {
+        Row: {
+          ask_count: number
+          created_at: string
+          last_seen_at: string
+          riddle: string
+          riddle_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          ask_count?: number
+          created_at?: string
+          last_seen_at?: string
+          riddle: string
+          riddle_key: string
+        }
+        Update: {
+          ask_count?: number
+          created_at?: string
+          last_seen_at?: string
+          riddle?: string
+          riddle_key?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      acquire_tracker_sync: { Args: never; Returns: boolean }
+      acquire_tracker_sync: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

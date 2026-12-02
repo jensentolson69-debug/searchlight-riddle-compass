@@ -61,7 +61,13 @@ export async function handleSolve(request: Request): Promise<Response> {
   try {
     const { solveRiddle } = await import("@/lib/solve.server");
     const result = await solveRiddle(riddle.trim());
-    if (result.error) return json({ success: false, error: result.error }, result.status);
+    if (result.error) {
+      if (result.status === 422) {
+        const { recordUnansweredRiddle } = await import("@/lib/unanswered-riddles.server");
+        await recordUnansweredRiddle(riddle.trim());
+      }
+      return json({ success: false, error: result.error }, result.status);
+    }
     const answer = result.answer;
     const { issueConfirmation } = await import("@/lib/riddle-cache.server");
     const confirmation = answer && result.factsVersion ? await issueConfirmation(riddle.trim(), answer, result.factsVersion) : null;

@@ -14,7 +14,7 @@ import { TRACKER_DATABASE } from "./tracker-database.server";
 import { isUnknown, quickTrackerCode } from "./tracker-reply";
 import { loadTrackerDatabase } from "./tracker-sync.server";
 import { factsVersion, loadConfirmedRiddle } from "./riddle-cache.server";
-import { raceConfirmed } from "./riddle-cache";
+import { MANUAL_FACTS_VERSION, raceConfirmed } from "./riddle-cache";
 import { offlineSammyAnswer } from "./offline-sammy";
 import { createSolveCoalescer } from "./solve-inflight";
 import { GAME_KNOWLEDGE_VERSION, gameKnowledgeContext } from "./game-knowledge";
@@ -322,24 +322,28 @@ async function solveUnshared(riddle: string): Promise<SolveResult> {
     askTracker(riddle, controller.signal),
     askTracker(riddle, controller.signal),
   ]);
-  const cached = Promise.all([savedPromise, contextPromise]).then(
-    ([saved, context]): SolveResult | null => {
-      if (
-        !saved ||
-        saved.facts_version !== context.version ||
-        Date.parse(saved.expires_at) <= Date.now()
-      )
-        return null;
+  const cached = savedPromise.then(async (saved): Promise<SolveResult | null> => {
+    if (!saved || Date.parse(saved.expires_at) <= Date.now()) return null;
+    if (saved.facts_version === MANUAL_FACTS_VERSION) {
       controller.abort();
       return {
         answer: saved.answer,
         error: null,
         status: 200,
-        source: "cache",
-        factsVersion: context.version,
+        source: "database",
       };
-    },
-  );
+    }
+    const context = await contextPromise;
+    if (saved.facts_version !== context.version) return null;
+    controller.abort();
+    return {
+      answer: saved.answer,
+      error: null,
+      status: 200,
+      source: "cache",
+      factsVersion: context.version,
+    };
+  });
   const fresh = solveFresh(riddle, contextPromise, trackerReplies, controller.signal).finally(() =>
     controller.abort(),
   );

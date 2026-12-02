@@ -15,6 +15,7 @@ import { Route as ApiPublicAaNotesRouteImport } from './routes/api/public/aa-not
 import { Route as ApiPublicConfirmRiddleRouteImport } from './routes/api/public/confirm-riddle'
 import { Route as ApiPublicScriptDotluaRouteImport } from './routes/api/public/script[.]lua'
 import { Route as ApiPublicSolveRouteImport } from './routes/api/public/solve'
+import { Route as ApiPublicUnansweredRiddlesRouteImport } from './routes/api/public/unanswered-riddles'
 import { Route as ApiPublicJobsRefreshTrackerRouteImport } from './routes/api/public/jobs/refresh-tracker'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,12 @@ const ApiPublicSolveRoute = ApiPublicSolveRouteImport.update({
   path: '/api/public/solve',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicUnansweredRiddlesRoute =
+  ApiPublicUnansweredRiddlesRouteImport.update({
+    id: '/api/public/unanswered-riddles',
+    path: '/api/public/unanswered-riddles',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicJobsRefreshTrackerRoute =
   ApiPublicJobsRefreshTrackerRouteImport.update({
     id: '/api/public/jobs/refresh-tracker',
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/api/public/confirm-riddle': typeof ApiPublicConfirmRiddleRoute
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
+  '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
   '/api/public/jobs/refresh-tracker': typeof ApiPublicJobsRefreshTrackerRoute
 }
 export interface FileRoutesByTo {
@@ -70,6 +78,7 @@ export interface FileRoutesByTo {
   '/api/public/confirm-riddle': typeof ApiPublicConfirmRiddleRoute
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
+  '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
   '/api/public/jobs/refresh-tracker': typeof ApiPublicJobsRefreshTrackerRoute
 }
 export interface FileRoutesById {
@@ -80,6 +89,7 @@ export interface FileRoutesById {
   '/api/public/confirm-riddle': typeof ApiPublicConfirmRiddleRoute
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
+  '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
   '/api/public/jobs/refresh-tracker': typeof ApiPublicJobsRefreshTrackerRoute
 }
 export interface FileRouteTypes {
@@ -91,6 +101,7 @@ export interface FileRouteTypes {
     | '/api/public/confirm-riddle'
     | '/api/public/script.lua'
     | '/api/public/solve'
+    | '/api/public/unanswered-riddles'
     | '/api/public/jobs/refresh-tracker'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -100,6 +111,7 @@ export interface FileRouteTypes {
     | '/api/public/confirm-riddle'
     | '/api/public/script.lua'
     | '/api/public/solve'
+    | '/api/public/unanswered-riddles'
     | '/api/public/jobs/refresh-tracker'
   id:
     | '__root__'
@@ -109,6 +121,7 @@ export interface FileRouteTypes {
     | '/api/public/confirm-riddle'
     | '/api/public/script.lua'
     | '/api/public/solve'
+    | '/api/public/unanswered-riddles'
     | '/api/public/jobs/refresh-tracker'
   fileRoutesById: FileRoutesById
 }
@@ -119,6 +132,7 @@ export interface RootRouteChildren {
   ApiPublicConfirmRiddleRoute: typeof ApiPublicConfirmRiddleRoute
   ApiPublicScriptDotluaRoute: typeof ApiPublicScriptDotluaRoute
   ApiPublicSolveRoute: typeof ApiPublicSolveRoute
+  ApiPublicUnansweredRiddlesRoute: typeof ApiPublicUnansweredRiddlesRoute
   ApiPublicJobsRefreshTrackerRoute: typeof ApiPublicJobsRefreshTrackerRoute
 }
 
@@ -166,6 +180,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSolveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/unanswered-riddles': {
+      id: '/api/public/unanswered-riddles'
+      path: '/api/public/unanswered-riddles'
+      fullPath: '/api/public/unanswered-riddles'
+      preLoaderRoute: typeof ApiPublicUnansweredRiddlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/refresh-tracker': {
       id: '/api/public/jobs/refresh-tracker'
       path: '/api/public/jobs/refresh-tracker'
@@ -183,6 +204,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicConfirmRiddleRoute: ApiPublicConfirmRiddleRoute,
   ApiPublicScriptDotluaRoute: ApiPublicScriptDotluaRoute,
   ApiPublicSolveRoute: ApiPublicSolveRoute,
+  ApiPublicUnansweredRiddlesRoute: ApiPublicUnansweredRiddlesRoute,
   ApiPublicJobsRefreshTrackerRoute: ApiPublicJobsRefreshTrackerRoute,
 }
 export const routeTree = rootRouteImport

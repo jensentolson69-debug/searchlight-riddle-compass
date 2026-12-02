@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 type AaNote = { id: string; content: string; source: string; created_at: string };
+type UnansweredRiddle = { riddle_key: string; riddle: string; ask_count: number; last_seen_at: string };
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,6 +27,10 @@ function Index() {
   const [noteInput, setNoteInput] = useState("");
   const [savingNote, setSavingNote] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [unanswered, setUnanswered] = useState<UnansweredRiddle[]>([]);
+  const [answerDrafts, setAnswerDrafts] = useState<Record<string, string>>({});
+  const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [unansweredMsg, setUnansweredMsg] = useState<{ text: string; isError?: boolean } | null>(null);
 
   async function fetchNotes() {
     try {
@@ -37,9 +42,61 @@ function Index() {
     }
   }
 
+  async function fetchUnanswered() {
+    try {
+      const res = await fetch("/api/public/unanswered-riddles");
+      const data = (await res.json()) as { riddles?: UnansweredRiddle[] };
+      if (data.riddles) setUnanswered(data.riddles);
+    } catch {
+      // ignore transient load error
+    }
+  }
+
   useEffect(() => {
     void fetchNotes();
+    void fetchUnanswered();
   }, []);
+
+  async function onSaveUnanswered(e: FormEvent, key: string) {
+    e.preventDefault();
+    const draft = (answerDrafts[key] ?? "").trim();
+    if (!draft || savingKey) return;
+    setUnansweredMsg(null);
+    setSavingKey(key);
+    try {
+      const res = await fetch("/api/public/unanswered-riddles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ riddle_key: key, answer: draft }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { answer?: string; error?: string };
+      if (!res.ok) {
+        setUnansweredMsg({ text: data.error ?? "Could not save answer", isError: true });
+        return;
+      }
+      setUnanswered((prev) => prev.filter((item) => item.riddle_key !== key));
+      setAnswerDrafts((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      setUnansweredMsg({ text: `Added ${data.answer ?? draft.toUpperCase()} to database.` });
+    } finally {
+      setSavingKey(null);
+    }
+  }
+
+  async function onDismissUnanswered(key: string) {
+    setUnansweredMsg(null);
+    const res = await fetch(`/api/public/unanswered-riddles?key=${encodeURIComponent(key)}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      setUnansweredMsg({ text: "Could not remove riddle", isError: true });
+      return;
+    }
+    setUnanswered((prev) => prev.filter((item) => item.riddle_key !== key));
+  }
 
   async function onAddNote(e: FormEvent) {
     e.preventDefault();
@@ -104,7 +161,10 @@ function Index() {
       });
       const data = (await res.json()) as { answer?: string; error?: string };
       if (data.answer) setAnswer(data.answer);
-      else setError(data.error ?? "Something went wrong");
+      else {
+        setError(data.error ?? "Something went wrong");
+        void fetchUnanswered();
+      }
     } catch {
       setError("Could not reach the solver");
     } finally {
@@ -144,6 +204,63 @@ function Index() {
           </div>
         )}
         {error && <p className="mt-6 text-sm text-destructive">{error}</p>}
+
+        <section className="mt-12 border-t border-border pt-6">
+          <h2 className="text-xs uppercase tracking-widest text-primary">Unanswered Riddles</h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Riddles that came back with no answer. Enter the answer once you find it to add it to the database.
+          </p>
+
+          {unansweredMsg && (
+            <p className={`mt-2 text-xs ${unansweredMsg.isError ? "text-destructive" : "text-primary"}`}>
+              {unansweredMsg.text}
+            </p>
+          )}
+
+          {unanswered.length > 0 ? (
+            <ul className="mt-4 space-y-3">
+              {unanswered.map((item) => {
+                const draft = answerDrafts[item.riddle_key] ?? "";
+                const isSaving = savingKey === item.riddle_key;
+                return (
+                  <li key={item.riddle_key} className="rounded-md border border-border bg-card p-3 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="break-words text-card-foreground">{item.riddle}</p>
+                      <button
+                        type="button"
+                        aria-label="Remove unanswered riddle"
+                        onClick={() => onDismissUnanswered(item.riddle_key)}
+                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <form onSubmit={(e) => onSaveUnanswered(e, item.riddle_key)} className="mt-2 flex gap-2">
+                      <input
+                        value={draft}
+                        onChange={(e) =>
+                          setAnswerDrafts((prev) => ({ ...prev, [item.riddle_key]: e.target.value }))
+                        }
+                        maxLength={400}
+                        placeholder="Answer..."
+                        className="min-w-0 flex-1 rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
+                      />
+                      <button
+                        type="submit"
+                        disabled={isSaving || !draft.trim()}
+                        className="shrink-0 rounded-md bg-primary px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-primary-foreground transition hover:brightness-110 disabled:opacity-40"
+                      >
+                        {isSaving ? "Saving…" : "Save"}
+                      </button>
+                    </form>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-3 text-xs text-muted-foreground">No unanswered riddles right now.</p>
+          )}
+        </section>
 
         <section className="mt-12 border-t border-border pt-6">
           <div className="flex items-center justify-between">

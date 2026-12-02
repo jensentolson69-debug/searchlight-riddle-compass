@@ -1,3 +1,6 @@
+/** Marker for user-submitted answers saved from the Unanswered Riddles list. */
+export const MANUAL_FACTS_VERSION = "manual";
+
 /** Exact matching only: never reorder words or merge unrelated riddles. */
 export function riddleKey(riddle: string): string {
   return riddle.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ").replace(/[?!.]+$/, "").trim();
