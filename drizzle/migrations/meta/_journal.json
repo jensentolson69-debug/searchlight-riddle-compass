@@ -36,6 +36,20 @@
       "when": 1796176634622,
       "tag": "0004_restrict_aa_notes_and_tracker_snapshots_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796177243283,
+      "tag": "0005_riddle_answer_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796177407024,
+      "tag": "0006_preserve_reviewed_answers",
+      "breakpoints": true
     }
   ]
 }

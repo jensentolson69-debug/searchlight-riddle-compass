@@ -57,6 +57,38 @@ print("DELIVERY_VERIFIED")`;
 }
 
 describe("Roblox checked answer delivery", () => {
+  it("loads approved website answers locally, retaining decimals without a solve request", () => {
+    runLua(`
+reply = {lookup={{riddle="What did Sammy announce today?",answer="BIRDBROS77.5M"}}}
+assert(G.refreshReviewedRiddles() == true)
+local before = calls
+assert(G.solveRiddle("  What did Sammy announce today??? ") == "BIRDBROS77.5M")
+assert(calls == before)
+reply = {error="temporary outage"}
+assert(G.refreshReviewedRiddles() == false)
+assert(G.solveRiddle("What did Sammy announce today?") == "BIRDBROS77.5M")
+`);
+  });
+  it("a rejected dictionary answer falls through to one checked solve", () => {
+    runLua(`
+reply = {lookup={{riddle="What colour is my car",rejected="RED"}}}
+assert(G.refreshReviewedRiddles() == true)
+reply = {success=true,answer="BLUE"}
+assert(G.solveRiddle("What colour is my car") == "BLUE")
+assert(calls == 1)
+`);
+  });
+  it("reports a local riddle only after delivery, without delaying redemption", () => {
+    runLua(`
+local deferred = {}
+task.defer = function(fn) deferred[#deferred+1]=fn end
+G.__SAB_ONCHAT("spydersammy", "What colour is my car", "Sammy", 2678001507)
+assert(redemptions == 1 and calls == 0 and #deferred == 1)
+deferred[1]()
+assert(calls == 1)
+assert(lastRequest.Url == "https://example.test/api/public/riddle-reviews")
+`);
+  });
   it("delivers known answers without an HTTP request or a scheduled solve", () => {
     runLua(`
 G.__SAB_ONCHAT("spydersammy", "What colour is my car", "Sammy", 2678001507)

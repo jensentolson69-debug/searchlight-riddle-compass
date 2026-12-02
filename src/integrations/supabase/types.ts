@@ -36,6 +36,43 @@ export type Database = {
         }
         Relationships: []
       }
+      riddle_reviews: {
+        Row: {
+          answer: string | null
+          ask_count: number
+          created_at: string
+          last_seen_at: string
+          proposed_answer: string
+          reviewed_at: string | null
+          riddle: string
+          riddle_key: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: string | null
+          ask_count?: number
+          created_at?: string
+          last_seen_at?: string
+          proposed_answer: string
+          reviewed_at?: string | null
+          riddle: string
+          riddle_key: string
+          status?: string
+        }
+        Update: {
+          answer?: string | null
+          ask_count?: number
+          created_at?: string
+          last_seen_at?: string
+          proposed_answer?: string
+          reviewed_at?: string | null
+          riddle?: string
+          riddle_key?: string
+          status?: string
+        }
+        Relationships: []
+      }
       solved_riddles: {
         Row: {
           answer: string
@@ -122,6 +159,19 @@ export type Database = {
       acquire_tracker_sync: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      record_riddle_review: {
+        Args: { p_answer: string; p_key: string; p_riddle: string }
+        Returns: undefined
+      }
+      review_riddle_answer: {
+        Args: {
+          p_action: string
+          p_answer?: string
+          p_expected: string
+          p_key: string
+        }
+        Returns: Json
       }
     }
     Enums: {

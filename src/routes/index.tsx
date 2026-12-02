@@ -1,10 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { RiddleReviewList } from "@/components/riddle-review-list";
+import { riddleReviewsQuery } from "@/lib/riddle-reviews.queries";
 
 type AaNote = { id: string; content: string; source: string; created_at: string };
 type UnansweredRiddle = { riddle_key: string; riddle: string; ask_count: number; last_seen_at: string };
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(riddleReviewsQuery),
   head: () => ({
     meta: [
       { title: "SAB Riddle Solver — instant codes" },
@@ -19,6 +23,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const queryClient = useQueryClient();
   const [riddle, setRiddle] = useState("");
   const [answer, setAnswer] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -177,6 +182,7 @@ function Index() {
         body: JSON.stringify({ riddle }),
       });
       const data = (await res.json()) as { answer?: string; error?: string };
+      void queryClient.invalidateQueries({ queryKey: riddleReviewsQuery.queryKey });
       if (data.answer) setAnswer(data.answer);
       else {
         setError(data.error ?? "Something went wrong");
@@ -221,6 +227,8 @@ function Index() {
           </div>
         )}
         {error && <p className="mt-6 text-sm text-destructive">{error}</p>}
+
+        <RiddleReviewList />
 
         <section className="mt-12 border-t border-border pt-6">
           <h2 className="text-xs uppercase tracking-widest text-primary">Unanswered Riddles</h2>

@@ -17,10 +17,24 @@ local BASE_URL = "${baseUrl}"
 local SOLVE_URL = BASE_URL .. "/api/public/solve"
 local NOTES_URL = BASE_URL .. "/api/public/aa-notes"
 local CONFIRM_URL = BASE_URL .. "/api/public/confirm-riddle"
+local REVIEW_URL = BASE_URL .. "/api/public/riddle-reviews"
 local pending = {}
 ${offlineSammyLua()}
 
 local rawRequest = (syn and syn.request) or (http and http.request) or http_request or request or (fluxus and fluxus.request)
+local approvedAnswers = {}
+local rejectedAnswers = {}
+local function reviewKey(text)
+    return string.lower(text):gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s+", " "):gsub("[?!.]+$", ""):gsub("%s+$", "")
+end
+local canonicalInstantAnswer = instantAnswer
+instantAnswer = function(text)
+    local key = reviewKey(text)
+    if approvedAnswers[key] then return approvedAnswers[key] end
+    local answer = canonicalInstantAnswer(text)
+    if rejectedAnswers[key] == answer then return nil end
+    return answer
+end
 
 -- Turn any reply text into a Lua table (or nil). Never errors.
 local function decode(body)
@@ -48,6 +62,43 @@ local function getJson(url)
         end
     end
     return nil
+end
+
+-- Refresh approved website answers independently of solving and redemption.
+G.refreshReviewedRiddles = function()
+    local data = getJson(REVIEW_URL .. "?lookup=1")
+    if not data or type(data.lookup) ~= "table" then return false end
+    local approved, rejected = {}, {}
+    for _, item in ipairs(data.lookup) do
+        if type(item.riddle) == "string" then
+            local key = reviewKey(item.riddle)
+            if type(item.answer) == "string" and #item.answer <= 400 and string.match(item.answer, "^[A-Z0-9.]+$") then approved[key] = item.answer end
+            if type(item.rejected) == "string" then rejected[key] = item.rejected end
+        end
+    end
+    approvedAnswers, rejectedAnswers = approved, rejected
+    return true
+end
+if task.defer then task.defer(function() G.refreshReviewedRiddles() end) end
+if task.delay and not G.__SAB_REVIEW_TIMER then
+    G.__SAB_REVIEW_TIMER = true
+    local function refresh()
+        G.refreshReviewedRiddles()
+        task.delay(15, refresh)
+    end
+    task.delay(15, refresh)
+end
+
+-- Report known local riddles AFTER returning/delivering; never wait for a review write.
+local function reportLocalRiddle(riddleText)
+    if not task.defer then return end
+    task.defer(function()
+        if rawRequest then
+            pcall(function() rawRequest({ Url=REVIEW_URL, Method="POST",
+                Headers={ ["Content-Type"]="application/json" },
+                Body=HttpService:JSONEncode({ riddle=riddleText }) }) end)
+        end
+    end)
 end
 
 -- Call this ONLY when Roblox reports that the code was successfully redeemed.
@@ -229,7 +280,7 @@ local solving = {}
 G.solveRiddle = function(riddleText)
     if type(riddleText) ~= "string" or riddleText == "" or #riddleText > 1000 then return nil end
     local known = instantAnswer(riddleText)
-    if known then return known end
+    if known then reportLocalRiddle(riddleText); return known end
     local key = instantKey(riddleText)
     local active = solving[key]
     if active then
@@ -281,7 +332,7 @@ local function handleRiddle(riddleText)
         end
     end
     local known = instantAnswer(riddleText)
-    if known then deliver(known); return end
+    if known then deliver(known); reportLocalRiddle(riddleText); return end
     task.spawn(function()
         local code = G.solveRiddle(riddleText)
         if code then deliver(code) end

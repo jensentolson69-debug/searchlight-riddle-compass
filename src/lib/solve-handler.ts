@@ -70,7 +70,11 @@ export async function handleSolve(request: Request): Promise<Response> {
     }
     const answer = result.answer;
     const { issueConfirmation } = await import("@/lib/riddle-cache.server");
-    const confirmation = answer && result.factsVersion ? await issueConfirmation(riddle.trim(), answer, result.factsVersion) : null;
+    const { recordRiddleReview } = await import("@/lib/riddle-reviews.server");
+    const [confirmation] = await Promise.all([
+      answer && result.factsVersion ? issueConfirmation(riddle.trim(), answer, result.factsVersion) : null,
+      answer ? recordRiddleReview(riddle.trim(), answer) : null,
+    ]);
     return json({ success: true, answer, code: answer, result: answer, response: answer,
       ...(result.source ? { source: result.source } : {}), ...(confirmation ? { confirmation } : {}) });
   } catch (e) {

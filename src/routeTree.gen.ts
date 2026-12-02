@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiSolveRouteImport } from './routes/api/solve'
 import { Route as ApiPublicAaNotesRouteImport } from './routes/api/public/aa-notes'
 import { Route as ApiPublicConfirmRiddleRouteImport } from './routes/api/public/confirm-riddle'
+import { Route as ApiPublicRiddleReviewsRouteImport } from './routes/api/public/riddle-reviews'
 import { Route as ApiPublicScriptDotluaRouteImport } from './routes/api/public/script[.]lua'
 import { Route as ApiPublicSolveRouteImport } from './routes/api/public/solve'
 import { Route as ApiPublicUnansweredRiddlesRouteImport } from './routes/api/public/unanswered-riddles'
@@ -36,6 +37,11 @@ const ApiPublicAaNotesRoute = ApiPublicAaNotesRouteImport.update({
 const ApiPublicConfirmRiddleRoute = ApiPublicConfirmRiddleRouteImport.update({
   id: '/api/public/confirm-riddle',
   path: '/api/public/confirm-riddle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRiddleReviewsRoute = ApiPublicRiddleReviewsRouteImport.update({
+  id: '/api/public/riddle-reviews',
+  path: '/api/public/riddle-reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicScriptDotluaRoute = ApiPublicScriptDotluaRouteImport.update({
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/api/solve': typeof ApiSolveRoute
   '/api/public/aa-notes': typeof ApiPublicAaNotesRoute
   '/api/public/confirm-riddle': typeof ApiPublicConfirmRiddleRoute
+  '/api/public/riddle-reviews': typeof ApiPublicRiddleReviewsRoute
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
   '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/api/solve': typeof ApiSolveRoute
   '/api/public/aa-notes': typeof ApiPublicAaNotesRoute
   '/api/public/confirm-riddle': typeof ApiPublicConfirmRiddleRoute
+  '/api/public/riddle-reviews': typeof ApiPublicRiddleReviewsRoute
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
   '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/api/solve': typeof ApiSolveRoute
   '/api/public/aa-notes': typeof ApiPublicAaNotesRoute
   '/api/public/confirm-riddle': typeof ApiPublicConfirmRiddleRoute
+  '/api/public/riddle-reviews': typeof ApiPublicRiddleReviewsRoute
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
   '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/api/solve'
     | '/api/public/aa-notes'
     | '/api/public/confirm-riddle'
+    | '/api/public/riddle-reviews'
     | '/api/public/script.lua'
     | '/api/public/solve'
     | '/api/public/unanswered-riddles'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/api/solve'
     | '/api/public/aa-notes'
     | '/api/public/confirm-riddle'
+    | '/api/public/riddle-reviews'
     | '/api/public/script.lua'
     | '/api/public/solve'
     | '/api/public/unanswered-riddles'
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/api/solve'
     | '/api/public/aa-notes'
     | '/api/public/confirm-riddle'
+    | '/api/public/riddle-reviews'
     | '/api/public/script.lua'
     | '/api/public/solve'
     | '/api/public/unanswered-riddles'
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   ApiSolveRoute: typeof ApiSolveRoute
   ApiPublicAaNotesRoute: typeof ApiPublicAaNotesRoute
   ApiPublicConfirmRiddleRoute: typeof ApiPublicConfirmRiddleRoute
+  ApiPublicRiddleReviewsRoute: typeof ApiPublicRiddleReviewsRoute
   ApiPublicScriptDotluaRoute: typeof ApiPublicScriptDotluaRoute
   ApiPublicSolveRoute: typeof ApiPublicSolveRoute
   ApiPublicUnansweredRiddlesRoute: typeof ApiPublicUnansweredRiddlesRoute
@@ -164,6 +177,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/confirm-riddle'
       fullPath: '/api/public/confirm-riddle'
       preLoaderRoute: typeof ApiPublicConfirmRiddleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/riddle-reviews': {
+      id: '/api/public/riddle-reviews'
+      path: '/api/public/riddle-reviews'
+      fullPath: '/api/public/riddle-reviews'
+      preLoaderRoute: typeof ApiPublicRiddleReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/script.lua': {
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSolveRoute: ApiSolveRoute,
   ApiPublicAaNotesRoute: ApiPublicAaNotesRoute,
   ApiPublicConfirmRiddleRoute: ApiPublicConfirmRiddleRoute,
+  ApiPublicRiddleReviewsRoute: ApiPublicRiddleReviewsRoute,
   ApiPublicScriptDotluaRoute: ApiPublicScriptDotluaRoute,
   ApiPublicSolveRoute: ApiPublicSolveRoute,
   ApiPublicUnansweredRiddlesRoute: ApiPublicUnansweredRiddlesRoute,

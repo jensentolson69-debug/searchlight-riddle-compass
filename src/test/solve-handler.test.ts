@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handleSolve } from "@/lib/solve-handler";
 import { solveRiddle } from "@/lib/solve.server";
+import { recordRiddleReview } from "@/lib/riddle-reviews.server";
 
 vi.mock("@/lib/solve.server", () => ({ solveRiddle: vi.fn() }));
 vi.mock("@/lib/unanswered-riddles.server", () => ({ recordUnansweredRiddle: vi.fn() }));
+vi.mock("@/lib/riddle-reviews.server", () => ({ recordRiddleReview: vi.fn(async () => {}) }));
 
 describe("solve API response compatibility", () => {
   beforeEach(() => vi.resetAllMocks());
@@ -19,6 +21,7 @@ describe("solve API response compatibility", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ success: true, answer: "NOVA", code: "NOVA", result: "NOVA", response: "NOVA", source: "database" });
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+    expect(recordRiddleReview).toHaveBeenCalledWith("cat", "NOVA");
   });
 
   it("marks missing input as failure without answer aliases", async () => {
@@ -33,5 +36,6 @@ describe("solve API response compatibility", () => {
     const res = await handleSolve(new Request("https://example.test/api/public/solve?riddle=cat"));
     expect(res.status).toBe(422);
     expect(await res.json()).toEqual({ success: false, error: "No answer found" });
+    expect(recordRiddleReview).not.toHaveBeenCalled();
   });
 });

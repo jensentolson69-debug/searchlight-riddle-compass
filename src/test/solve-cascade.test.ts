@@ -8,6 +8,9 @@ import {
   quickTrackerCode,
 } from "@/lib/tracker-reply";
 import { loadConfirmedRiddle } from "@/lib/riddle-cache.server";
+import { loadRiddleReview } from "@/lib/riddle-reviews.server";
+
+vi.mock("@/lib/riddle-reviews.server", () => ({ loadRiddleReview: vi.fn(async () => null) }));
 
 vi.mock("@/lib/riddle-cache.server", () => ({
   loadConfirmedRiddle: vi.fn(async () => null),
@@ -100,6 +103,7 @@ describe("solveRiddle lookup order", () => {
     vi.stubEnv("LOVABLE_API_KEY", "test-key");
     calls = [];
     vi.mocked(loadConfirmedRiddle).mockResolvedValue(null);
+    vi.mocked(loadRiddleReview).mockResolvedValue(null);
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -275,6 +279,27 @@ describe("solveRiddle lookup order", () => {
     expect(r.answer).toBe("SPYDERSAMMYSTRAWBERRYELEPHANTYINGYANG");
     expect(r.source).toBe("database");
     expect(calls).toHaveLength(0);
+  });
+
+  it("uses a website correction before any dictionary or AI answer", async () => {
+    vi.mocked(loadRiddleReview).mockResolvedValue({
+      riddle_key: "what colour is my car", riddle: "What colour is my car", proposed_answer: "RED",
+      answer: "ESOKGOALA32.5M", status: "corrected", ask_count: 1, last_seen_at: new Date().toISOString(),
+    });
+    stubFetch({ tracker: "RED", database: "RED" });
+    expect((await solveRiddle("What colour is my car")).answer).toBe("ESOKGOALA32.5M");
+    expect(calls).toHaveLength(0);
+  });
+
+  it("never sends an answer the website marked wrong", async () => {
+    vi.mocked(loadRiddleReview).mockResolvedValue({
+      riddle_key: "what colour is my car", riddle: "What colour is my car", proposed_answer: "RED",
+      answer: null, status: "wrong", ask_count: 1, last_seen_at: new Date().toISOString(),
+    });
+    stubFetch({ tracker: "RED", database: "RED" });
+    const result = await solveRiddle("What colour is my car");
+    expect(result.answer).toBeNull();
+    expect(result.status).toBe(422);
   });
 
   it("does not trust the database when its two checks disagree, and uses the website AI instead", async () => {

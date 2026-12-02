@@ -21,6 +21,8 @@ import { GAME_KNOWLEDGE_VERSION, gameKnowledgeContext } from "./game-knowledge";
 import { GatewayError, generateChatCompletion } from "@lovable.dev/ai-gateway";
 import { SOLVE_BUDGETS, withinSolveBudget } from "./solve-budget";
 import { INSTANT_RIDDLES } from "./instant-riddles";
+import { loadRiddleReview } from "./riddle-reviews.server";
+import { reviewedAnswer, isRejectedAnswer } from "./riddle-reviews";
 
 // Keep online overrides aligned with the instant script dictionary and its version hash.
 const CONFIRMED_RIDDLES = INSTANT_RIDDLES.map(({ answer, riddles }) =>
@@ -292,12 +294,20 @@ function instantFactsVersion(): Promise<string> {
 }
 
 export function solveRiddle(riddle: string): Promise<SolveResult> {
-  return coalesceSolve(riddle, () => solveUnshared(riddle));
+  return coalesceSolve(riddle, async () => {
+    const review = await loadRiddleReview(riddle);
+    const approved = reviewedAnswer(review);
+    if (approved) return { answer: approved, error: null, status: 200, source: "database" };
+    const result = await solveUnshared(riddle, review?.status === "wrong" ? review.proposed_answer : null);
+    return isRejectedAnswer(review, result.answer)
+      ? { answer: null, error: "Previous answer was marked wrong; awaiting a correction", status: 422 }
+      : result;
+  });
 }
 
-async function solveUnshared(riddle: string): Promise<SolveResult> {
+async function solveUnshared(riddle: string, rejected: string | null): Promise<SolveResult> {
   const instant = offlineSammyAnswer(riddle);
-  if (instant) {
+  if (instant && instant !== rejected) {
     return {
       answer: instant,
       error: null,
@@ -323,7 +333,7 @@ async function solveUnshared(riddle: string): Promise<SolveResult> {
     askTracker(riddle, controller.signal),
   ]);
   const cached = savedPromise.then(async (saved): Promise<SolveResult | null> => {
-    if (!saved || Date.parse(saved.expires_at) <= Date.now()) return null;
+    if (!saved || saved.answer === rejected || Date.parse(saved.expires_at) <= Date.now()) return null;
     if (saved.facts_version === MANUAL_FACTS_VERSION) {
       controller.abort();
       return {
