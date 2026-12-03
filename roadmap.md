@@ -1,7 +1,7 @@
 # Riddle speed and AA updates
 
-- [ ] Add auto-refreshing answered-riddle review with correct/rejected/corrected actions and trusted repeat lookup.
-- [ ] Capture server and local-script answers without delaying delivery; verify review → correction → repeat flow.
+- [x] Add auto-refreshing answered-riddle review with correct/rejected/corrected actions and trusted repeat lookup.
+- [x] Capture server and local-script answers without delaying delivery; verify review → correction → repeat flow.
 
 - [x] Auto-save everything Sammy says in AA (questions, Sammy-tagged system/banner text, changing banner labels) and broaden Christmas/calendar announcement capture; verified with 305 tests and a local note→riddle solve (1.5s).
 - [x] Add dated Advent Calendar 2026/2025, Christmas 2025 and Taco Tuesday knowledge.
