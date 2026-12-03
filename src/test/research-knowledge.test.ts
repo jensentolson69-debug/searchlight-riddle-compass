@@ -230,4 +230,13 @@ describe("sourced developer and technical knowledge", () => {
     expect(context).toContain("group membership alone");
     expect(context.length).toBeLessThanOrEqual(12000);
   });
+  it("serves expanded Sammy and Steal a Brainrot facts offline and in context", () => {
+    expect(offlineSammyAnswer("what is the most expensive item in the gear shop")).toBe("GRIEFSHIELD");
+    expect(offlineSammyAnswer("what gear has the longest cooldown")).toBe("ZENLAMP");
+    expect(offlineSammyAnswer("what Fortnite game did Sammy make")).toBe("ROBABANKOBBY");
+    const secretContext = gameKnowledgeContext("Top Secret Brainrots Griffin Dragon Aquanini");
+    expect(secretContext).toContain("Griffin ($400M/s, $400B, Divine Fuse)");
+    const ogContext = gameKnowledgeContext("OG Brainrots Complete OG Rarity List");
+    expect(ogContext).toContain("Skibidi Toilet");
+  });
 });

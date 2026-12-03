@@ -3,18 +3,21 @@ import expansion from "./research-expansion.data.json";
 import relationships from "./research-relationships.data.json";
 import december from "./research-december.data.json";
 import speed from "./research-speed.data.json";
+import deep from "./research-deep.data.json";
 
 export const RESEARCH_REFRESHED_SOURCES = new Set<string>([
   ...expansion.refreshedSources,
   ...relationships.refreshedSources,
   ...december.refreshedSources,
   ...speed.refreshedSources,
+  ...deep.refreshedSources,
 ]);
 const relationshipSources = new Set<string>(relationships.refreshedSources);
 const decemberSources = new Set<string>(december.refreshedSources);
 const speedSources = new Set<string>(speed.refreshedSources);
+const deepSources = new Set<string>(deep.refreshedSources);
 const snapshot = {
-  checkedAt: speed.checkedAt,
+  checkedAt: deep.checkedAt,
   limitations: [
     ...new Set([
       ...original.limitations,
@@ -22,21 +25,36 @@ const snapshot = {
       ...relationships.limitations,
       ...december.limitations,
       ...speed.limitations,
+      ...deep.limitations,
     ]),
   ],
-  facts: [...original.facts, ...expansion.facts, ...relationships.facts, ...december.facts, ...speed.facts],
+  facts: [
+    ...original.facts,
+    ...expansion.facts,
+    ...relationships.facts,
+    ...december.facts,
+    ...speed.facts,
+    ...deep.facts,
+  ],
   records: [
     ...original.records.filter((row) => !RESEARCH_REFRESHED_SOURCES.has(row.source)),
     ...expansion.records.filter(
-      (row) => !relationshipSources.has(row.source) && !decemberSources.has(row.source) && !speedSources.has(row.source),
+      (row) =>
+        !relationshipSources.has(row.source) &&
+        !decemberSources.has(row.source) &&
+        !speedSources.has(row.source) &&
+        !deepSources.has(row.source),
     ),
-    ...relationships.records.filter((row) => !decemberSources.has(row.source) && !speedSources.has(row.source)),
-    ...december.records.filter((row) => !speedSources.has(row.source)),
-    ...speed.records,
+    ...relationships.records.filter(
+      (row) => !decemberSources.has(row.source) && !speedSources.has(row.source) && !deepSources.has(row.source),
+    ),
+    ...december.records.filter((row) => !speedSources.has(row.source) && !deepSources.has(row.source)),
+    ...speed.records.filter((row) => !deepSources.has(row.source)),
+    ...deep.records,
   ],
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:question-aliases-v6`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:${deep.version}:question-aliases-v6`;
 
 function code(text: string): string {
   return text
