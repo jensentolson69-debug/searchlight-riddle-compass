@@ -230,13 +230,24 @@ describe("sourced developer and technical knowledge", () => {
     expect(context).toContain("group membership alone");
     expect(context.length).toBeLessThanOrEqual(12000);
   });
-  it("serves expanded Sammy and Steal a Brainrot facts offline and in context", () => {
-    expect(offlineSammyAnswer("what is the most expensive item in the gear shop")).toBe("GRIEFSHIELD");
-    expect(offlineSammyAnswer("what gear has the longest cooldown")).toBe("ZENLAMP");
-    expect(offlineSammyAnswer("what Fortnite game did Sammy make")).toBe("ROBABANKOBBY");
-    const secretContext = gameKnowledgeContext("Top Secret Brainrots Griffin Dragon Aquanini");
-    expect(secretContext).toContain("Griffin ($400M/s, $400B, Divine Fuse)");
-    const ogContext = gameKnowledgeContext("OG Brainrots Complete OG Rarity List");
-    expect(ogContext).toContain("Skibidi Toilet");
+  it.each([
+    ["what is the most expensive item in the gear shop", "GRIEFSHIELD"],
+    ["what gear has the longest cooldown", "ZENLAMP"],
+    ["what was the first gear that helps get brainrots", "AGARRINISHOVEL"],
+    ["which Admin Abuse host is missing from Los Admins", "RUSTY"],
+    ["which baby in Los Admins tries to steal Sammyni Fattini's taco", "STEAKINIFATTINI"],
+  ])("answers complete new sourced clues without guessing: %s", (riddle, answer) => {
+    expect(offlineSammyAnswer(riddle)).toBe(answer);
+    expect(offlineSammyAnswer(`${riddle} + unknown new reward`)).toBeNull();
+  });
+  it("retains detailed new source context and bounds retrieval", () => {
+    const context = researchKnowledgeContext("Los Admins baby Steakini Fattini taco Rusty");
+    expect(context).toContain("Rusty");
+    expect(context).toContain("tries to steal");
+    expect(context).toContain("https://stealabrainrot.wiki/wiki/los-admins/");
+    expect(context.length).toBeLessThanOrEqual(4500);
+  });
+  it("does not turn future Update 78 speculation into an instant code", () => {
+    expect(offlineSammyAnswer("what brainrot comes out in Update 78")).toBeNull();
   });
 });

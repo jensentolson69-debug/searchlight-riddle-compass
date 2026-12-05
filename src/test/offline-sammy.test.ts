@@ -131,6 +131,10 @@ describe("full offline Sammy dictionary", () => {
       ["who is Sammy's favorite developer", "MYGAME43"],
       ["my user ID + my favorite developer + my QA lead", "2678001507MYGAME43ATAVI"],
       ["who made the backpack system", "WINNERSTAKESALL"],
+      ["what is the most expensive item in the gear shop", "GRIEFSHIELD"],
+      ["what gear has the longest cooldown", "ZENLAMP"],
+      ["which Admin Abuse host is missing from Los Admins", "RUSTY"],
+      ["which baby in Los Admins tries to steal Sammyni Fattini's taco", "STEAKINIFATTINI"],
       ["Tim Cheese cost", "500"],
       ["who originally created Meowl", "ZHUMAOKELE"],
       ["what brainrot is a mailman pigeon with a letter in its beak and a backpack", "GUB"],
@@ -178,6 +182,7 @@ describe("full offline Sammy dictionary", () => {
       .join("\n");
     const lua = `local calls = 0
 local G = {__SAB_SOLVER_HOOKED=true}
+task = {spawn=function() end, defer=function() end, wait=function() end}
 function getgenv() return G end
 function warn() end
 local service = {}

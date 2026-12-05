@@ -1,5 +1,6 @@
 # Riddle speed and AA updates
 
+- [x] Expand sourced Sammy/game knowledge with 519 detailed sections from 91 retained pages and six scalar facts; retain existing canonical answers, detailed source replacement and bounded context. Verify instant lookup, script delivery and live solve responses.
 - [x] Add auto-refreshing answered-riddle review with correct/rejected/corrected actions and trusted repeat lookup.
 - [x] Capture server and local-script answers without delaying delivery; verify review → correction → repeat flow.
 
