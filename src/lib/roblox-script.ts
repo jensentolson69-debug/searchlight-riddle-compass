@@ -437,6 +437,20 @@ local function looksLikeGameOrSammyInfo(lowerText)
         or string.find(lowerText, "base", 1, true) ~= nil
         or string.find(lowerText, "tomorrow", 1, true) ~= nil
         or string.find(lowerText, "today", 1, true) ~= nil
+        or string.find(lowerText, "added", 1, true) ~= nil
+        or string.find(lowerText, "adding", 1, true) ~= nil
+        or string.find(lowerText, "made", 1, true) ~= nil
+        or string.find(lowerText, "game", 1, true) ~= nil
+        or string.find(lowerText, "sab", 1, true) ~= nil
+        or string.find(lowerText, "buff", 1, true) ~= nil
+        or string.find(lowerText, "nerf", 1, true) ~= nil
+        or string.find(lowerText, "rebirth", 1, true) ~= nil
+        or string.find(lowerText, "craft", 1, true) ~= nil
+        or string.find(lowerText, "favorite", 1, true) ~= nil
+        or string.find(lowerText, "favourite", 1, true) ~= nil
+        or string.find(lowerText, "cat", 1, true) ~= nil
+        or string.find(lowerText, "car", 1, true) ~= nil
+        or string.find(lowerText, "age", 1, true) ~= nil
 end
 
 local seen = {}
@@ -478,9 +492,8 @@ local function onChat(senderName, messageText, displayName, userId)
     if fromSammy and (known or looksLikeRiddle(t)) then
         handleRiddle(clean)
     end
-    -- Everything Sammy says (except riddles already in the dictionary) is saved automatically,
-    -- even questions, so a riddle about what he just said can use it.
-    if not known and #clean >= 4 then
+    -- Only save messages about the game, Sammy, updates, or new additions (skip casual chat).
+    if not known and looksLikeGameOrSammyInfo(t) then
         saveSammyNote(clean)
     end
 end

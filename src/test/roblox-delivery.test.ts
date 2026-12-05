@@ -152,6 +152,16 @@ G.__SAB_ONCHAT("spydersammy", "Who is ready for the christmas calendar tomorrow?
 assert(savedNotes() == 1)
 `);
   });
+  it("skips casual Sammy chat and only saves messages about the game, Sammy, updates, or new additions", () => {
+    runLua(`
+reply = {saved=true}
+G.__SAB_ONCHAT("spydersammy", "hello everyone lol", "Sammy", 2678001507)
+G.__SAB_ONCHAT("spydersammy", "wait a second", "Sammy", 2678001507)
+assert(savedNotes() == 0)
+G.__SAB_ONCHAT("spydersammy", "I just added a new secret brainrot!", "Sammy", 2678001507)
+assert(savedNotes() == 1)
+`);
+  });
   it("auto-saves Sammy-tagged system and banner messages", () => {
     runLua(`
 reply = {saved=true}
