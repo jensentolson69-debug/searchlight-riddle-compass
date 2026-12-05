@@ -50,7 +50,13 @@ export function RiddleReviewList() {
       } });
       if (!result.ok) { setMessage({ text: result.error ?? "Could not save review", error: true }); return; }
       setEditing((prev) => ({ ...prev, [item.riddle_key]: action === "wrong" }));
-      setMessage({ text: action === "wrong" ? "Answer marked wrong." : "Answer saved for faster repeats." });
+      setMessage({ text: action === "wrong" ? "Answer marked wrong." : "Saved to database and removed from review." });
+      if (action === "correct" || action === "corrected") {
+        queryClient.setQueryData<{ riddles: RiddleReview[]; error: string | null }>(
+          riddleReviewsQuery.queryKey,
+          (prev) => prev ? { ...prev, riddles: prev.riddles.filter((r) => r.riddle_key !== item.riddle_key) } : prev,
+        );
+      }
       await queryClient.invalidateQueries({ queryKey: riddleReviewsQuery.queryKey });
     } catch { setMessage({ text: "Could not save review. Please try again.", error: true }); }
     finally { setBusy(null); }

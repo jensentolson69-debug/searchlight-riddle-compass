@@ -32,6 +32,7 @@ export async function listRiddleReviews(): Promise<RiddleReview[]> {
   if (!db) throw new Error("Riddle reviews unavailable");
   const { data, error } = await db.from("riddle_reviews")
     .select("riddle_key,riddle,proposed_answer,answer,status,ask_count,last_seen_at")
+    .in("status", ["pending", "wrong"])
     .order("last_seen_at", { ascending: false }).limit(50);
   if (error) throw new Error("Could not load riddle reviews");
   return data as RiddleReview[];
