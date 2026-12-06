@@ -32,6 +32,14 @@ At the first pass the Update 77 page had only a short lead; its later sections a
 
 ## Answer safeguards
 
+### User-uploaded wiki expansion — December 6, 2026
+
+The uploaded `brainrot_wiki.txt` is retained as a separate, additive `research-uploaded.data.json` snapshot. Its header claims 2,329 pages, but the file actually contains **2,267 page blocks**: 990 substantive article pages supply 2,639 research sections, while 1,277 redirects, gallery, empty and wiki-maintenance pages are preserved separately outside solver retrieval. All actual page blocks are retained; no missing pages are invented. The reproducible import command is `bun scripts/import-brainrot-wiki.ts <wiki.txt> <YYYY-MM-DD>`.
+
+The export does not identify its original wiki URL, export date or license. Records therefore use truthful `user-upload:brainrot_wiki.txt#<page-title>` attribution rather than claiming a verified website or license; the existing datasets keep their original attribution. December 6 is the import date, not a source fact-check date. Stripped wiki links leave missing names, incomes and table entries; these are retained as incomplete context, never repaired with guesses or converted to automatic codes. This import adds no offline aliases and does not mark any old source refreshed or remove existing research/facts. Exact duplicate subject/text sections are omitted only from the merged retrieval index.
+
+The existing token index and 4,500-character research context cap apply to added articles. The upload version participates in the source hash so prior cached answers cannot mask changed evidence. User-confirmed answers, current tracker facts and verified live Sammy notes remain authoritative; unchanged instant answers and the tracker/database/Google fallback still work as before.
+
 ### Delivery and research expansion — December 1, 2026
 
 The dated `research-speed.data.json` snapshot retains 579 substantive sections from 119 newly read/refreshed pages and 10 scalar/context facts after attempting 132 pages. It includes Sammy's base, public developer roles and history, seasonal events, rituals, families, shops, trading, luck, stealing, and game mechanics. Non-game wiki maintenance pages and page notices are excluded; one North Pole path was unavailable and the correctly named North Pole Event article is retained. Every wiki adaptation retains CC BY-SA 4.0 attribution to the linked page and its contributors.

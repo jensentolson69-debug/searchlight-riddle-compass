@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Wiki uploads stay additive and versioned; missing links never become codes, preserving existing answers.
+
 - Keep solve response compatibility fields in the shared `solve-handler.ts`: successful replies expose `success`, `answer`, `code`, `result`, and `response`; failures expose `success: false` and `error` — both solve URLs must serve the same contract for Lua clients.
 - Riddle-solving logic lives in `src/lib/solve.server.ts` and is loaded with a dynamic import inside the `/api/solve` handler — keeps the AI key and prompt out of the browser bundle.
 - Answer normalisation is a pure helper (`src/lib/solve-answer.ts`) covered by `src/test/solve-answer.test.ts` — change both together.

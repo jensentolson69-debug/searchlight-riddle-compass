@@ -1,15 +1,33 @@
 import { describe, expect, it } from "vitest";
 import { offlineSammyAnswer } from "@/lib/offline-sammy";
 import { gameKnowledgeContext } from "@/lib/game-knowledge";
+import uploaded from "@/lib/research-uploaded.data.json";
 import {
   unambiguousResearchRules,
   appendResearchRules,
   completeResearchClue,
   researchKnowledgeContext,
   researchQueryTerms,
+  RESEARCH_KNOWLEDGE_VERSION,
 } from "@/lib/research-knowledge";
 
 describe("sourced developer and technical knowledge", () => {
+  it("retains every actual uploaded page and versions the added knowledge", () => {
+    expect(uploaded.pageCount).toBe(2267);
+    expect(new Set([...uploaded.records.map((row) => row.subject), ...uploaded.excludedPages.map((row) => row.title)]).size).toBe(2267);
+    expect(RESEARCH_KNOWLEDGE_VERSION).toContain(uploaded.version);
+  });
+  it("retrieves supplemental uploaded evidence within the existing prompt budget", () => {
+    const context = researchKnowledgeContext("Foxini Lanternini 11920 Sammy leaked");
+    expect(context).toContain("11920");
+    expect(context).toContain("user-upload:brainrot_wiki.txt#Foxini%20Lanternini");
+    expect(context.length).toBeLessThanOrEqual(4500);
+  });
+  it("keeps confirmed codes unchanged after importing wiki prose", () => {
+    expect(offlineSammyAnswer("my favorite brainrot")).toBe("MEOWL");
+    expect(offlineSammyAnswer("What brainrot has a rose in his mouth")).toBe("LOVELOVEBEAR");
+    expect(offlineSammyAnswer("What was the rarest brainrot from soccer board and how much does it make")).toBe("ESOKGOALA32.5M");
+  });
   it.each([
     ["where does Cerberus come from", "GREEKMYTHOLOGY"],
     ["what story does Headless Horseman come from", "THELEGENDOFSLEEPYHOLLOW"],
