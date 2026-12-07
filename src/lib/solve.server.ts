@@ -233,7 +233,13 @@ async function callAi(
             ...(withSearch ? { tools: [{ type: "google_search" }] } : {}),
             messages: [
               { role: "system", content: system },
-              { role: "user", content: riddle.slice(0, 1000) },
+              {
+                role: "user",
+                // Like typing "sab" after a Safari search: keeps Google on the Roblox game, not memes.
+                content: withSearch
+                  ? `${riddle.slice(0, 1000)}\n\nSearch query hint: ${riddle.slice(0, 200)} sab Steal a Brainrot Roblox`
+                  : riddle.slice(0, 1000),
+              },
             ],
             temperature: 0,
             // 50 (the original cap) returned empty content whenever Google Search ran: the model hit
