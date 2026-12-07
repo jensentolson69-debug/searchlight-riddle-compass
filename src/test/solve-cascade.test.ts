@@ -205,7 +205,7 @@ describe("solveRiddle lookup order", () => {
 
   it("sends the website AI's answer when the database doesn't know", async () => {
     stubFetch({ tracker: "Hacker (15×, reported)", database: "UNKNOWN" });
-    const r = await solveRiddle("what is the newest mutation");
+    const r = await solveRiddle("what is the spookiest mutation");
     expect(r.answer).toBe("HACKER");
     expect(r.source).toBe("tracker");
     expect(calls).not.toContain("google");
@@ -304,7 +304,7 @@ describe("solveRiddle lookup order", () => {
 
   it("does not trust the database when its two checks disagree, and uses the website AI instead", async () => {
     stubFetch({ tracker: "Hacker (15×, reported)", database: ["HACKER", "CYBER"] });
-    const r = await solveRiddle("what is the newest mutation");
+    const r = await solveRiddle("what is the spookiest mutation");
     expect(r.answer).toBe("HACKER");
     expect(r.source).toBe("tracker");
   });

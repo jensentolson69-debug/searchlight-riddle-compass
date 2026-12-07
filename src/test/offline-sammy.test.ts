@@ -71,6 +71,9 @@ describe("full offline Sammy dictionary", () => {
     expect(offlineSammyAnswer("what is the best thing from the christmas fuse")).toBe("KRAMPUS");
     expect(offlineSammyAnswer("What is the best brainrot in the fuse")).toBe("KRAMPUS");
     expect(offlineSammyAnswer("What is the best brainrot from the christmas fuse 2026 + my age")).toBe("KRAMPUS24");
+    expect(offlineSammyAnswer("What is the newest mutation and how much does it multiply and what is the best thing from the halloween fuse")).toBe("HACKER15HEADLESSHORSEMAN");
+    expect(offlineSammyAnswer("what is the newest mutation + how much does hacker multiply + what is the best thing from the halloween fuze")).toBe("HACKER15HEADLESSHORSEMAN");
+    expect(offlineSammyAnswer("What is the best brainrot from the witch fuse")).toBe("HEADLESSHORSEMAN");
     expect(offlineSammyAnswer("What is the best brainrot from the christmas fuse 2026 + unknown")).toBeNull();
   });
   it("includes ordered lists", () => {
