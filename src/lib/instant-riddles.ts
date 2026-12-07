@@ -49,6 +49,36 @@ export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly 
   { answer: "LASECRETCOMBINASION", riddles: ["what brainrot from a secret lucky block got nerfed last time"] },
   { answer: "KEYMANJUPITER", riddles: ["what brainrot come out and what event came out", "what brainrot came out and what event came out"] },
   { answer: "ESOKGOALA32.5M", riddles: ["what was the rarest brainrot from soccer board and how much does it make", "what is the rarest brainrot from soccer board and how much does it make", "what was the rarest brainrot from the soccer board and how much does it make"] },
+  {
+    answer: "KRAMPUS",
+    riddles: [
+      "what is the best brainrot from the christmas fuse",
+      "what is the best brainrot in the christmas fuse",
+      "what is the best brainrot from the christmas fuse 2026",
+      "what is the best brainrot in the christmas fuse 2026",
+      "what is the best brainrot from the christmas fuze",
+      "what is the best brainrot in the christmas fuze",
+      "what is the best brainrot from the christmas fuze 2026",
+      "what is the best brainrot in the christmas fuze 2026",
+      "what is the best thing from the christmas fuse",
+      "what is the best thing in the christmas fuse",
+      "what is the best thing from the christmas fuse 2026",
+      "what is the best thing in the christmas fuse 2026",
+      "what is the best thing from the christmas fuze",
+      "what is the best thing from the christmas fuze 2026",
+      "what is the best brainrot from the christmas fuse 2026?",
+      "what is the best thing from the christmas fuse 2026?",
+      // User rule: a riddle naming no machine defaults to the latest fuse (Christmas Fuse, Dec 2026).
+      "what is the best brainrot in the fuse",
+      "what is the best brainrot from the fuse",
+      "what is the best thing in the fuse",
+      "what is the best thing from the fuse",
+      "what is the best brainrot in the fuze",
+      "what is the best brainrot from the fuze",
+      "what is the best thing in the fuze",
+      "what is the best thing from the fuze",
+    ],
+  },
 ];
 
 // Deliberately ASCII-only so JavaScript and Lua produce the same exact keys.

@@ -114,6 +114,8 @@ SUMMER RESKIN FOR DRAGON CANNELLONI: DRAGONAQUANINI (USER-CONFIRMED)
 LIMITED QUANTITY ELEPHANT: SPYDERELEPHANT (USER-CONFIRMED)
 14 DAY STREAK ADVENT CALENDAR BRAINROT: COCOANDMALLO (USER-CONFIRMED)
 BEST BRAINROT FROM A SECRET LUCKY BLOCK: CELESTIALPEGASUS
+LATEST FUSE (DECEMBER 2026): CHRISTMASFUSE; BEST BRAINROT FROM THE CHRISTMAS FUSE 2026: KRAMPUS (USER-CONFIRMED)
+BEST BRAINROT IN "THE FUSE" WITH NO MACHINE NAMED: KRAMPUS (USER RULE: DEFAULT TO THE LATEST FUSE)
 BRAINROT THAT IS RED AND LOOKS SCARED: CHACHECHI
 BRAINROT THAT HAS A ROSE IN HIS MOUTH: LOVELOVEBEAR (USER-CONFIRMED; OVERRIDES COMMUNITY DESCRIPTIONS)
 BRAINROT REMOVED BECAUSE OF COPYRIGHT: TUNGTUNGTUNGSAHUR (USER-CONFIRMED)
@@ -142,7 +144,7 @@ ${EVIDENCE_RULES}
 4. Answer ONLY in UPPERCASE, no spaces; keep decimal points between digits in numeric amounts.
 5. Return ONLY the answer, nothing else.`;
 
-const CONFIRMED = `"best brainrot" = STRAWBERRYELEPHANT. "best mutation" = HACKER (not YINGYANG). Best brainrot from a Secret Lucky Block = CELESTIALPEGASUS. Brainrot that is red and looks scared = CHACHECHI. Brainrot that has a rose in his/its mouth = LOVELOVEBEAR (user-corrected; not LOVINROSE). Brainrot removed because of copyright = TUNGTUNGTUNGSAHUR (user-confirmed). Brainrot from a Secret Lucky Block that got nerfed last time = LASECRETCOMBINASION. What brainrot came out and what event came out = KEYMANJUPITER. Sammy's favourite/favorite brainrot = MEOWL (not STRAWBERRYELEPHANT). Sammy's favourite/favorite developer or dev = MYGAME43 (user-confirmed). Sammy's cat = NOVA. Sammy's age = 24. Sammy's username = SPYDERSAMMY. Sammy's favourite mutation = YINGYANG (spelled exactly YINGYANG).
+const CONFIRMED = `"best brainrot" = STRAWBERRYELEPHANT. "best mutation" = HACKER (not YINGYANG). Best brainrot from a Secret Lucky Block = CELESTIALPEGASUS. Brainrot that is red and looks scared = CHACHECHI. Brainrot that has a rose in his/its mouth = LOVELOVEBEAR (user-corrected; not LOVINROSE). Brainrot removed because of copyright = TUNGTUNGTUNGSAHUR (user-confirmed). Brainrot from a Secret Lucky Block that got nerfed last time = LASECRETCOMBINASION. What brainrot came out and what event came out = KEYMANJUPITER. Sammy's favourite/favorite brainrot = MEOWL (not STRAWBERRYELEPHANT). Sammy's favourite/favorite developer or dev = MYGAME43 (user-confirmed). Best brainrot from the Christmas Fuse 2026 = KRAMPUS (user-confirmed); a fuse riddle that names no machine defaults to the latest fuse, the Christmas Fuse, so its best brainrot is KRAMPUS. Sammy's cat = NOVA. Sammy's age = 24. Sammy's username = SPYDERSAMMY. Sammy's favourite mutation = YINGYANG (spelled exactly YINGYANG).
 User-confirmed riddle aliases (latest confirmation November 30, 2026; newest-release wording is dated, not a perpetual fact):
 ${CONFIRMED_RIDDLES}`;
 

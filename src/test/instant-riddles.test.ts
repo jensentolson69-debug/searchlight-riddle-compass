@@ -36,4 +36,14 @@ describe("exact user-confirmed instant answers", () => {
   it("brainrot and event", () => expect(instantRiddleAnswer("What brainrot come out and what event came out?")).toBe("KEYMANJUPITER"));
   it("never matches a known answer when another unanswered part is added", () => expect(instantRiddleAnswer("What is the best mutation + newest brainrot?")).toBeNull());
   it("does not fuzzy-match a changed event question", () => expect(instantRiddleAnswer("What brainrot came out and what event came out today?")).toBeNull());
+  it.each([
+    "What is the best brainrot from the christmas fuse 2026",
+    "what is the best thing from the christmas fuse",
+    "What is the best brainrot in the Christmas Fuze?",
+    "what is the best brainrot in the fuse",
+  ])("uses the confirmed Christmas Fuse answer KRAMPUS for %s", (riddle) =>
+    expect(instantRiddleAnswer(riddle)).toBe("KRAMPUS"),
+  );
+  it("keeps the unfused best brainrot answer unchanged", () =>
+    expect(instantRiddleAnswer("What is the best brainrot?")).toBe("STRAWBERRYELEPHANT"));
 });

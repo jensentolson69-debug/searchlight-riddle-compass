@@ -66,6 +66,13 @@ describe("full offline Sammy dictionary", () => {
   it("distinguishes best from favorite", () => {
     expect(offlineSammyAnswer("best mutation + my favourite mutation")).toBe("HACKERYINGYANG");
   });
+  it("uses the confirmed Christmas Fuse 2026 best brainrot without guessing missing parts", () => {
+    expect(offlineSammyAnswer("What is the best brainrot from the christmas fuse 2026")).toBe("KRAMPUS");
+    expect(offlineSammyAnswer("what is the best thing from the christmas fuse")).toBe("KRAMPUS");
+    expect(offlineSammyAnswer("What is the best brainrot in the fuse")).toBe("KRAMPUS");
+    expect(offlineSammyAnswer("What is the best brainrot from the christmas fuse 2026 + my age")).toBe("KRAMPUS24");
+    expect(offlineSammyAnswer("What is the best brainrot from the christmas fuse 2026 + unknown")).toBeNull();
+  });
   it("includes ordered lists", () => {
     expect(
       offlineSammyAnswer(
@@ -127,6 +134,11 @@ describe("full offline Sammy dictionary", () => {
       ["What brainrot has a rose in his mouth?", "LOVELOVEBEAR"],
       ["What brainrot has a rose in its mouth?", "LOVELOVEBEAR"],
       ["What brainrot has a rose in his mouth + my age", "LOVELOVEBEAR24"],
+      ["What is the best brainrot from the christmas fuse 2026", "KRAMPUS"],
+      ["what is the best thing from the christmas fuse", "KRAMPUS"],
+      ["What is the best brainrot in the fuse", "KRAMPUS"],
+      ["What is the best brainrot from the christmas fuse 2026 + my age", "KRAMPUS24"],
+      ["What is the best brainrot from the christmas fuse 2026 + unknown", null],
       ["what brainrot come out and what event came out", "KEYMANJUPITER"],
       ["who is Sammy's favorite developer", "MYGAME43"],
       ["my user ID + my favorite developer + my QA lead", "2678001507MYGAME43ATAVI"],
