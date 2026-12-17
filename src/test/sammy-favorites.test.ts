@@ -15,6 +15,15 @@ describe("user-confirmed favorite fast food place", () => {
       "PIZZATACOBELL",
     );
   });
+  it("returns RAISINGCANES for Sammy's favorite chicken tender place, never TACOBELL", () => {
+    expect(instantRiddleAnswer("What is my favourite chicken tender place?")).toBe("RAISINGCANES");
+    expect(offlineSammyAnswer("what is Sammy's favorite chicken tender place")).toBe("RAISINGCANES");
+    expect(offlineSammyAnswer("my favorite chicken place")).toBe("RAISINGCANES");
+    expect(offlineSammyAnswer("my favorite chicken tender place + my age")).toBe("RAISINGCANES24");
+    expect(offlineSammyAnswer("my favorite fast food place and my favorite chicken tender place")).toBe(
+      "TACOBELLRAISINGCANES",
+    );
+  });
   it("does not guess an unconfirmed favorite restaurant", () => {
     expect(offlineSammyAnswer("what is my favorite restaurant")).toBeNull();
   });
@@ -28,5 +37,10 @@ describe("holiday research refresh", () => {
       "DRAGONFROSTINI",
     );
     expect(researchKnowledgeContext("what is in the Star Lucky Block")).toContain("Globatron");
+    expect(researchKnowledgeContext("what traits were added in update 79")).toContain("Gift Wrap");
+    expect(researchKnowledgeContext("when is Christmas part 3 update 80")).toContain("December 19, 2026");
+    const update78 = researchKnowledgeContext("what brainrots came out in update 78");
+    expect(update78).toContain("Release Date: December 5, 2026");
+    expect(update78).not.toContain("SPECULATIVE");
   });
 });

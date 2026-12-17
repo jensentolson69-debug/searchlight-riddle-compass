@@ -71,7 +71,7 @@ const snapshot = {
   ], uploaded.records),
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:${deep.version}:${holiday.version}:${uploaded.version}:question-aliases-v6`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:${deep.version}:${holiday.version}:${uploaded.version}:question-aliases-v7`;
 
 function code(text: string): string {
   return text
@@ -270,12 +270,15 @@ const stop = new Set([
   "into",
 ]);
 function words(text: string): string[] {
+  const lower = text.toLowerCase();
   return [
-    ...new Set(
-      (text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
+    ...new Set([
+      ...(lower.match(/[a-z0-9]+/g) ?? [])
         .filter((word) => word.length > 2 && !stop.has(word))
         .map((word) => (word.length > 4 && word.endsWith("s") ? word.slice(0, -1) : word)),
-    ),
+      // "Update 79" is one retrieval term; bare short numbers stay ignored so counts and ages don't anchor.
+      ...[...lower.matchAll(/\bupd(?:ate)?\s*#?(\d{1,3})\b/g)].map((match) => `update${Number(match[1])}`),
+    ]),
   ];
 }
 /** Retrieval only: semantic expansion must never create guessed offline aliases. */
@@ -358,6 +361,8 @@ for (const [index, row] of rows.entries()) {
 export function researchKnowledgeContext(riddle: string): string {
   const query = researchQueryTerms(riddle);
   const requestedEntities = words(riddle).filter((word) => entityTerms.has(word));
+  // A named update number is the most specific anchor: its own page outranks long pages that merely mention updates.
+  const requestedUpdates = query.filter((term) => /^update\d+$/.test(term));
   const candidates = new Set(query.flatMap((term) => [...(termRows.get(term) ?? [])]));
   const matches = [...candidates]
     .flatMap((index) => {
@@ -375,7 +380,12 @@ export function researchKnowledgeContext(riddle: string): string {
         {
           row,
           index,
-          score: entityMatches * 12 + subjectMatches * 2 + headingMatches * 4 + specificMatches * 3,
+          score:
+            entityMatches * 12 +
+            subjectMatches * 2 +
+            headingMatches * 4 +
+            specificMatches * 3 +
+            (requestedUpdates.some((term) => row.subjectTerms.has(term)) ? 40 : 0),
           subjectMatches,
           specificMatches,
           headingMatches,

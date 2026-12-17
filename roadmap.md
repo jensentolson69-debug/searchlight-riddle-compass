@@ -1,5 +1,6 @@
 # Riddle speed and AA updates
 
+- [x] Add Sammy's favorite chicken tender place (RAISINGCANES, user-confirmed; fast food stays TACOBELL) and a same-day refresh of 52 newest/missing wiki pages incl. Update 79 and 80.
 - [x] Add Sammy's favorite fast food place (TACOBELL, user-confirmed) and the December 17 holiday research refresh (723 sections from 247 pages).
 
 - [x] Import all 2,267 actual page blocks in the uploaded wiki (header claims 2,329): add 2,639 sections from 990 articles, retain 1,277 excluded pages separately, and preserve all existing answers/knowledge. All 336 tests pass; both solve URLs preserve LOVELOVEBEAR, and the live website answers the Foxini lantern question with 6. Publish required for the live app; Roblox behavior remains untested.
