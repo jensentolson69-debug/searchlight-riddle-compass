@@ -25,6 +25,8 @@ vi.mock("@lovable.dev/ai-gateway", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@lovable.dev/ai-gateway")>();
   return {
     ...actual,
+    // The Claude checker stays undecided here; src/test/solve-claude.test.ts covers its vote.
+    generateMessage: vi.fn(async () => ({ content: [{ type: "text", text: "UNKNOWN" }] })),
     generateChatCompletion: vi.fn(async (payload) => {
       const response = await fetch("https://test.invalid/ai", {
         method: "POST",

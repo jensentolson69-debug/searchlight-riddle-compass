@@ -7,6 +7,8 @@
 //     it wins even when the website AI disagrees. Website-AI sentences and Google are also read twice.
 //   - Otherwise the website AI's answer is used (short replies need no extra AI call).
 //   - Only if both fail, ask Gemini with live Google Search.
+//   - Claude Sonnet reads the same evidence as a third checker in the database and search stages; an
+//     answer is sent as soon as any two checkers agree, so a slow or unsure checker never delays it.
 import { cleanAnswer } from "./solve-answer";
 import { loadAaNotesText } from "./aa-notes.server";
 import { askTracker } from "./tracker.server";
@@ -18,7 +20,7 @@ import { MANUAL_FACTS_VERSION, raceConfirmed } from "./riddle-cache";
 import { offlineSammyAnswer } from "./offline-sammy";
 import { createSolveCoalescer } from "./solve-inflight";
 import { GAME_KNOWLEDGE_VERSION, gameKnowledgeContext } from "./game-knowledge";
-import { GatewayError, generateChatCompletion } from "@lovable.dev/ai-gateway";
+import { GatewayError, generateChatCompletion, generateMessage } from "@lovable.dev/ai-gateway";
 import { SOLVE_BUDGETS, withinSolveBudget } from "./solve-budget";
 import { INSTANT_RIDDLES } from "./instant-riddles";
 import { loadRiddleReview } from "./riddle-reviews.server";
@@ -151,7 +153,7 @@ User-confirmed riddle aliases (latest confirmation November 30, 2026; newest-rel
 ${CONFIRMED_RIDDLES}`;
 
 /** Database check: confirmed overrides + live Admin Abuse notes + user's list + tracker Database. */
-function buildDatabasePrompt(
+export function buildDatabasePrompt(
   aaNotes: string,
   trackerDatabase = TRACKER_DATABASE,
   riddle = "",
@@ -208,6 +210,9 @@ const MODEL = "google/gemini-3.1-flash-lite";
 // Second, independent checker (the user asked for every answer to be checked twice). Both run in
 // parallel, so checking twice costs no extra time.
 const CHECK_MODEL = "google/gemini-3-flash-preview";
+// Third checker. Low effort keeps Sonnet near 1–2 s on the database prompt (measured Dec 17, 2026);
+// Opus and default-effort Sonnet took 2–3.5 s, Haiku was fast but wrote prose instead of codes.
+const CLAUDE_MODEL = "anthropic/claude-sonnet-5-5";
 
 export type SolveSource = "database" | "tracker" | "google" | "cache";
 export type SolveResult = {
@@ -219,6 +224,68 @@ export type SolveResult = {
 };
 
 type AiResult = { code: string | null; error: SolveResult | null };
+
+function aiFailure(error: unknown, signal: AbortSignal): AiResult {
+  if (signal.aborted) return { code: null, error: null };
+  const status = error instanceof GatewayError ? error.httpStatus : undefined;
+  if (status === 402)
+    return { code: null, error: { answer: null, error: "Out of AI credits", status: 402 } };
+  if (status === 429) return { code: null, error: { answer: null, error: "Rate limited", status: 429 } };
+  if (status === 403)
+    return { code: null, error: { answer: null, error: "AI access denied", status: 403 } };
+  console.error("AI solve failed", error instanceof GatewayError ? error.code : "unexpected");
+  return { code: null, error: { answer: null, error: "AI request failed", status: 500 } };
+}
+
+/** Claude sometimes explains itself; only a short final line is a code, anything else is no answer. */
+export function claudeCode(text: string): string | null {
+  const last = text.trim().split("\n").pop()?.trim() ?? "";
+  if (!last || last.length > 60 || last.split(/\s+/).length > 6) return null;
+  return cleanAnswer(last);
+}
+
+async function callClaude(
+  system: string,
+  riddle: string,
+  withSearch: boolean,
+  signal: AbortSignal | undefined,
+  budget: number,
+): Promise<AiResult> {
+  return withinSolveBudget(
+    async (requestSignal): Promise<AiResult> => {
+      try {
+        const reply = await generateMessage(
+          {
+            model: CLAUDE_MODEL,
+            system,
+            output_config: { effort: "low" },
+            ...(withSearch
+              ? { tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 2 }] }
+              : {}),
+            messages: [
+              {
+                role: "user",
+                content: withSearch
+                  ? `${riddle.slice(0, 1000)}\n\nSearch for: ${riddle.slice(0, 200)} sab Steal a Brainrot Roblox`
+                  : riddle.slice(0, 1000),
+              },
+            ],
+            // Searching and brief reasoning spend output tokens before the code is written.
+            max_tokens: withSearch ? 2048 : 1024,
+          },
+          { signal: requestSignal, maxRetries: 0 },
+        );
+        const text = reply.content.flatMap((block) => (block.type === "text" ? [block.text] : []));
+        return { code: claudeCode(text.join("\n")), error: null };
+      } catch (error) {
+        return aiFailure(error, requestSignal);
+      }
+    },
+    budget,
+    { code: null, error: null },
+    signal,
+  );
+}
 
 async function callAi(
   system: string,
@@ -254,16 +321,7 @@ async function callAi(
         );
         return { code: cleanAnswer(reply.choices?.[0]?.message?.content), error: null };
       } catch (error) {
-        if (requestSignal.aborted) return { code: null, error: null };
-        const status = error instanceof GatewayError ? error.httpStatus : undefined;
-        if (status === 402)
-          return { code: null, error: { answer: null, error: "Out of AI credits", status: 402 } };
-        if (status === 429)
-          return { code: null, error: { answer: null, error: "Rate limited", status: 429 } };
-        if (status === 403)
-          return { code: null, error: { answer: null, error: "AI access denied", status: 403 } };
-        console.error("AI solve failed", error instanceof GatewayError ? error.code : "unexpected");
-        return { code: null, error: { answer: null, error: "AI request failed", status: 500 } };
+        return aiFailure(error, requestSignal);
       }
     },
     budget,
@@ -274,25 +332,49 @@ async function callAi(
 
 type Checked = { code: string | null; candidates: string[]; error: SolveResult | null };
 
-/** Ask two models at once; `code` is set only when both give the same real answer. */
+/**
+ * Ask the checkers at once; `code` is set as soon as two of them give the same real answer, and the
+ * rest are cancelled. One checker alone is never enough.
+ */
 async function checkTwice(
   system: string,
   riddle: string,
   withSearch: boolean,
   signal?: AbortSignal,
   budget: number = SOLVE_BUDGETS.database,
+  withClaude = false,
 ): Promise<Checked> {
-  const [a, b] = await Promise.all([
-    callAi(system, riddle, withSearch, MODEL, signal, budget),
-    callAi(system, riddle, withSearch, CHECK_MODEL, signal, budget),
-  ]);
-  const candidates = [a.code, b.code].filter((c): c is string => !isUnknown(c));
-  const agreed =
-    candidates.length === 2 && candidates[0] === candidates[1] ? (candidates[0] ?? null) : null;
-  // Stop only when BOTH checks hit credits/rate limits; one failed check just means "not confirmed".
-  const hardError =
-    a.error && b.error ? ([a.error, b.error].find((e) => e.status !== 500) ?? null) : null;
-  return { code: agreed, candidates, error: hardError };
+  const stage = new AbortController();
+  const stop = () => stage.abort();
+  if (signal?.aborted) stop();
+  signal?.addEventListener("abort", stop, { once: true });
+  const checks = [
+    callAi(system, riddle, withSearch, MODEL, stage.signal, budget),
+    callAi(system, riddle, withSearch, CHECK_MODEL, stage.signal, budget),
+    ...(withClaude ? [callClaude(system, riddle, withSearch, stage.signal, budget)] : []),
+  ];
+  try {
+    return await new Promise<Checked>((resolve) => {
+      const done: AiResult[] = [];
+      for (const check of checks) {
+        void check.then((result) => {
+          done.push(result);
+          const codes = done.map((r) => r.code).filter((c): c is string => !isUnknown(c));
+          const agreed = codes.find((c, i) => codes.indexOf(c) !== i) ?? null;
+          if (agreed) return resolve({ code: agreed, candidates: [...new Set(codes)], error: null });
+          if (done.length < checks.length) return;
+          // Stop only when EVERY check hit credits/rate limits; a failed check just means "not confirmed".
+          const errors = done.flatMap((r) => (r.error ? [r.error] : []));
+          const hardError =
+            errors.length === done.length ? (errors.find((e) => e.status !== 500) ?? null) : null;
+          resolve({ code: null, candidates: [...new Set(codes)], error: hardError });
+        });
+      }
+    });
+  } finally {
+    signal?.removeEventListener("abort", stop);
+    stop();
+  }
 }
 
 const coalesceSolve = createSolveCoalescer<SolveResult>();
@@ -401,6 +483,8 @@ async function solveFresh(
     riddle,
     false,
     signal,
+    SOLVE_BUDGETS.database,
+    true,
   );
   if (fromDb.error) return fromDb.error;
 
@@ -431,13 +515,14 @@ async function solveFresh(
       return ok(trackerCode, "tracker", { trackerReply, db: fromDb.candidates });
   }
 
-  // Neither knows: Google Search, also checked twice.
+  // Neither knows: live web search (Gemini with Google, Claude with its own search); two must agree.
   const fromGoogle = await checkTwice(
     `${buildGooglePrompt(aaNotes)}\n${gameKnowledgeContext(riddle)}`,
     riddle,
     true,
     signal,
     SOLVE_BUDGETS.google,
+    true,
   );
   if (fromGoogle.error) return fromGoogle.error;
   const known = [...fromDb.candidates];
