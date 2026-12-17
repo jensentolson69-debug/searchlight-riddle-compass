@@ -62,3 +62,6 @@
 - [x] Automatically refresh tracker information hourly and preserve Sammy chat capture while AI is on.
 - [x] Test repeated solves, confirmation, sync, and existing compatibility responses (41 tests; page NOVA → confirmation → cache; Lua syntax).
 - [ ] Live activation: publish the changed app and use the updated script; actual Roblox redemption confirmation cannot be tested here.
+
+- [x] Add dated machine reward facts: best brainrot per fuse (Haunted, Divine, Summer, Santa's, 2026 Fuse Machine) and RNG Machine as local answers; wheel prizes and gears as online context; verified 419 tests.
+- [ ] Wheel "best thing" instant answer: waiting on the user's accepted answer (Hacker Hammer, Hacker Slap or Secret Lucky Block).
