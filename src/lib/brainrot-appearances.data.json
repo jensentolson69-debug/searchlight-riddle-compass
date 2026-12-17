@@ -1019,7 +1019,10 @@
       "name": "Cerberus",
       "source": "https://stealabrainrot.wiki/wiki/cerberus/",
       "description": "Cerberus is the guard dog of Hades’ Underworld. It is a giant crimson three-headed dog that wear spike collar and spike armband.",
-      "clues": []
+      "clues": [
+        "a crimson three-headed dog with a spiked collar",
+        "a giant crimson three-headed dog with spiked armbands"
+      ]
     },
     {
       "name": "Hydra Serpent",
@@ -1031,7 +1034,10 @@
       "name": "Dragon Cannelloni",
       "source": "https://stealabrainrot.wiki/wiki/dragon-cannelloni/",
       "description": "Dragon Cannelloni is a dragon which is made out of pasta, Dragon Cannelloni also has hollowed part in the joints, which is filled with a red color, presumably Sauce, it has bits of orange on its wings and the side of its body, which is probably Cheese sauce, Dragon Cannelloni also has brown horns and claws, It also has white eyes with black pupils, It also has a fiery aura coming out of its wings and Mouth, Dragon Cannelloni also has a yellow-orange type color, it also breathes fire",
-      "clues": []
+      "clues": [
+        "a pasta dragon with wings that breathes fire",
+        "a pasta dragon with brown horns and claws and a fiery aura"
+      ]
     },
     {
       "name": "Los Matteos",
@@ -2181,19 +2187,28 @@
       "name": "Hydra Dragon Cannelloni",
       "source": "https://stealabrainrot.wiki/wiki/hydra-dragon-cannelloni/",
       "description": "Hydra Dragon Canneloni is depicted as a three-headed Dragon Cannelloni just like Cerberus . The middle head part has green eyes and having same expression as Dragon Cannelloni, the left head has red eyes and is angry, and the right head has blue eyes and is sad. They breathes fire that is colored after their respective eye color.",
-      "clues": []
+      "clues": [
+        "a three-headed dragon with green red and blue eyes",
+        "a three-headed dragon breathing fire matching its eye colors"
+      ]
     },
     {
       "name": "Dragon Skeletonini",
       "source": "https://stealabrainrot.wiki/wiki/dragon-skeletonini/",
       "description": "Dragon Skeletonini looks like a reskin of Dragon Cannelloni but instead of the cannelloni, it is just plain bones.",
-      "clues": []
+      "clues": [
+        "a dragon made of bones",
+        "a skeletal reskin of Dragon Cannelloni"
+      ]
     },
     {
       "name": "Dragon Gingerini",
       "source": "https://stealabrainrot.wiki/wiki/dragon-gingerini/",
       "description": "Dragon Gingerini is a dragon made of gingerbread. It has White icing on the torso, Arms, legs, wings, the Side of it and the feet, Dragon Gingerini's torso has a yellow, green, blue, cyan, green, yellow and purple candy running down its torso, while the neck has, purple, yellow, green and blue candy running down both sides of the neck, The pasta leg holes are filled in with purple and yellow, it's Eyes are blue candy and it's horns and Claws are candy canes, it is similar to Dragon Cannelloni",
-      "clues": []
+      "clues": [
+        "a gingerbread dragon with candy cane horns and claws",
+        "a dragon made of gingerbread with white icing and blue candy eyes"
+      ]
     },
     {
       "name": "Plant Bros",
@@ -2211,7 +2226,10 @@
       "name": "Phoenix",
       "source": "https://stealabrainrot.wiki/wiki/phoenix/",
       "description": "Phoenix is a magnificent, blocky avian pet dominated by a vibrant red and orange color palette that mimics roaring flames. It features an aggressive expression with sharp, angled white eyes, a pronounced yellow beak, and a spiked fiery crest rising from its head. Its massive wings spread wide, trailing pixelated fire particles, while its lower body ends in sturdy talons matching its fiery beak.",
-      "clues": []
+      "clues": [
+        "a red and orange bird with a yellow beak and fiery wings",
+        "a red and orange bird with a spiked fiery crest and white eyes"
+      ]
     },
     {
       "name": "Skibidi Toilet",
@@ -2317,7 +2335,10 @@
       "name": "Dragon Frostini",
       "source": "https://stealabrainrot.wiki/wiki/dragon-frostini/",
       "description": "Dragon Frostini is a cyan dragon akin to the color of most 2D-colored ice. It wears Santa's hat, Santa's outfit, and Santa's shoes. It wears Christmas lights as a necklace and has candy cane claws and horns. It also has peppermints on its joints, and holds a candy cane.",
-      "clues": []
+      "clues": [
+        "a cyan dragon wearing a Santa outfit with candy cane claws",
+        "a cyan dragon with Christmas lights and peppermint joints"
+      ]
     },
     {
       "name": "Coffin Tung Tung Tung Sahur",
@@ -2394,5 +2415,5 @@
       ]
     }
   ],
-  "version": "appearances-f25faf727b6b2e32"
+  "version": "appearances-12e6f705a4b3787d"
 }

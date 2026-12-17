@@ -57,6 +57,14 @@ print("DELIVERY_VERIFIED")`;
 }
 
 describe("Roblox checked answer delivery", () => {
+  it("answers confirmed fire-spitting and complete appearance clues without HTTP", () => {
+    runLua(`
+assert(G.solveRiddle("what a flying brainrot that spits fire") == "DRAGONCANNELLONI")
+assert(G.solveRiddle("what brainrot is a dragon made of bones") == "DRAGONSKELETONINI")
+assert(G.solveRiddle("what a flying brainrot that spits fire + my age") == "DRAGONCANNELLONI24")
+assert(calls == 0 and gets == 0)
+`);
+  });
   it("loads approved website answers locally, retaining decimals without a solve request", () => {
     runLua(`
 reply = {lookup={{riddle="What did Sammy announce today?",answer="BIRDBROS77.5M"}}}

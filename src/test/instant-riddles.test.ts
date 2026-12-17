@@ -3,6 +3,12 @@ import { instantRiddleAnswer } from "@/lib/instant-riddles";
 
 describe("exact user-confirmed instant answers", () => {
   it.each([
+    "what a flying brainrot that spits fire",
+    "What is the flying brainrot that spits fire?",
+    "what brainrot flies and breathes fire",
+  ])("uses the confirmed flying fire-spitting answer for %s", (riddle) =>
+    expect(instantRiddleAnswer(riddle)).toBe("DRAGONCANNELLONI"));
+  it.each([
     "what is the name of the brainot you get for the 14 day streak from th e advent calendar? and what day of the month is christmas (number) ?",
     "What is the name of the brainrot you get for the 14 day streak from the advent calendar? And what day of the month is Christmas (number)?",
   ])("returns COCOANDMALLO25 for the Advent Calendar + Christmas riddle: %s", (riddle) =>

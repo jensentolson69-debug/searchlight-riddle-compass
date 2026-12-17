@@ -1,5 +1,7 @@
 # Riddle speed and AA updates
 
+- [x] Add confirmed flying/fire-spitting DRAGONCANNELLONI lookup and 14 complete sourced appearance clues; 400 tests pass, generated Lua answers without HTTP, and both solve links plus served script verified. Actual Roblox redemption remains untested; publish and reload required.
+
 - [x] Add Sammy's favorite chicken tender place (CANES, user-confirmed; fast food stays TACOBELL) and a same-day refresh of 52 newest/missing wiki pages incl. Update 79 and 80.
 - [x] Add Sammy's favorite fast food place (TACOBELL, user-confirmed) and the December 17 holiday research refresh (723 sections from 247 pages).
 

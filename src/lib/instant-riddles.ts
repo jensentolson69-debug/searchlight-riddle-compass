@@ -1,6 +1,21 @@
 /** Only user-confirmed answers belong here. Unknown wording must use the full solver. */
 export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly string[] }> = [
   {
+    answer: "DRAGONCANNELLONI",
+    riddles: [
+      "what a flying brainrot that spits fire",
+      "what is a flying brainrot that spits fire",
+      "what is the flying brainrot that spits fire",
+      "what brainrot flies and spits fire",
+      "which brainrot flies and spits fire",
+      "flying brainrot that spits fire",
+      "what is a flying brainrot that breathes fire",
+      "what is the flying brainrot that breathes fire",
+      "what brainrot flies and breathes fire",
+      "flying brainrot that breathes fire",
+    ],
+  },
+  {
     answer: "COCOANDMALLO25",
     riddles: [
       "what is the name of the brainrot you get for the 14 day streak from the advent calendar? and what day of the month is christmas (number) ?",
