@@ -16,21 +16,28 @@ export const SAMMY_FACTS: ReadonlyArray<readonly [string, string]> = [
   ["favorite fast food place", "TACOBELL"],
   ["favorite fast food restaurant", "TACOBELL"],
   ["favorite fast food chain", "TACOBELL"],
-  ["favorite chicken tender place", "RAISINGCANES"],
-  ["favorite chicken tenders place", "RAISINGCANES"],
-  ["favorite chicken tender restaurant", "RAISINGCANES"],
-  ["favorite chicken tender spot", "RAISINGCANES"],
-  ["favorite chicken tenders", "RAISINGCANES"],
-  ["favorite chicken tender", "RAISINGCANES"],
-  ["favorite place for chicken tenders", "RAISINGCANES"],
-  ["favorite place to get chicken tenders", "RAISINGCANES"],
-  ["favorite chicken finger place", "RAISINGCANES"],
-  ["favorite chicken fingers place", "RAISINGCANES"],
-  ["favorite chicken place", "RAISINGCANES"],
-  ["favorite chicken food place", "RAISINGCANES"],
-  ["favorite chicken restaurant", "RAISINGCANES"],
-  ["favorite chicken tender fast food place", "RAISINGCANES"],
-  ["favorite chicken tender chain", "RAISINGCANES"],
+  ["favorite chicken tender place", "CANES"],
+  ["favorite chicken tenders place", "CANES"],
+  ["favorite chicken tender restaurant", "CANES"],
+  ["favorite chicken tender spot", "CANES"],
+  ["favorite chicken tenders", "CANES"],
+  ["favorite chicken tender", "CANES"],
+  ["favorite place for chicken tenders", "CANES"],
+  ["favorite place to get chicken tenders", "CANES"],
+  ["favorite chicken finger place", "CANES"],
+  ["favorite chicken fingers place", "CANES"],
+  ["favorite chicken place", "CANES"],
+  ["favorite chicken food place", "CANES"],
+  ["favorite chicken restaurant", "CANES"],
+  ["favorite chicken tender fast food place", "CANES"],
+  ["favorite chicken tender chain", "CANES"],
+  ["favorite chicken tender fast food", "CANES"],
+  ["favorite chicken tender fast food restaurant", "CANES"],
+  ["favorite chicken tender fast food chain", "CANES"],
+  ["favorite chicken fast food place", "CANES"],
+  ["favorite chicken fast food", "CANES"],
+  ["favorite chicken tenders fast food", "CANES"],
+  ["favorite chicken tenders fast food place", "CANES"],
   ["favorite artist", "DRAKE"],
   ["world cup winner", "SPAIN"],
   ["best friend", "STEAK"],
@@ -137,7 +144,11 @@ export function offlineRules(): Array<{ answer: string; riddles: string[] }> {
   const rules = INSTANT_RIDDLES.map(({ answer, riddles }) => ({ answer, riddles: [...riddles] }));
   const add = (field: string, answer: string) => {
     const riddles: string[] = [];
-    for (const spelling of new Set([field, field.replace(/favorite/g, "favourite")])) {
+    for (const spelling of new Set([
+      field,
+      field.replace(/favorite/g, "favourite"),
+      field.replace(/favorite/g, "fav"),
+    ])) {
       for (const owner of ["", "my ", "the ", "Sammy's "]) {
         for (const prefix of ["", "what ", "what is ", "what's ", "who is "]) {
           riddles.push(`${prefix}${owner}${spelling}`);

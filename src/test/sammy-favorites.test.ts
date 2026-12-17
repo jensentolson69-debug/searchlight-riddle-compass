@@ -15,13 +15,16 @@ describe("user-confirmed favorite fast food place", () => {
       "PIZZATACOBELL",
     );
   });
-  it("returns RAISINGCANES for Sammy's favorite chicken tender place, never TACOBELL", () => {
-    expect(instantRiddleAnswer("What is my favourite chicken tender place?")).toBe("RAISINGCANES");
-    expect(offlineSammyAnswer("what is Sammy's favorite chicken tender place")).toBe("RAISINGCANES");
-    expect(offlineSammyAnswer("my favorite chicken place")).toBe("RAISINGCANES");
-    expect(offlineSammyAnswer("my favorite chicken tender place + my age")).toBe("RAISINGCANES24");
+  it("returns CANES for Sammy's favorite chicken tender place, never TACOBELL", () => {
+    expect(instantRiddleAnswer("What is my favourite chicken tender place?")).toBe("CANES");
+    expect(offlineSammyAnswer("what is Sammy's favorite chicken tender place")).toBe("CANES");
+    expect(offlineSammyAnswer("my favorite chicken place")).toBe("CANES");
+    expect(instantRiddleAnswer("what is my fav chicken tender fast food")).toBe("CANES");
+    expect(offlineSammyAnswer("what is my fav chicken tender fast food")).toBe("CANES");
+    expect(offlineSammyAnswer("my fav chicken tender place and my fav fast food place")).toBe("CANESTACOBELL");
+    expect(offlineSammyAnswer("my favorite chicken tender place + my age")).toBe("CANES24");
     expect(offlineSammyAnswer("my favorite fast food place and my favorite chicken tender place")).toBe(
-      "TACOBELLRAISINGCANES",
+      "TACOBELLCANES",
     );
   });
   it("does not guess an unconfirmed favorite restaurant", () => {
