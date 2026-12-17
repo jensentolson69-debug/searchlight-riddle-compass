@@ -64,4 +64,4 @@
 - [ ] Live activation: publish the changed app and use the updated script; actual Roblox redemption confirmation cannot be tested here.
 
 - [x] Add dated machine reward facts: best brainrot per fuse (Haunted, Divine, Summer, Santa's, 2026 Fuse Machine) and RNG Machine as local answers; wheel prizes and gears as online context; verified 419 tests.
-- [ ] Wheel "best thing" instant answer: waiting on the user's accepted answer (Hacker Hammer, Hacker Slap or Secret Lucky Block).
+- [x] Wheel "best thing" instant answer: user-confirmed HACKERHAMMER for the wheel / Hacker Wheel; older wheels stay on the checked lookup.

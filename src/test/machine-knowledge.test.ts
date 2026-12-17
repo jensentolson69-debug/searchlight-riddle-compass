@@ -29,9 +29,15 @@ describe("best rewards from fuses and the RNG machine", () => {
     expect(offlineSammyAnswer("what is the best brainrot from the haunted fuse + what is the best brainrot from the divine fuse")).toBe("PHOENIXGRIFFIN");
   });
 
-  it("does not guess a wheel prize or an unnamed-year fuse machine", () => {
-    expect(offlineSammyAnswer("what is the best thing from the wheel")).toBeNull();
-    expect(offlineSammyAnswer("what is the best thing from the hacker wheel")).toBeNull();
+  it("uses the user-confirmed HACKERHAMMER for the wheel", () => {
+    expect(offlineSammyAnswer("what is the best thing from the wheel")).toBe("HACKERHAMMER");
+    expect(offlineSammyAnswer("What is the best thing you get from the hacker wheel")).toBe("HACKERHAMMER");
+    expect(offlineSammyAnswer("what is my age + what is the best thing from the wheel")).toBe("24HACKERHAMMER");
+    expect(offlineSammyAnswer("Hacker gear")).toBe("HACKERSLAP");
+  });
+
+  it("does not guess an older wheel prize or an unnamed-year fuse machine", () => {
+    expect(offlineSammyAnswer("what is the best thing from the cursed wheel")).toBeNull();
     expect(offlineSammyAnswer("what is the best brainrot from the fuse machine")).toBeNull();
   });
 
