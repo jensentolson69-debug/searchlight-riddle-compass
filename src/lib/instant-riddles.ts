@@ -33,6 +33,7 @@ export const INSTANT_RIDDLES: ReadonlyArray<{ answer: string; riddles: readonly 
   { answer: "STEALABRAINROT", riddles: ["what does SAB stand for", "what does SAB mean", "what is SAB short for"] },
   { answer: "SPYDERELEPHANT", riddles: ["what was the limited quantity elephant", "what is the limited quantity elephant"] },
   { answer: "DRAGONAQUANINI", riddles: ["what was the summer reskin for dragon cannelloni", "what is the summer reskin for dragon cannelloni"] },
+  { answer: "TACOBELL", riddles: ["what is my favorite fast food place", "what is my favourite fast food place", "what is Sammy's favorite fast food place", "what is Sammy's favourite fast food place", "where is my favorite fast food place", "where is my favourite fast food place", "what is my favorite fast food", "what is my favourite fast food", "what is my favorite place to eat fast food", "what is my favourite place to eat fast food", "what fast food place do I like the most", "what is my favorite fast food restaurant", "what is my favourite fast food restaurant"] },
   { answer: "NOVA", riddles: ["what is my cat name", "what my cat name", "what is my cat's name", "what is Sammy's cat name"] },
   { answer: "24", riddles: ["what is my age", "what my age", "how old is Sammy"] },
   { answer: "SPYDERSAMMY", riddles: ["what is my username", "what my username"] },

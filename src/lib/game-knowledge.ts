@@ -104,7 +104,13 @@ export function gameKnowledgeContext(riddle: string): string {
         source: snapshot.catalogSource,
       })),
     ...snapshot.facts
-      .filter((fact) => fact.offline || !RESEARCH_REFRESHED_SOURCES.has(fact.source))
+      // Dispute warnings outlive a source refresh so a newer page cannot silently settle them.
+      .filter(
+        (fact) =>
+          fact.offline ||
+          fact.value.startsWith("DISPUTED") ||
+          !RESEARCH_REFRESHED_SOURCES.has(fact.source),
+      )
       .map((fact) => ({
         subject: fact.subject,
         detail: `${fact.subject} — ${fact.field}: ${fact.value}`,

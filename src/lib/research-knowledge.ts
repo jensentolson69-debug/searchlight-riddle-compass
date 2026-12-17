@@ -4,6 +4,7 @@ import relationships from "./research-relationships.data.json";
 import december from "./research-december.data.json";
 import speed from "./research-speed.data.json";
 import deep from "./research-deep.data.json";
+import holiday from "./research-holiday.data.json";
 import uploaded from "./research-uploaded.data.json";
 import { appendUploadedWikiRecords } from "./uploaded-wiki";
 
@@ -13,13 +14,16 @@ export const RESEARCH_REFRESHED_SOURCES = new Set<string>([
   ...december.refreshedSources,
   ...speed.refreshedSources,
   ...deep.refreshedSources,
+  ...holiday.refreshedSources,
 ]);
 const relationshipSources = new Set<string>(relationships.refreshedSources);
 const decemberSources = new Set<string>(december.refreshedSources);
 const speedSources = new Set<string>(speed.refreshedSources);
 const deepSources = new Set<string>(deep.refreshedSources);
+const holidaySources = new Set<string>(holiday.refreshedSources);
+const notNewer = (source: string) => !holidaySources.has(source);
 const snapshot = {
-  checkedAt: deep.checkedAt,
+  checkedAt: holiday.checkedAt,
   limitations: [
     ...new Set([
       ...original.limitations,
@@ -28,6 +32,7 @@ const snapshot = {
       ...december.limitations,
       ...speed.limitations,
       ...deep.limitations,
+      ...holiday.limitations,
       ...uploaded.limitations,
     ]),
   ],
@@ -38,6 +43,7 @@ const snapshot = {
     ...december.facts,
     ...speed.facts,
     ...deep.facts,
+    ...holiday.facts,
   ],
   records: appendUploadedWikiRecords([
     ...original.records.filter((row) => !RESEARCH_REFRESHED_SOURCES.has(row.source)),
@@ -46,18 +52,26 @@ const snapshot = {
         !relationshipSources.has(row.source) &&
         !decemberSources.has(row.source) &&
         !speedSources.has(row.source) &&
-        !deepSources.has(row.source),
+        !deepSources.has(row.source) &&
+        notNewer(row.source),
     ),
     ...relationships.records.filter(
-      (row) => !decemberSources.has(row.source) && !speedSources.has(row.source) && !deepSources.has(row.source),
+      (row) =>
+        !decemberSources.has(row.source) &&
+        !speedSources.has(row.source) &&
+        !deepSources.has(row.source) &&
+        notNewer(row.source),
     ),
-    ...december.records.filter((row) => !speedSources.has(row.source) && !deepSources.has(row.source)),
-    ...speed.records.filter((row) => !deepSources.has(row.source)),
-    ...deep.records,
+    ...december.records.filter(
+      (row) => !speedSources.has(row.source) && !deepSources.has(row.source) && notNewer(row.source),
+    ),
+    ...speed.records.filter((row) => !deepSources.has(row.source) && notNewer(row.source)),
+    ...deep.records.filter((row) => notNewer(row.source)),
+    ...holiday.records,
   ], uploaded.records),
   appearanceClues: original.appearanceClues,
 };
-export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:${deep.version}:${uploaded.version}:question-aliases-v6`;
+export const RESEARCH_KNOWLEDGE_VERSION = `${original.version}:${expansion.version}:${relationships.version}:${december.version}:${speed.version}:${deep.version}:${holiday.version}:${uploaded.version}:question-aliases-v6`;
 
 function code(text: string): string {
   return text

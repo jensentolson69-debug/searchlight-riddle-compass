@@ -1,5 +1,7 @@
 # Riddle speed and AA updates
 
+- [x] Add Sammy's favorite fast food place (TACOBELL, user-confirmed) and the December 17 holiday research refresh (723 sections from 247 pages).
+
 - [x] Import all 2,267 actual page blocks in the uploaded wiki (header claims 2,329): add 2,639 sections from 990 articles, retain 1,277 excluded pages separately, and preserve all existing answers/knowledge. All 336 tests pass; both solve URLs preserve LOVELOVEBEAR, and the live website answers the Foxini lantern question with 6. Publish required for the live app; Roblox behavior remains untested.
 
 - [x] Expand sourced Sammy/game knowledge with 519 detailed sections from 91 retained pages and six scalar facts; retain existing canonical answers, detailed source replacement and bounded context. Verify instant lookup, script delivery and live solve responses.
