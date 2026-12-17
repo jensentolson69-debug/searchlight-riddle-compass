@@ -165,10 +165,11 @@ describe("solveRiddle lookup order", () => {
     expect(calls).toHaveLength(0);
   });
 
-  it("uses the database when the website AI says something different", async () => {
-    stubFetch({ tracker: "Red.", database: "BLUE" });
+  it("uses the user-corrected favorite color without accepting stale BLUE evidence", async () => {
+    stubFetch({ tracker: "Blue.", database: "BLUE" });
     const r = await solveRiddle("what is my favorite color");
-    expect(r.answer).toBe("BLUE");
+    expect(r.answer).toBe("RED");
+    expect(calls).toHaveLength(0);
   });
 
   it("supplies the expanded game context to both database checks", async () => {

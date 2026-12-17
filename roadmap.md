@@ -1,5 +1,7 @@
 # Riddle speed and AA updates
 
+- [x] Correct age + owned pet + favorite color to 24CATRED and replace stale 24NOVABLUE saved/reviewed answer; 404 tests pass, offline Lua uses zero HTTP, and the website and both solve URLs return 24CATRED. Actual Roblox redemption remains untested.
+
 - [x] Add confirmed flying/fire-spitting DRAGONCANNELLONI lookup and 14 complete sourced appearance clues; 400 tests pass, generated Lua answers without HTTP, and both solve links plus served script verified. Actual Roblox redemption remains untested; publish and reload required.
 
 - [x] Add Sammy's favorite chicken tender place (CANES, user-confirmed; fast food stays TACOBELL) and a same-day refresh of 52 newest/missing wiki pages incl. Update 79 and 80.

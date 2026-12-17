@@ -3,6 +3,15 @@ import { instantRiddleAnswer } from "@/lib/instant-riddles";
 import { offlineSammyAnswer } from "@/lib/offline-sammy";
 
 describe("user-confirmed favorite fast food place", () => {
+  it("combines age, owned pet type and favorite color in the user's order", () => {
+    const riddle = "how old am + what pet do i own + what is my fav colour";
+    expect(instantRiddleAnswer(riddle)).toBe("24CATRED");
+    expect(offlineSammyAnswer(riddle)).toBe("24CATRED");
+    expect(offlineSammyAnswer("how old am I and what pet do I own and what is my favourite color")).toBe("24CATRED");
+    expect(offlineSammyAnswer("what pet do I own + my pet name")).toBe("CATNOVA");
+    expect(offlineSammyAnswer("what is my fav colour")).toBe("RED");
+    expect(offlineSammyAnswer("how old am + what pet do I own + unknown")).toBeNull();
+  });
   it("returns TACOBELL for Sammy's favorite fast food place", () => {
     expect(instantRiddleAnswer("What is my favourite fast food place?")).toBe("TACOBELL");
     expect(offlineSammyAnswer("what is Sammy's favorite fast food place")).toBe("TACOBELL");

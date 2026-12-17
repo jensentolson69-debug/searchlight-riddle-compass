@@ -60,7 +60,7 @@ describe("full offline Sammy dictionary", () => {
   });
   it("supports and and comma separators", () => {
     expect(offlineSammyAnswer("my favorite color and my favorite food, my age")).toBe(
-      "BLUEPIZZA24",
+      "REDPIZZA24",
     );
   });
   it("distinguishes best from favorite", () => {
@@ -96,7 +96,7 @@ describe("full offline Sammy dictionary", () => {
     const examples: Array<readonly [string, string | null]> = [
       ["What brainrot came out with cursed", "CERBERUS"],
       ["What colour is my car", "RED"],
-      ["What colour is my car + my favorite color", "REDBLUE"],
+      ["What colour is my car + my favorite color", "REDRED"],
       ["What brainrot came out with cursed + unknown", null],
       ["what machine did Brainrot Dealer replace", "WITCHFUSE"],
       ["what machine replaced Brainrot Trader", "SANTASFUSE"],
@@ -164,7 +164,7 @@ describe("full offline Sammy dictionary", () => {
       ["What colour that my cats like?", "RED"],
       ["Where does keyman come from", "JUPITER"],
       ["What was the original design for bird bros", "GRIFFINPHOENIX"],
-      ["What colour that my cats like + my favorite color", "REDBLUE"],
+      ["What colour that my cats like + my favorite color", "REDRED"],
       ["what brainrot is a red table with arms and legs + my age", "CHACHECHI24"],
       ["what brainrot is a red table with arms and legs and my age", "CHACHECHI24"],
       ["what brainrot looks like an owl with the head of a calico cat", "MEOWL"],
@@ -175,7 +175,10 @@ describe("full offline Sammy dictionary", () => {
       ],
       ["what brainrot is red", null],
       ["Riddle: my cat name + my favorite drink + my age", "NOVAWATER24"],
-      ["my favorite color and my favorite food, my age", "BLUEPIZZA24"],
+      ["my favorite color and my favorite food, my age", "REDPIZZA24"],
+      ["how old am + what pet do i own + what is my fav colour", "24CATRED"],
+      ["how old am I and what pet do I own and what is my fav color", "24CATRED"],
+      ["what pet do I own + my pet name", "CATNOVA"],
       ["sixteenth mutation + eighteenth machine", "HACKERLOSTRADERS"],
       ["what rarity is Kitsune", "SECRET"],
       ["what is the recipe for Scary Bros", "FISHINOCLOWNINOSCARINOCROWINO"],
