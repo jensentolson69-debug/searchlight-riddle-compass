@@ -17,6 +17,7 @@ import { Route as ApiPublicRiddleReviewsRouteImport } from './routes/api/public/
 import { Route as ApiPublicScriptDotluaRouteImport } from './routes/api/public/script[.]lua'
 import { Route as ApiPublicSolveRouteImport } from './routes/api/public/solve'
 import { Route as ApiPublicUnansweredRiddlesRouteImport } from './routes/api/public/unanswered-riddles'
+import { Route as ApiPublicWorkerRouteImport } from './routes/api/public/worker'
 import { Route as ApiPublicJobsRefreshTrackerRouteImport } from './routes/api/public/jobs/refresh-tracker'
 
 const IndexRoute = IndexRouteImport.update({
@@ -60,6 +61,11 @@ const ApiPublicUnansweredRiddlesRoute =
     path: '/api/public/unanswered-riddles',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicWorkerRoute = ApiPublicWorkerRouteImport.update({
+  id: '/api/public/worker',
+  path: '/api/public/worker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsRefreshTrackerRoute =
   ApiPublicJobsRefreshTrackerRouteImport.update({
     id: '/api/public/jobs/refresh-tracker',
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
   '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
+  '/api/public/worker': typeof ApiPublicWorkerRoute
   '/api/public/jobs/refresh-tracker': typeof ApiPublicJobsRefreshTrackerRoute
 }
 export interface FileRoutesByTo {
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
   '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
+  '/api/public/worker': typeof ApiPublicWorkerRoute
   '/api/public/jobs/refresh-tracker': typeof ApiPublicJobsRefreshTrackerRoute
 }
 export interface FileRoutesById {
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   '/api/public/script.lua': typeof ApiPublicScriptDotluaRoute
   '/api/public/solve': typeof ApiPublicSolveRoute
   '/api/public/unanswered-riddles': typeof ApiPublicUnansweredRiddlesRoute
+  '/api/public/worker': typeof ApiPublicWorkerRoute
   '/api/public/jobs/refresh-tracker': typeof ApiPublicJobsRefreshTrackerRoute
 }
 export interface FileRouteTypes {
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
     | '/api/public/script.lua'
     | '/api/public/solve'
     | '/api/public/unanswered-riddles'
+    | '/api/public/worker'
     | '/api/public/jobs/refresh-tracker'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
     | '/api/public/script.lua'
     | '/api/public/solve'
     | '/api/public/unanswered-riddles'
+    | '/api/public/worker'
     | '/api/public/jobs/refresh-tracker'
   id:
     | '__root__'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
     | '/api/public/script.lua'
     | '/api/public/solve'
     | '/api/public/unanswered-riddles'
+    | '/api/public/worker'
     | '/api/public/jobs/refresh-tracker'
   fileRoutesById: FileRoutesById
 }
@@ -146,6 +158,7 @@ export interface RootRouteChildren {
   ApiPublicScriptDotluaRoute: typeof ApiPublicScriptDotluaRoute
   ApiPublicSolveRoute: typeof ApiPublicSolveRoute
   ApiPublicUnansweredRiddlesRoute: typeof ApiPublicUnansweredRiddlesRoute
+  ApiPublicWorkerRoute: typeof ApiPublicWorkerRoute
   ApiPublicJobsRefreshTrackerRoute: typeof ApiPublicJobsRefreshTrackerRoute
 }
 
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicUnansweredRiddlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/worker': {
+      id: '/api/public/worker'
+      path: '/api/public/worker'
+      fullPath: '/api/public/worker'
+      preLoaderRoute: typeof ApiPublicWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/refresh-tracker': {
       id: '/api/public/jobs/refresh-tracker'
       path: '/api/public/jobs/refresh-tracker'
@@ -226,6 +246,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicScriptDotluaRoute: ApiPublicScriptDotluaRoute,
   ApiPublicSolveRoute: ApiPublicSolveRoute,
   ApiPublicUnansweredRiddlesRoute: ApiPublicUnansweredRiddlesRoute,
+  ApiPublicWorkerRoute: ApiPublicWorkerRoute,
   ApiPublicJobsRefreshTrackerRoute: ApiPublicJobsRefreshTrackerRoute,
 }
 export const routeTree = rootRouteImport

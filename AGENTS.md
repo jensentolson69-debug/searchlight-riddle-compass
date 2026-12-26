@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Keep the temporary shared worker in its own service-only tables with an atomic RPC for reservations, ticket publication and global quotas; never merge client proposals into trusted solver caches.
+
 - Wiki uploads stay additive and versioned; missing links never become codes, preserving existing answers.
 
 - Keep solve response compatibility fields in the shared `solve-handler.ts`: successful replies expose `success`, `answer`, `code`, `result`, and `response`; failures expose `success: false` and `error` — both solve URLs must serve the same contract for Lua clients.

@@ -1,5 +1,7 @@
 # Riddle speed and AA updates
 
+- [x] Add Lovable-hosted 60-second shared worker without shared secrets; exact one-use publication tickets, atomic shared quotas, decimal codes and cross-origin access. All 13 worker tests pass, including real 32-second timeout, non-extending 60-second expiry and concurrent 20/minute limit. Publish required for the live link; Roblox integration remains untested.
+
 - [x] Correct age + owned pet + favorite color to 24CATRED and replace stale 24NOVABLUE saved/reviewed answer; 404 tests pass, offline Lua uses zero HTTP, and the website and both solve URLs return 24CATRED. Actual Roblox redemption remains untested.
 
 - [x] Add confirmed flying/fire-spitting DRAGONCANNELLONI lookup and 14 complete sourced appearance clues; 400 tests pass, generated Lua answers without HTTP, and both solve links plus served script verified. Actual Roblox redemption remains untested; publish and reload required.

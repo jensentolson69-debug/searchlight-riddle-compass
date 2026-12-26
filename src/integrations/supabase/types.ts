@@ -151,6 +151,47 @@ export type Database = {
         }
         Relationships: []
       }
+      worker_riddle_counts: {
+        Row: {
+          bucket: string
+          n: number
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          n?: number
+        }
+        Update: {
+          bucket?: string
+          n?: number
+        }
+        Relationships: []
+      }
+      worker_riddle_jobs: {
+        Row: {
+          alt: string | null
+          answer: string | null
+          expires_at: string
+          riddle_key: string
+          ticket: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt?: string | null
+          answer?: string | null
+          expires_at: string
+          riddle_key: string
+          ticket?: string | null
+        }
+        Update: {
+          alt?: string | null
+          answer?: string | null
+          expires_at?: string
+          riddle_key?: string
+          ticket?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -170,6 +211,17 @@ export type Database = {
           p_answer?: string
           p_expected: string
           p_key: string
+        }
+        Returns: Json
+      }
+      worker_riddle_request: {
+        Args: {
+          p_action: string
+          p_alt?: string
+          p_answer?: string
+          p_key: string
+          p_ready?: boolean
+          p_ticket?: string
         }
         Returns: Json
       }

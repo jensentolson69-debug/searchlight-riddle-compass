@@ -50,6 +50,13 @@
       "when": 1796177407024,
       "tag": "0006_preserve_reviewed_answers",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798303884207,
+      "tag": "0007_shared_riddle_worker",
+      "breakpoints": true
     }
   ]
 }
